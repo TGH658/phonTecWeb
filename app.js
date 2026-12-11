@@ -1,3 +1,14 @@
+// R17: do not abort when a browser blocks storage (e.g. local ZIP/file previews).
+const hclSafeStorage = (() => {
+  try {
+    const storage = window.localStorage;
+    storage.getItem('__hcl_storage_probe__');
+    return storage;
+  } catch (error) {
+    return {getItem: () => null, setItem: () => {}, removeItem: () => {}};
+  }
+})();
+
 
 let data = window.SITE_DATA;
 
@@ -20,14 +31,14 @@ const GOOGLE_TRANSLATE_LANGUAGES = [
 ].map(([code, english]) => ({code, english}));
 
 const supportedLanguages = new Set(LANGUAGE_OPTIONS.map(item => item.code));
-const storedLanguage = localStorage.getItem('hcl-language');
+const storedLanguage = hclSafeStorage.getItem('hcl-language');
 let lang = supportedLanguages.has(storedLanguage) ? storedLanguage : 'zh';
 data = lang === 'zh-Hant' ? (window.SITE_DATA_TW || window.SITE_DATA) : window.SITE_DATA;
 let themeFilter = '全部';
 let yearFilter = '全部';
 let keyword = '';
 let currentPaper = null;
-let activeGlobalLanguage = localStorage.getItem('hcl-global-language') || '';
+let activeGlobalLanguage = hclSafeStorage.getItem('hcl-global-language') || '';
 let translationToastTimer = null;
 let googleTranslateLoadPromise = null;
 
@@ -37,7 +48,7 @@ const zhText = {
   scrollDown:'向下浏览',
   stat1:'主要研究<br>方向', stat2:'学术专著', stat3:'篇学术文章',
   statTeam:'位团队<br>成员',
-  libraryKicker:'HEALING UPDATES', libraryTitleA:'疗愈动态', libraryTitleB:'', libraryDesc:'汇集论文成果、疗愈实践与竞赛项目，点击缩略图进入完整内容。', libraryCountLabel:'项内容', libraryAuto:'AUTO SCROLL · 4.3秒自动切换',
+  libraryKicker:'HEALING UPDATES', libraryTitleA:'疗愈动态', libraryTitleB:'', libraryDesc:'记录团队最新实验通告、疗愈实践与项目进展，按更新时间呈现。', libraryCountLabel:'项内容', libraryAuto:'AUTO SCROLL · 4.3秒自动切换',
   newsKicker:'HEALING NEWS EXPRESS', newsTitleA:'疗愈研究，', newsTitleB:'正在发生。', newsDesc:'汇集团队近期浏览的新文章与研究线索，为访客持续推送疗愈环境、城市健康与生态设计的新观点。', newsStatus:'TEAM CURATED · 持续更新', profileResearchTitle:'主要研究方向', profileResearchDesc:'完整展示城市设计、城市公共空间与疗愈环境、生态园林城市三项主要研究方向，点击卡片进入全屏滑动浏览。',
   portalHealing:'疗愈新闻', portalTeam:'团队动态', portalMore:'查看详情',
   builtProjectsKicker:'HEALING PROJECTS', builtProjectsTitleA:'疗愈项目', builtProjectsTitleB:'', builtProjectsDesc:'呈现团队已完成和正在推进的疗愈环境实践与竞赛探索，点击项目卡片进入完整项目长页。', builtProjectCountLabel:'个项目内容', competitionTitle:'竞赛项目',
@@ -47,7 +58,7 @@ const zhText = {
   projectsKicker:'PUBLICATIONS / PAPERS', projectsTitle:'论文成果', projectsDesc:'19篇论文原件完整保留。点击成果卡片查看中间页，再次点击进入原文阅读。',
   paperCountLabel:'篇论文成果', readerNote:'点击成果卡片查看论文中间页，再次点击进入原文阅读；上下滑动逐页翻阅，双指缩放查看细节。',
   libraryHistoryKicker:'READING HISTORY', libraryHistoryTitle:'过往内容记录', libraryHistoryHint:'点击回看',
-  libraryHistoryItem1:'古典园林与私密活动', libraryHistoryItem2:'榕湖景观提升项目', libraryHistoryItem3:'像素绿洲', libraryHistoryItem4:'桂林滨水公共空间恢复性效应与感知偏好', libraryHistoryItem5:'花笺寄情，春日抚心', libraryHistoryItem6:'榕湖｜叠彩疗愈工坊体验', libraryHistoryItem7:'',
+  libraryHistoryItem1:'古典园林与私密活动', libraryHistoryItem2:'榕湖景观提升项目', libraryHistoryItem3:'像素绿洲', libraryHistoryItem4:'私密性活动视角下环境恢复性效应测度与感知偏好研究', libraryHistoryItem5:'山水情境疗愈工坊具身体验计划', libraryHistoryItem6:'花笺寄情，春日抚心', libraryHistoryItem7:'榕湖｜叠彩疗愈工坊体验',
   navResearch:'研究方向', navNews:'疗愈动态', navPapers:'论文成果', navProjects:'疗愈项目', navTeam:'团队介绍', sectionArrival:'已进入新板块',
   profileSheetSmall:'ABOUT THE LAB', profileSheetTitle:'刘韩昕教授个人简介', close:'关闭', basicInfo:'基本信息', teachingResearch:'教学科研情况',
   achievementSmall:'RESEARCH OVERVIEW', achievementTitle:'科研成果概览', tabProjects:'科研项目', tabPapers:'代表论文', tabBooks:'著作',
@@ -66,7 +77,7 @@ const zhHantText = {
   scrollDown:'向下瀏覽',
   stat1:'主要研究<br>方向', stat2:'學術專著', stat3:'篇學術文章',
   statTeam:'位團隊<br>成員',
-  libraryKicker:'HEALING UPDATES', libraryTitleA:'療癒動態', libraryTitleB:'', libraryDesc:'匯集論文成果、療癒實踐與競賽項目，點擊縮略圖進入完整內容。', libraryCountLabel:'項內容', libraryAuto:'AUTO SCROLL · 4.3秒自動切換',
+  libraryKicker:'HEALING UPDATES', libraryTitleA:'療癒動態', libraryTitleB:'', libraryDesc:'記錄團隊最新實驗通告、療癒實踐與項目進展，按更新時間呈現。', libraryCountLabel:'項內容', libraryAuto:'AUTO SCROLL · 4.3秒自動切換',
   newsKicker:'HEALING NEWS EXPRESS', newsTitleA:'療癒研究，', newsTitleB:'正在發生。', newsDesc:'匯集團隊近期瀏覽的新文章與研究線索，為訪客持續推送療癒環境、城市健康與生態設計的新觀點。', newsStatus:'TEAM CURATED · 持續更新', profileResearchTitle:'主要研究方向', profileResearchDesc:'完整展示城市設計、城市公共空間與療癒環境、生態園林城市三項主要研究方向，點擊卡片進入全螢幕滑動瀏覽。',
   portalHealing:'療癒新聞', portalTeam:'團隊動態', portalMore:'查看詳情',
   builtProjectsKicker:'HEALING PROJECTS', builtProjectsTitleA:'療癒項目', builtProjectsTitleB:'', builtProjectsDesc:'呈現團隊已完成和正在推進的療癒環境實踐與競賽探索，點擊項目卡片進入完整項目長頁。', builtProjectCountLabel:'個項目內容', competitionTitle:'競賽項目',
@@ -76,7 +87,7 @@ const zhHantText = {
   projectsKicker:'PUBLICATIONS / PAPERS', projectsTitle:'論文成果', projectsDesc:'19篇論文原件完整保留。點擊成果卡片查看中間頁，再次點擊進入原文閱讀。',
   paperCountLabel:'篇論文成果', readerNote:'點擊成果卡片查看論文中間頁，再次點擊進入原文閱讀；上下滑動逐頁翻閱，雙指縮放查看細節。',
   libraryHistoryKicker:'READING HISTORY', libraryHistoryTitle:'過往內容記錄', libraryHistoryHint:'點擊回看',
-  libraryHistoryItem1:'古典園林與私密活動', libraryHistoryItem2:'榕湖景觀提升項目', libraryHistoryItem3:'像素綠洲', libraryHistoryItem4:'桂林濱水公共空間恢復性效應與感知偏好', libraryHistoryItem5:'花箋寄情，春日撫心', libraryHistoryItem6:'榕湖｜疊彩療癒工坊體驗', libraryHistoryItem7:'',
+  libraryHistoryItem1:'古典園林與私密活動', libraryHistoryItem2:'榕湖景觀提升項目', libraryHistoryItem3:'像素綠洲', libraryHistoryItem4:'私密性活動視角下環境恢復性效應測度與感知偏好研究', libraryHistoryItem5:'山水情境療癒工坊具身體驗計劃', libraryHistoryItem6:'花箋寄情，春日撫心', libraryHistoryItem7:'榕湖｜疊彩療癒工坊體驗',
   navResearch:'研究方向', navNews:'療癒動態', navPapers:'論文成果', navProjects:'療癒項目', navTeam:'團隊介紹', sectionArrival:'已進入新板塊',
   profileSheetSmall:'ABOUT THE LAB', profileSheetTitle:'劉韓昕教授個人簡介', close:'關閉', basicInfo:'基本資料', teachingResearch:'教學科研情況',
   achievementSmall:'RESEARCH OVERVIEW', achievementTitle:'科研成果概覽', tabProjects:'科研項目', tabPapers:'代表論文', tabBooks:'著作',
@@ -94,17 +105,17 @@ const enText = {
   scrollDown:'Scroll down',
   stat1:'Major research<br>directions', stat2:'Academic books', stat3:'Academic articles',
   statTeam:'Team<br>members',
-  libraryKicker:'HEALING UPDATES', libraryTitleA:'Healing Updates', libraryTitleB:'', libraryDesc:'Papers, healing practices, competition projects and embodied experiences gathered in one place. Open a thumbnail for the complete content.', libraryCountLabel:'items', libraryAuto:'AUTO SCROLL · 4.3 SECONDS',
-  newsKicker:'HEALING NEWS EXPRESS', newsTitleA:'Healing research, ', newsTitleB:'as it happens.', newsDesc:'A team-curated stream of newly discovered articles and research leads across healing environments, urban health and ecological design.', newsStatus:'TEAM CURATED · UPDATED REGULARLY', profileResearchTitle:'Major Research Directions', profileResearchDesc:'The three retained directions are Urban Design, Urban Public Space & Healing Environments, and Ecological Garden City. Open a card for the full-screen research story.',
+  libraryKicker:'HEALING UPDATES', libraryTitleA:'Healing Updates', libraryTitleB:'', libraryDesc:'Updates on research sessions, healing practices and projects, presented with the latest notice first.', libraryCountLabel:'items', libraryAuto:'AUTO SCROLL · 4.3 SECONDS',
+  newsKicker:'HEALING NEWS EXPRESS', newsTitleA:'Healing research, ', newsTitleB:'as it happens.', newsDesc:'A team-curated stream of newly discovered articles and research leads across healing environments, urban health and ecological design.', newsStatus:'TEAM CURATED · UPDATED REGULARLY', profileResearchTitle:'Major Research Directions', profileResearchDesc:'The three retained directions are Urban Design, Urban Public Space & Healing Environments, and Ecological Garden City. Open a card for the full-screen swipe story.',
   portalHealing:'Healing News', portalTeam:'Team Updates', portalMore:'View details',
   builtProjectsKicker:'HEALING PROJECTS', builtProjectsTitleA:'Healing Projects', builtProjectsTitleB:'', builtProjectsDesc:'Completed, ongoing and competition-based healing-environment practices. Open a card for the full project story.', builtProjectCountLabel:'projects', competitionTitle:'Competition Projects',
   teamKicker:'THE HEALING CITY TEAM', teamTitleA:'Team', teamTitleB:'', teamDesc:'Hanxin Liu and seven graduate researchers. Open a portrait for the member profile.', teamCountLabel:'team members', teamLeader:'Team Leader / Hanxin Liu', teamLeaderEn:'TEAM LEADER', teamRoster:'Team Members', teamRosterEn:'TEAM MEMBERS', teamOrder:'IN NO PARTICULAR ORDER · TEAM MEMBERS',
   aboutKicker:'ABOUT THE LAB', aboutTitleA:'Shanshui is not a backdrop, ', aboutTitleB:'but a medium for restoration.', school:'Guilin University of Technology',
   moreProfile:'View detailed profile', moreAchievements:'View research overview', moreDirections:'Major research directions',
   projectsKicker:'PUBLICATIONS / PAPERS', projectsTitle:'Academic Publications', projectsDesc:'All 19 original papers are preserved. Tap a card for the intermediate page, then tap again to open the full text.',
-  paperCountLabel:'papers and research outputs', readerNote:'Tap a card for the paper page, then tap again to open the full text. Read page by page and pinch to zoom.',
+  paperCountLabel:'papers and research outputs', readerNote:'Tap a card for the paper page, then tap again to open the full text. Swipe vertically between pages and pinch to zoom.',
   libraryHistoryKicker:'READING HISTORY', libraryHistoryTitle:'Previous entries', libraryHistoryHint:'Tap to revisit',
-  libraryHistoryItem1:'Classical Gardens and Privacy Activities', libraryHistoryItem2:'Ronghu Landscape Enhancement', libraryHistoryItem3:'Pixel Oasis', libraryHistoryItem4:'Spatial Narrative and Urban Heritage Protection', libraryHistoryItem5:'Shanshui Healing Workshop', libraryHistoryItem6:'Floral Notes · A Spring Healing Workshop', libraryHistoryItem7:'Ronghu | Diecai Healing Workshop Experience',
+  libraryHistoryItem1:'Classical Gardens and Privacy Activities', libraryHistoryItem2:'Ronghu Landscape Enhancement', libraryHistoryItem3:'Pixel Oasis', libraryHistoryItem4:'Restorative Effects and Perceptual Preference in Guilin Waterfront Space', libraryHistoryItem5:'Shanshui Healing Workshop', libraryHistoryItem6:'Floral Notes · A Spring Healing Workshop', libraryHistoryItem7:'Ronghu | Diecai Healing Workshop Experience',
   navResearch:'Research', navNews:'Healing Updates', navPapers:'Outputs', navProjects:'Healing Projects', navTeam:'Team', sectionArrival:'NOW VIEWING · NEW SECTION',
   profileSheetSmall:'ABOUT THE LAB', profileSheetTitle:'Hanxin Liu · Full Profile', close:'Close', basicInfo:'Basic Information', teachingResearch:'Teaching & Research',
   achievementSmall:'RESEARCH OVERVIEW', achievementTitle:'Research Overview', tabProjects:'Projects', tabPapers:'Selected Papers', tabBooks:'Books',
@@ -171,6 +182,205 @@ const updateShowcaseArticle = document.getElementById('updateShowcaseArticle');
 const updateShowcaseStream = document.getElementById('updateShowcaseStream');
 
 const healingUpdateData = {
+  'xiamen-healthy-landscape-forum-2026-11-21': {
+  "kicker": "ACADEMIC EXCHANGE · LANDSCAPE HEALTH",
+  "dateZh": "2026年11月20—21日 · 学术交流",
+  "dateHant": "2026年11月20—21日 · 學術交流",
+  "dateEn": "20–21 NOVEMBER 2026 · ACADEMIC EXCHANGE",
+  "placeZh": "福建厦门 · 华侨大学厦门校区",
+  "placeHant": "福建廈門 · 華僑大學廈門校區",
+  "placeEn": "Huaqiao University, Xiamen Campus, Fujian, China",
+  "titleZh": "学术交流｜赴厦门参加园林康养与人居健康前沿论坛",
+  "titleHant": "學術交流｜赴廈門參加園林康養與人居健康前沿論壇",
+  "titleEn": "Academic Exchange | Landscape Wellness and Healthy Human Settlements Forum in Xiamen",
+  "descZh": "2026年11月20日至21日，园林康养与人居健康研讨会暨第一届园林康养与人居健康前沿研究生学术论坛在福建厦门华侨大学厦门校区举行。本次论坛由中国风景园林学会园林康养与园艺疗法专业委员会指导，华侨大学主办，华侨大学建筑学院、华侨大学可持续景观设计研究中心承办。 论坛以“园林康养与人居健康前沿”为主题，聚焦园林康养基础理论、健康绩效测度、园艺疗法、康养景观设计及人居环境健康等前沿议题，汇聚来自全国高校、科研院所的专家学者与青年研究生，共同探讨园林康养与人居健康领域的学术进展、技术创新及未来发展方向。 11月20日至21日，工作室成员赴厦门参加本次学术论坛，积极参与学术交流与成果展示，在跨学科的学术对话中拓展研究视野，交流科研思路。",
+  "descHant": "2026年11月20日至21日，工作室成员赴福建厦门华侨大学厦门校区参加园林康养与人居健康研讨会暨第一届园林康养与人居健康前沿研究生学术论坛。论坛由中国风景园林学会园林康养与园艺疗法专业委员会指导、华侨大学主办，华侨大学建筑学院和可持续景观设计研究中心承办，围绕园林康养基础理论、健康绩效测度、园艺疗法、康养景观设计和人居环境健康等方向展开交流。工作室成员参与学术分享与阶段性成果展示。",
+  "descEn": "From 20 to 21 November 2026, members of the research studio attended the Landscape Wellness and Healthy Human Settlements Seminar and the First Graduate Research Forum on Landscape Wellness and Healthy Human Settlements at the Xiamen Campus of Huaqiao University. The forum discussed landscape wellness theory, health performance measurement, horticultural therapy, restorative landscape design and healthy human settlements. Studio members joined academic exchange and presented ongoing research.",
+  "sectionsZh": [
+    {
+      "title": "聚焦学科前沿，共探园林康养新方向",
+      "body": "本次论坛围绕园林康养与人居健康领域的前沿科学问题，设置专家主旨报告、研究生学术汇报、专题研讨及交流点评等环节。 会议内容涉及景观环境与身心健康的作用机制、健康效益测度、园艺疗法实践、康养空间设计优化以及多学科交叉研究等多个方向，展现了当前园林康养研究从理论探索、技术方法到实践应用的多元发展趋势。 通过聆听专家报告与不同研究团队的学术分享，工作室成员进一步了解了园林康养与人居健康领域的前沿研究动态，也对景观环境、人的感知体验与健康效益之间的关系有了更加深入的认识。"
+    },
+    {
+      "title": "立足研究实践，展示阶段性学术成果",
+      "body": "在研究生学术交流环节，工作室成员围绕自身研究方向进行学术汇报，分享阶段性研究成果与探索思考。 本次汇报以《行为模式差异下景观感知深度与恢复效益分异机制与路径——以桂林穿山公园为例》为题，聚焦城市滨水景观中不同游憩行为模式下的恢复效益差异及其感知作用路径。 研究以普通休闲活动与私密性活动为切入点，综合运用眼动、生理及心理测量等多模态研究方法，探讨不同活动模式下景观感知投入、主观环境感知与身心恢复之间的关联机制。 此次汇报围绕行为模式、景观感知深度与恢复效益之间的关系展开交流，展示了工作室在行为差异、景观疗愈与人因多模态评价交叉研究方面的阶段性探索。 汇报过程中，与会专家及同行围绕研究思路、指标选取、作用机制与研究拓展等方面进行了交流，为后续研究的深化与完善提供了新的启发。"
+    },
+    {
+      "title": "以交流促成长，以探索启新程",
+      "body": "此次厦门之行，是工作室参与园林康养与人居健康领域学术交流、展示阶段性研究成果的一次重要实践。 未来，工作室将继续围绕景观感知、环境恢复、具身体验与人居健康等研究方向，深化多学科交叉探索，持续完善研究方法与评价体系，推动科研成果与景观实践相结合。 以学术交流拓宽研究视野，以科研探索回应现实需求。工作室也将继续保持开放、求实、创新的科研态度，在景观与健康交叉研究领域不断探索，为健康人居环境建设与园林康养事业发展贡献青年科研力量。"
+    }
+  ],
+  "sectionsHant": [
+    {
+      "title": "聚焦學科前沿，共探園林康養新方向",
+      "body": "本次論壇圍繞園林康養與人居健康領域的前沿科學問題，設置專家主旨報告、研究生學術彙報、專題研討及交流點評等環節。議題涵蓋景觀環境與身心健康的作用機制、健康效益測度、園藝療法實踐、康養空間設計優化，以及多學科交叉研究。透過報告與交流，工作室成員拓展了對景觀感知與健康效益關聯的理解。"
+    },
+    {
+      "title": "立足研究實踐，展示階段性學術成果",
+      "body": "工作室成員在研究生學術交流環節彙報《行為模式差異下景觀感知深度與恢復效益分異機制與路徑——以桂林穿山公園為例》，探討普通休閒活動與私密性活動兩類行為模式下的恢復效益差異，並結合眼動、生理和心理測量方法分析景觀感知投入、主觀環境感知與身心恢復之間的關聯。與會專家就研究思路、指標選取與機制等提出交流意見。"
+    },
+    {
+      "title": "以交流促成長，以探索啟新程",
+      "body": "此次廈門學術交流展示了工作室在景觀感知、環境恢復、具身體驗與人居健康交叉領域的階段性探索。工作室將持續完善方法與評價體系，推動科研成果與景觀實踐相結合。"
+    }
+  ],
+  "sectionsEn": [
+    {
+      "title": "Engaging with frontiers in landscape wellness",
+      "body": "The forum featured expert keynotes, postgraduate research presentations and themed discussion. Topics included mechanisms linking landscapes and physical or mental health, measurement of health benefits, horticultural therapy, restorative landscape optimisation and interdisciplinary approaches. These exchanges offered new perspectives on landscape perception and health outcomes."
+    },
+    {
+      "title": "Presenting research on behaviour and restorative benefits",
+      "body": "At a graduate research session, a studio member presented “Mechanisms and Pathways of Landscape Perception Depth and Restorative Benefits under Different Behavioural Patterns: A Case Study of Chuanshan Park, Guilin.” The work compared ordinary leisure and privacy-related activities using eye-tracking, physiological and psychological measurements to explore relationships between landscape perception, subjective environmental experience and restoration. Experts and peers discussed the research framing, indicators and analytical pathways."
+    },
+    {
+      "title": "Continuing academic exchange and exploration",
+      "body": "The Xiamen forum provided an opportunity to present the studio’s research and connect with scholars working on landscape perception, environmental restoration, embodied experience and healthy human settlements. The team will continue developing its research methods and strengthening links between evidence and landscape practice."
+    }
+  ],
+  "images": [
+    "assets/updates/xiamen-healthy-landscape-forum-2026-11-21/04-team-portrait.webp",
+    "assets/updates/xiamen-healthy-landscape-forum-2026-11-21/01-opening.webp",
+    "assets/updates/xiamen-healthy-landscape-forum-2026-11-21/02-forum-hall.webp",
+    "assets/updates/xiamen-healthy-landscape-forum-2026-11-21/03-student-presentation.webp"
+  ],
+  "captionsZh": [
+    "工作室成员厦门参会留影",
+    "会议开幕式现场：论坛于华侨大学厦门校区举行",
+    "园林康养与人居健康前沿学术交流会场",
+    "工作室成员进行学术成果汇报"
+  ],
+  "captionsHant": [
+    "工作室成員廈門參會留影",
+    "會議開幕式現場：論壇於華僑大學廈門校區舉行",
+    "園林康養與人居健康前沿學術交流會場",
+    "工作室成員進行學術成果彙報"
+  ],
+  "captionsEn": [
+    "Research studio members at the Xiamen forum",
+    "Opening session at Huaqiao University in Xiamen",
+    "Conference session on landscape wellness and human health",
+    "Graduate academic presentation by a studio member"
+  ]
+},
+  'feifeng-pet-room-launch-2026-12-09': {
+    kicker:'HEALING CLASSROOM · SCHOOL UPDATE',
+    dateZh:'2026年12月9日 · 疗愈动态',
+    dateHant:'2026年12月9日 · 療癒動態',
+    dateEn:'9 DECEMBER 2026 · HEALING UPDATE',
+    placeZh:'桂林市飞凤小学 · 萌宠心理疗愈室',
+    placeHant:'桂林市飛鳳小學 · 萌寵心理療癒室',
+    placeEn:'Pet Healing Room, Feifeng Primary School, Guilin',
+    titleZh:'萌宠相伴，润心育善｜桂林首个公立学校萌宠心理疗愈室启用',
+    titleHant:'萌寵相伴，潤心育善｜桂林首個公立學校萌寵心理療癒室啟用',
+    titleEn:'Pets with Children, Healing with Care | Guilin’s first public-school pet healing room opens',
+    descZh:'桂林市飞凤小学萌宠心理疗愈室正式启用。该空间由飞凤小学与桂林理工大学旅游与风景园林学院等共同推进，围绕“萌宠相伴，润心育善”的主题，将猫咪陪伴、空间营造、学生手作与日常心理支持结合起来，成为桂林首个在公立学校落地的萌宠心理疗愈空间。启动现场同步展示疗愈室环境、猫咪辅助治疗师档案、学生作品与团队合影，记录了项目从理念到空间落地的重要时刻。',
+    descHant:'桂林市飛鳳小學萌寵心理療癒室正式啟用。該空間由飛鳳小學與桂林理工大學旅遊與風景園林學院等共同推進，圍繞「萌寵相伴，潤心育善」的主題，將貓咪陪伴、空間營造、學生手作與日常心理支持結合起來，成為桂林首個在公立學校落地的萌寵心理療癒空間。啟動現場同步展示療癒室環境、貓咪輔助治療師檔案、學生作品與團隊合影，記錄了項目從理念到空間落地的重要時刻。',
+    descEn:'The pet healing room at Feifeng Primary School in Guilin has officially opened. Jointly advanced by the school and the College of Tourism and Landscape Architecture at Guilin University of Technology, the project links cat companionship, spatial design, student making and everyday psychological support. It marks Guilin’s first pet-healing room established in a public school, with the launch displaying the room environment, cat-assistant profiles, student works and team photographs.',
+    sectionsZh:[
+      {title:'项目启动：让萌宠温柔守护童心',body:'本次新动态围绕飞凤小学萌宠心理疗愈室的正式启用展开。项目以“萌宠相伴，润心育善”为主题，希望借助温和、可亲近的猫咪陪伴与舒缓空间环境，为儿童日常情绪支持、心理关怀与校园疗愈实践提供新的场景。启动仪式现场汇集了学校、合作教师与研究团队，共同见证这一空间落成。'},
+      {title:'疗愈室空间亮相：从教室到可停留的陪伴环境',body:'疗愈室内部设置了猫咪活动区、观察交流区与柔和的休憩界面，整体采用温暖木色、通透玻璃与可视化展示墙，兼顾陪伴、观察、互动与管理需求。空间不仅服务于猫咪的日常活动，也为师生提供了一个可以进入、停留、交流与放松的温和室内环境。'},
+      {title:'猫咪辅助治疗师与学生作品同步呈现',body:'现场展示了三只“猫咪辅助治疗师”的入职档案，包括基本信息、性格特征与互动特点，让参与者更直观地理解动物辅助陪伴的日常管理方式。与此同时，学生围绕疗愈主题完成的书签与手工作品也一并上墙，使疗愈空间从单一场所转化为具有参与感、记忆感与展示性的校园角落。'},
+      {title:'校校协同与后续运行',body:'此次启用不仅是一个空间的开放，更是飞凤小学与桂林理工大学旅游与风景园林学院持续合作的实践节点。后续团队将继续围绕宠物疗愈教室、儿童情绪支持、活动组织与循证研究展开跟进，让这一空间在校园心理支持、疗愈教育与研究实践中持续发挥作用。'}
+    ],
+    sectionsHant:[
+      {title:'項目啟動：讓萌寵溫柔守護童心',body:'本次新動態圍繞飛鳳小學萌寵心理療癒室的正式啟用展開。項目以「萌寵相伴，潤心育善」為主題，希望借助溫和、可親近的貓咪陪伴與舒緩空間環境，為兒童日常情緒支持、心理關懷與校園療癒實踐提供新的場景。啟動儀式現場匯集了學校、合作教師與研究團隊，共同見證這一空間落成。'},
+      {title:'療癒室空間亮相：從教室到可停留的陪伴環境',body:'療癒室內部設置了貓咪活動區、觀察交流區與柔和的休憩界面，整體採用溫暖木色、通透玻璃與可視化展示牆，兼顧陪伴、觀察、互動與管理需求。空間不僅服務於貓咪的日常活動，也為師生提供了一個可以進入、停留、交流與放鬆的溫和室內環境。'},
+      {title:'貓咪輔助治療師與學生作品同步呈現',body:'現場展示了三隻「貓咪輔助治療師」的入職檔案，包括基本資訊、性格特徵與互動特點，讓參與者更直觀地理解動物輔助陪伴的日常管理方式。與此同時，學生圍繞療癒主題完成的書籤與手工作品也一併上牆，使療癒空間從單一場所轉化為具有參與感、記憶感與展示性的校園角落。'},
+      {title:'校校協同與後續運行',body:'此次啟用不僅是一個空間的開放，更是飛鳳小學與桂林理工大學旅遊與風景園林學院持續合作的實踐節點。後續團隊將繼續圍繞寵物療癒教室、兒童情緒支持、活動組織與循證研究展開跟進，讓這一空間在校園心理支持、療癒教育與研究實踐中持續發揮作用。'}
+    ],
+    sectionsEn:[
+      {title:'Project launch: gentle animal companionship for children',body:'This new update records the official opening of the pet healing room at Feifeng Primary School. Framed by the theme “pets with children, healing with care”, the project uses approachable cat companionship and a calming spatial setting to support everyday emotional care, psychological concern and school-based healing practice.'},
+      {title:'The healing room unveiled',body:'The room includes areas for cat activity, observation and conversation, together with a soft resting environment. Warm wood tones, transparent glass and display surfaces support companionship, observation, interaction and management, creating a gentle interior where teachers and students can enter, pause, communicate and relax.'},
+      {title:'Cat-assistant profiles and student works on display',body:'The launch displayed the “employment profiles” of three cat assistants, including basic information, temperament and interaction characteristics, helping visitors understand daily management in animal-assisted companionship. Student bookmarks and handmade works were also exhibited, turning the room into a participatory and memorable campus corner.'},
+      {title:'Collaboration and next steps',body:'The opening marks not only the use of a new room, but also an ongoing collaboration between Feifeng Primary School and the College of Tourism and Landscape Architecture at Guilin University of Technology. Follow-up work will continue around pet-healing classrooms, emotional support for children, activity organisation and evidence-based research.'}
+    ],
+    images:[
+      'assets/updates/feifeng-pet-room-launch-2026-12-09/01.webp',
+      'assets/updates/feifeng-pet-room-launch-2026-12-09/02.webp',
+      'assets/updates/feifeng-pet-room-launch-2026-12-09/03.webp',
+      'assets/updates/feifeng-pet-room-launch-2026-12-09/04.webp',
+      'assets/updates/feifeng-pet-room-launch-2026-12-09/05.webp',
+      'assets/updates/feifeng-pet-room-launch-2026-12-09/06.webp'
+    ],
+    captionsZh:['启用活动合影：团队与猫咪在疗愈室内留影','启动仪式现场：萌宠心理疗愈项目正式启动','疗愈室空间：猫咪活动区与交流休憩界面','现场展示：三只“猫咪辅助治疗师”亮相','档案与作品墙：猫咪信息与学生手工作品展示','项目团队合影：校方、合作教师与研究成员留影'],
+    captionsHant:['啟用活動合影：團隊與貓咪在療癒室內留影','啟動儀式現場：萌寵心理療癒項目正式啟動','療癒室空間：貓咪活動區與交流休憩界面','現場展示：三隻「貓咪輔助治療師」亮相','檔案與作品牆：貓咪資訊與學生手工作品展示','項目團隊合影：校方、合作教師與研究成員留影'],
+    captionsEn:['Opening group photo in the healing room','Launch ceremony of the pet-healing project','Interior environment of the healing room','Three “cat assistant therapists” introduced on site','Cat profiles and student handmade works on display','Project team group photo']
+  },
+  'art-healing-human-factors-2026-10-22': {
+    kicker:'LATEST NOTICE · WORKSHOP / VOLUNTEERS',
+    dateZh:'2026年10月22日 · 疗愈动态',
+    dateHant:'2026年10月22日 · 療癒動態',
+    dateEn:'22 OCTOBER 2026 · HEALING UPDATE',
+    placeZh:'桂林理工大学 · 博雅讲堂',
+    placeHant:'桂林理工大學 · 博雅講堂',
+    placeEn:'Boya Lecture Hall, Guilin University of Technology',
+    titleZh:'艺术疗愈与人因工程工作坊｜设备培训与志愿者招募',
+    titleHant:'藝術療癒與人因工程工作坊｜設備培訓與志願者招募',
+    titleEn:'Art Healing & Human Factors Workshop | Equipment Training and Volunteer Recruitment',
+    descZh:'艺术学院于2026年10月22日下午联合旅游与风景园林学院师生，在博雅讲堂开展“艺术疗愈与人因工程工作坊”体验活动。活动联合恒挚科技 EVERLOYAL，由技术支持吴海蓬携带多套多模态手环及可穿戴脑机接口设备到场，面向相关研究方向的师生进行设备培训、现场演示与疗愈测试，并同步招募后续实验志愿者。',
+    descHant:'藝術學院於2026年10月22日下午聯合旅遊與風景園林學院師生，在博雅講堂開展「藝術療癒與人因工程工作坊」體驗活動。活動聯合恒摯科技 EVERLOYAL，由技術支持吳海蓬攜帶多套多模態手環及可穿戴腦機介面設備到場，面向相關研究方向的師生進行設備培訓、現場演示與療癒測試，並同步招募後續實驗志願者。',
+    descEn:'On the afternoon of 22 October 2026, the School of Arts joined teachers and students from Tourism and Landscape Architecture at Boya Lecture Hall for an “Art Healing and Human Factors Workshop”. Supported by EVERLOYAL and technical specialist Wu Haipeng, the session brought multiple multimodal wristband systems and wearable brain–computer interface devices for live demonstration, equipment training, healing tests and follow-up volunteer recruitment.',
+    sectionsZh:[
+      {title:'实验志愿者招募',body:'本次疗愈动态同时发布实验志愿者招募信息。欢迎对艺术疗愈、人因工程、具身感知与疗愈测试相关研究方向感兴趣的师生积极报名参与，后续将根据实验安排进一步组织体验与数据采集。'},
+      {title:'联合讲座与设备培训',body:'风景园林学院已与艺术学院联合开展讲座和工作坊，由恒挚科技 EVERLOYAL 提供技术支持。现场展示了多套多模态手环、可穿戴脑机接口及配套记录设备，并面向教师与学生进行使用讲解、流程演示与测试培训。'},
+      {title:'现场体验内容',body:'工作坊围绕艺术疗愈与人因工程展开，内容包括主题介绍、研究案例分享、设备连接与佩戴示范、脑电与多模态数据的现场测试，以及面向后续研究活动的交流答疑。'}
+    ],
+    sectionsHant:[
+      {title:'實驗志願者招募',body:'本次療癒動態同步發布實驗志願者招募資訊。歡迎對藝術療癒、人因工程、具身感知與療癒測試相關研究方向感興趣的師生積極報名參與，後續將依實驗安排進一步組織體驗與資料採集。'},
+      {title:'聯合講座與設備培訓',body:'風景園林學院已與藝術學院聯合開展講座與工作坊，由恒摯科技 EVERLOYAL 提供技術支持。現場展示多套多模態手環、可穿戴腦機介面及配套記錄設備，並面向教師與學生進行使用講解、流程示範與測試培訓。'},
+      {title:'現場體驗內容',body:'工作坊圍繞藝術療癒與人因工程展開，內容包括主題介紹、研究案例分享、設備連接與佩戴示範、腦電與多模態資料的現場測試，以及面向後續研究活動的交流答疑。'}
+    ],
+    sectionsEn:[
+      {title:'Volunteer recruitment',body:'This update also serves as a volunteer call for future experiments. Teachers and students interested in art healing, human factors, embodied sensing and healing tests are welcome to sign up for later sessions and data-collection activities.'},
+      {title:'Joint lecture and equipment training',body:'The School of Landscape Architecture and the School of Arts jointly organised the session, with technical support from EVERLOYAL. Multiple multimodal wristbands, wearable BCI devices and recording systems were presented and explained through live demonstrations.'},
+      {title:'On-site workshop activities',body:'The workshop included an introduction to art healing and human factors, case sharing, device connection and wearing demonstrations, real-time EEG and multimodal testing, and discussion for follow-up research participation.'}
+    ],
+    images:['assets/updates/art-healing-2026-10-22/01.webp','assets/updates/art-healing-2026-10-22/02.webp','assets/updates/art-healing-2026-10-22/03.webp','assets/updates/art-healing-2026-10-22/04.webp','assets/updates/art-healing-2026-10-22/05.webp'],
+    captionsZh:['活动海报：艺术疗愈与人因工程工作坊','活动前准备：技术支持与设备到场','案例分享：自然视听体验与压力后恢复研究','现场演示：脑电与多模态数据测试流程','多模态手环与可穿戴脑机接口设备'],
+    captionsHant:['活動海報：藝術療癒與人因工程工作坊','活動前準備：技術支持與設備到場','案例分享：自然視聽體驗與壓力後恢復研究','現場演示：腦電與多模態資料測試流程','多模態手環與可穿戴腦機介面設備'],
+    captionsEn:['Workshop poster: Art Healing & Human Factors','Pre-session setup: technical support and equipment arrival','Case sharing: nature audiovisual experience and post-stress recovery','Live demonstration: EEG and multimodal testing process','Multimodal wristbands and wearable brain–computer interface devices']
+  },
+  'teachers-day-micro-landscape-2026': {
+    kicker:"TEACHERS' DAY · MICRO-LANDSCAPE WORKSHOP",
+    dateZh:'2026年9月10日（教师节）',
+    dateHant:'2026年9月10日（教師節）',
+    dateEn:'10 SEPTEMBER 2026 · TEACHERS’ DAY',
+    placeZh:'桂林市飞凤小学',
+    placeHant:'桂林市飛鳳小學',
+    placeEn:'Feifeng Primary School · Guilin',
+    titleZh:'教师节专题｜飞凤小学微景观制作活动',
+    titleHant:'教師節專題｜飛鳳小學微景觀製作活動',
+    titleEn:'Teachers’ Day Special · Feifeng Primary School Micro-landscape Workshop',
+    descZh:'2026年9月10日教师节，Healing City Lab 在桂林市飞凤小学开展微景观制作活动。活动以自然联结与亲自然疗愈为线索，通过植物配置、微型场景营造与现场交流，让教师在动手创作中感受绿色环境带来的放松、愉悦与节日仪式感，并完成属于自己的微景观作品。',
+    descHant:'2026年9月10日教師節，Healing City Lab 在桂林市飛鳳小學開展微景觀製作活動。活動以自然聯結與親自然療癒為線索，透過植物配置、微型場景營造與現場交流，讓教師在動手創作中感受綠色環境帶來的放鬆、愉悅與節日儀式感，並完成屬於自己的微景觀作品。',
+    descEn:'On Teachers’ Day, 10 September 2026, Healing City Lab held a micro-landscape workshop at Feifeng Primary School in Guilin. Framed by nature connectedness and nature-based healing, the activity combined planting, miniature scene-making and shared reflection, allowing teachers to experience relaxation, pleasure and a meaningful festive ritual through hands-on creation.',
+    sectionsZh:[
+      {title:'自然联结与疗愈导入',body:'活动从自然联结与亲自然疗愈出发，通过现场讲解将植物、微景观与日常身心恢复联系起来，为后续制作建立清晰的体验线索。'},
+      {title:'微景观制作与共同创作',body:'参与教师围绕植物、土壤、容器与微型场景进行组合，在材料选择、种植与细节营造中完成个人作品，并通过交流与协作共享制作过程。'},
+      {title:'作品完成与教师节纪念',body:'从现场制作到成品展示，微景观成为教师节当天可被触摸、观察并带回日常生活的自然媒介，也记录了团队与飞凤小学共同开展疗愈实践的一次真实现场。'}
+    ],
+    sectionsHant:[
+      {title:'自然聯結與療癒導入',body:'活動從自然聯結與親自然療癒出發，透過現場講解將植物、微景觀與日常身心恢復連結起來，為後續製作建立清晰的體驗線索。'},
+      {title:'微景觀製作與共同創作',body:'參與教師圍繞植物、土壤、容器與微型場景進行組合，在材料選擇、種植與細節營造中完成個人作品，並透過交流與協作共享製作過程。'},
+      {title:'作品完成與教師節紀念',body:'從現場製作到成品展示，微景觀成為教師節當天可被觸摸、觀察並帶回日常生活的自然媒介，也記錄了團隊與飛鳳小學共同開展療癒實踐的一次真實現場。'}
+    ],
+    sectionsEn:[
+      {title:'Nature connectedness and healing introduction',body:'The workshop began with a short introduction linking plants, miniature landscapes and everyday restoration through the lens of nature connectedness and nature-based healing.'},
+      {title:'Hands-on micro-landscape making',body:'Teachers composed plants, soil, containers and miniature scene elements, developing their own pieces through planting, detailed arrangement and shared making.'},
+      {title:'Completed works as a Teachers’ Day memory',body:'From the making process to the final group display, each micro-landscape became a tangible natural medium that could be observed, cared for and taken back into everyday life.'}
+    ],
+    images:[
+      'assets/updates/teachers-day-micro-landscape-2026/poster.webp',
+      'assets/updates/teachers-day-micro-landscape-2026/02.webp',
+      'assets/updates/teachers-day-micro-landscape-2026/03.webp',
+      'assets/updates/teachers-day-micro-landscape-2026/04.webp',
+      'assets/updates/teachers-day-micro-landscape-2026/05.webp'
+    ],
+    captionsZh:['教师节专题活动海报','活动现场：自然联结与亲自然疗愈内容导入','微景观制作：植物、土壤与容器的现场组合','教师参与制作与现场交流','活动合影与微景观作品展示'],
+    captionsHant:['教師節專題活動海報','活動現場：自然聯結與親自然療癒內容導入','微景觀製作：植物、土壤與容器的現場組合','教師參與製作與現場交流','活動合影與微景觀作品展示'],
+    captionsEn:['Teachers’ Day special workshop poster','Workshop introduction to nature connectedness and nature-based healing','Hands-on composition of plants, soil and containers','Teachers making micro-landscapes and exchanging ideas','Group presentation of completed micro-landscape works']
+  },
   'flower-letter-2026': {
     kicker:'HEALING FLORAL WORKSHOP',
     dateZh:'2026年4月26日',
@@ -209,41 +419,52 @@ const healingUpdateData = {
     captionsEn:['Workshop setting with flowers and paper craft','Floral compositions created by participants','Focused selection and arrangement of plant material','From visual reference to a personal floral note','Hands-on detail with flowers and foliage']
   },
   'ronghu-diecai-2026': {
-    kicker:'RONGHU · DIECAI HEALING WORKSHOP',
-    dateZh:'2026年',
-    dateHant:'2026年',
-    dateEn:'2026',
-    placeZh:'桂林 · 榕湖—叠彩山水场景',
-    placeHant:'桂林 · 榕湖—疊彩山水場景',
-    placeEn:'Ronghu–Diecai landscape settings · Guilin',
-    titleZh:'榕湖｜叠彩疗愈工坊体验',
-    titleHant:'榕湖｜疊彩療癒工坊體驗',
-    titleEn:'Ronghu | Diecai Healing Workshop Experience',
-    descZh:'团队在榕湖—叠彩山水环境中开展现场疗愈工坊体验与环境感知记录。活动沿林荫、水岸与半围合空间展开，通过步行、驻足与静坐等状态，让参与者直接感受树荫、水体、视线开敞度与空间包裹感的变化。',
-    descHant:'團隊在榕湖—疊彩山水環境中開展現場療癒工坊體驗與環境感知記錄。活動沿林蔭、水岸與半圍合空間展開，透過步行、駐足與靜坐等狀態，讓參與者直接感受樹蔭、水體、視線開敞度與空間包裹感的變化。',
-    descEn:'The team conducted an on-site healing workshop across Ronghu and Diecai landscape settings. Walking, pausing and seated observation were used to experience shifts in shade, water proximity, visual openness and spatial enclosure.',
+    kicker:'SHANSHUI HEALING · EMBODIED EXPERIENCE',
+    dateZh:'2026年5—6月 · 疗愈动态',
+    dateHant:'2026年5—6月 · 療癒動態',
+    dateEn:'MAY–JUNE 2026 · HEALING UPDATE',
+    placeZh:'中国 · 桂林 · 榕湖与叠彩山水场景',
+    placeHant:'中國 · 桂林 · 榕湖與疊彩山水場景',
+    placeEn:'Ronghu and Diecai, Guilin, China',
+    titleZh:'山水情境疗愈工坊｜榕湖·叠彩具身体验',
+    titleHant:'山水情境療癒工坊｜榕湖·疊彩具身體驗',
+    titleEn:'Shanshui Healing Workshop | Ronghu–Diecai Embodied Experience',
+    descZh:'本次动态合并“山水情境疗愈工坊具身体验计划”与“榕湖｜叠彩疗愈工坊体验”的现场内容，以桂林榕湖、叠彩等山水场景为体验环境，记录参与者在步行、停留与静坐过程中对水岸、林荫、草地及半围合空间的感知。活动结合便携式脑电与相关感知设备，通过现场观察、主观体验与记录，为后续恢复性环境评价提供实践素材。',
+    descHant:'本次動態合併「山水情境療癒工坊具身體驗計劃」與「榕湖｜疊彩療癒工坊體驗」的現場內容，以桂林榕湖、疊彩等山水場景為體驗環境，記錄參與者在步行、停留與靜坐過程中對水岸、林蔭、草地及半圍合空間的感知。活動結合便攜式腦電與相關感知設備，透過現場觀察、主觀體驗與記錄，為後續恢復性環境評價提供實踐素材。',
+    descEn:'This combined entry brings together the Shanshui Healing Workshop programme and the Ronghu–Diecai field experience. Participants walked, paused and sat in waterfront, shaded, lawn and semi-enclosed settings in Guilin. The team documented perception and environmental experience alongside portable EEG and other sensing equipment, providing field material for subsequent restorative-environment research.',
     sectionsZh:[
-      {title:'山水场景中的具身体验',body:'现场体验不是只看风景，而是让身体进入连续变化的山水空间。参与者沿滨水步道移动，在树下、岸边和视野较开敞的位置停留；部分体验者佩戴便携式脑电采集设备，团队同步使用移动终端进行现场记录。'},
-      {title:'步行、驻足与静坐的空间切换',body:'从明亮开敞的水岸到树冠覆盖、相对安静的半围合区域，体验方式在慢行、短暂停留与静坐之间切换。不同停留状态为后续比较场景感知与恢复性体验提供了更贴近日常使用方式的现场材料。'}
+      {title:'山水环境中的具身体验',body:'以桂林榕湖与叠彩等真实山水空间为场地，参与者并非只观看景观，而是通过移动、驻足与静坐进入不同的空间情境，感受水体、树荫、光照、视野开敞度及周边活动的变化。'},
+      {title:'山水情境疗愈工坊体验计划',body:'工坊将自然接触与现场观察相结合，组织参与者在不同景观节点开展体验，重点关注步行路线、停留位置与环境特征之间的关系。相关照片保留计划中真实的户外参与、设备佩戴与现场记录过程。'},
+      {title:'榕湖—叠彩现场体验与设备记录',body:'团队在水岸与林荫场景中开展步行、驻足和静坐观察，部分参与者佩戴便携式脑电设备并使用移动终端记录。现场展示的是体验和数据采集过程，不直接等同于已经证实的疗愈效果。'},
+      {title:'从空间体验走向循证研究',body:'两部分内容统一呈现后，可以连续观察从场景选择、体验组织到设备记录的实践流程，为后续探讨景观感知、日常使用行为与恢复性体验之间的关系提供研究线索。'}
     ],
     sectionsHant:[
-      {title:'山水場景中的具身體驗',body:'現場體驗不是只看風景，而是讓身體進入連續變化的山水空間。參與者沿濱水步道移動，在樹下、岸邊和視野較開敞的位置停留；部分體驗者佩戴便攜式腦電採集設備，團隊同步使用移動終端進行現場記錄。'},
-      {title:'步行、駐足與靜坐的空間切換',body:'從明亮開敞的水岸到樹冠覆蓋、相對安靜的半圍合區域，體驗方式在慢行、短暫停留與靜坐之間切換。不同停留狀態為後續比較場景感知與恢復性體驗提供了更貼近日常使用方式的現場材料。'}
+      {title:'山水環境中的具身體驗',body:'以桂林榕湖與疊彩等真實山水空間為場地，參與者透過移動、駐足與靜坐進入不同的空間情境，感受水體、樹蔭、光照、視野開敞度及周邊活動的變化。'},
+      {title:'山水情境療癒工坊體驗計劃',body:'工坊將自然接觸與現場觀察相結合，組織參與者在不同景觀節點開展體驗，重點關注步行路線、停留位置與環境特徵之間的關係。相關照片保留真實的戶外參與、設備佩戴與現場記錄過程。'},
+      {title:'榕湖—疊彩現場體驗與設備記錄',body:'團隊在水岸與林蔭場景中開展步行、駐足和靜坐觀察，部分參與者佩戴便攜式腦電設備並使用移動終端記錄。現場展示的是體驗和資料採集過程，不直接等同於已經證實的療癒效果。'},
+      {title:'從空間體驗走向循證研究',body:'兩部分內容統一呈現後，可連續觀察場景選擇、體驗組織與設備記錄的流程，為後續探討景觀感知、日常使用行為與恢復性體驗之間的關係提供研究線索。'}
     ],
     sectionsEn:[
-      {title:'Embodied experience in shanshui settings',body:'The field session treated the landscape as a sequence to move through rather than a scene to view from a distance. Participants walked along the waterfront and paused beneath trees, beside the lake and at visually open points. Some participants wore portable EEG equipment while the team recorded the session with mobile devices.'},
-      {title:'Switching between walking, pausing and sitting',body:'The experience shifted from bright open waterfronts to quieter, partly enclosed areas under tree canopies. Slow walking, short pauses and seated observation provided field material that more closely reflects everyday ways of using public landscape space.'}
+      {title:'Embodied experience in shanshui settings',body:'Participants moved through the real Ronghu and Diecai landscapes, pausing and sitting to observe differences in water, canopy shade, sunlight, visual openness and nearby activity.'},
+      {title:'The embodied-experience workshop programme',body:'The programme linked nature contact with field observation at different landscape nodes. Original field photographs document outdoor participation, device wearing and recording activities.'},
+      {title:'Ronghu–Diecai field sessions and sensing',body:'Walking, standing and sitting sessions were documented in shaded and waterfront settings. Some participants wore portable EEG devices while the team recorded observations with mobile terminals. These are records of experience and data collection, not proof of therapeutic efficacy.'},
+      {title:'From field experience to evidence-based research',body:'The merged story presents a continuous pathway from selecting scenes and organising experiences to device-assisted documentation, supporting further investigation into landscape perception, everyday behaviour and restorative experience.'}
     ],
     images:[
+      'assets/healing-plan/01.jpg',
+      'assets/healing-plan/02.jpg',
+      'assets/healing-plan/03.jpg',
+      'assets/healing-plan/04.jpg',
+      'assets/healing-plan/05.jpg',
       'assets/updates/ronghu-diecai-2026/01.webp',
       'assets/updates/ronghu-diecai-2026/02.webp',
       'assets/updates/ronghu-diecai-2026/03.webp',
       'assets/updates/ronghu-diecai-2026/04.webp',
       'assets/updates/ronghu-diecai-2026/05.webp'
     ],
-    captionsZh:['榕湖现场：步行状态下的便携式记录','树荫下的静坐体验与设备记录','滨水空间中的静坐观察','水岸与林荫交界处的驻足体验','开敞草地环境中的便携式脑电体验'],
-    captionsHant:['榕湖現場：步行狀態下的便攜式記錄','樹蔭下的靜坐體驗與設備記錄','濱水空間中的靜坐觀察','水岸與林蔭交界處的駐足體驗','開敞草地環境中的便攜式腦電體驗'],
-    captionsEn:['Portable field recording during a walking session','Seated experience and recording beneath tree shade','Seated observation beside the waterfront','A pause at the threshold between water and shade','Portable EEG experience in an open lawn setting']
+    captionsZh:['户外具身体验：参与者在树荫草地佩戴设备静坐','水岸空间中的静坐与观察','树下停留：水岸与林荫环境感知','不同光照和空间开敞度条件下的观察','研究人员在户外进行现场记录','榕湖现场：步行状态下的便携式记录','树荫下的静坐体验与设备记录','滨水空间中的静坐观察','水岸与林荫交界处的驻足体验','开敞草地环境中的便携式脑电体验'],
+    captionsHant:['戶外具身體驗：參與者在樹蔭草地佩戴設備靜坐','水岸空間中的靜坐與觀察','樹下停留：水岸與林蔭環境感知','不同光照和空間開敞度條件下的觀察','研究人員在戶外進行現場記錄','榕湖現場：步行狀態下的便攜式記錄','樹蔭下的靜坐體驗與設備記錄','濱水空間中的靜坐觀察','水岸與林蔭交界處的駐足體驗','開敞草地環境中的便攜式腦電體驗'],
+    captionsEn:['Participant seated beneath trees wearing sensing equipment','Seated observation at a waterfront setting','Pausing under trees beside water','Observation across light and spatial openness conditions','Researchers recording outdoors','Portable field recording during a walking session','Seated experience and recording beneath tree shade','Seated observation beside the waterfront','A pause at the threshold between water and shade','Portable EEG experience in an open lawn setting']
   }
 };
 const builtProjectsGrid = document.getElementById('builtProjectsGrid');
@@ -273,157 +494,47 @@ const projectTechnical = document.getElementById('projectTechnical');
 const newsPortalContent = document.getElementById('newsPortalContent');
 const newsPortalTabs = [...document.querySelectorAll('.news-portal-tab')];
 const directionsGrid = profileResearchGrid;
-const healingNewsItems = [
-  {
-    index:'01',
-    date:'2026.07.24',
-    tagZh:'自然联结',
-    tagEn:'NATURE CONNECTEDNESS',
-    titleZh:'自然联结如何支持儿童的情绪恢复与空间安全感',
-    titleEn:'How nature connectedness supports children’s emotional recovery and sense of safety',
-    sourceZh:'团队近期阅读 · 环境心理',
-    sourceEn:'TEAM READING · ENVIRONMENTAL PSYCHOLOGY',
-    summaryZh:'关注自然接触、选择感与情绪调节之间的联系，为儿童友好型疗愈空间提供新的阅读线索。',
-    summaryEn:'A reading lead on the links among nature contact, perceived choice and emotional regulation in child-friendly healing spaces.',
-    image:'assets/directions/02-public-space-healing-v2.webp',
-    accent:'#b8d6c9'
-  },
-  {
-    index:'02',
-    date:'2026.07.21',
-    tagZh:'城市健康',
-    tagEn:'URBAN HEALTH',
-    titleZh:'城市蓝绿空间如何影响日常心理健康',
-    titleEn:'How urban blue-green spaces shape everyday mental health',
-    sourceZh:'团队近期阅读 · 城市公共空间',
-    sourceEn:'TEAM READING · URBAN PUBLIC SPACE',
-    summaryZh:'从可达性、停留行为与恢复体验出发，持续追踪蓝绿空间促进城市健康的最新研究。',
-    summaryEn:'Following recent work on accessibility, staying behavior and restorative experience in health-supportive blue-green spaces.',
-    image:'assets/directions/03-ecological-garden-city-v2.webp',
-    accent:'#98b96d'
-  },
-  {
-    index:'03',
-    date:'2026.07.18',
-    tagZh:'方法前沿',
-    tagEn:'METHOD FRONTIER',
-    titleZh:'多模态感知评估正在改变恢复性环境研究',
-    titleEn:'Multimodal perception assessment is reshaping restorative-environment research',
-    sourceZh:'团队近期阅读 · 研究方法',
-    sourceEn:'TEAM READING · RESEARCH METHODS',
-    summaryZh:'聚焦图像、语言与行为数据的联合分析，探索更可解释、更高效的疗愈环境评价路径。',
-    summaryEn:'Exploring interpretable and efficient evaluation through combined image, language and behavioral data.',
-    image:'assets/directions/01-urban-design-v2.webp',
-    accent:'#c9dc76'
-  }
-];
 const builtProjects = [
   {
     index:'01',
     slug:'ronghu-landscape',
-    kicker:'RONGHU HOTEL · LIYUN SHANJING',
-    titleZh:'榕湖饭店“漓韵山景”景观提升',
-    titleHant:'榕湖飯店「漓韻山景」景觀提升',
-    titleEn:'Ronghu Hotel · Liyun Shanjing Landscape Enhancement',
-    descZh:'项目针对榕湖饭店园林中既有出地面楼梯间与泄爆口进行景观化更新。项目页按照“施工前现状—建成效果—平面技术图”的顺序，呈现既有工程设施如何通过新的景观界面重新融入酒店园林环境。',
-    descHant:'項目針對榕湖飯店園林中既有出地面樓梯間與洩爆口進行景觀化更新。項目頁按照「施工前現狀—建成效果—平面技術圖」的順序呈現。',
-    descEn:'The project upgrades existing stair and pressure-relief structures at Ronghu Hotel. The page is organized as existing condition, completed views and technical plans.',
-    tagZh:'景观改造 · 建成效果 · 技术图纸',
-    tagHant:'景觀改造 · 建成效果 · 技術圖紙',
-    tagEn:'LANDSCAPE RENOVATION · COMPLETED · DRAWINGS',
-    coverImage:'assets/projects/ronghu/01.webp',
-    captionsZh:[
-      '施工前现状：楼梯间、泄爆口等工程体量直接暴露于园林环境',
-      '完成效果图：入口界面与园林背景的整体呈现',
-      '完成效果图：曲线竖向格栅围合既有设施并形成识别性的入口',
-      '完成效果图：线性界面与竹植景观共同构成连续的场地边界',
-      '完成效果图：从酒店入口望向更新后的“漓韵山景”园林界面',
-      '技术平面图：20#楼梯 ±0.00 标高平面图 / 1:50',
-      '技术平面图：2#楼梯 ±0.00 标高平面图 / 1:50',
-      '技术平面图：出地面楼梯间及泄爆口平面图'
-    ],
-    captionsHant:[
-      '施工前現狀',
-      '完成效果圖：入口界面與園林背景',
-      '完成效果圖：曲線豎向格柵與入口',
-      '完成效果圖：連續邊界與竹植景觀',
-      '完成效果圖：酒店入口望向更新後的園林界面',
-      '技術平面圖：20#樓梯 ±0.00 標高平面圖 / 1:50',
-      '技術平面圖：2#樓梯 ±0.00 標高平面圖 / 1:50',
-      '技術平面圖：出地面樓梯間及洩爆口平面圖'
-    ],
-    captionsEn:[
-      'Existing condition before renovation',
-      'Completed view: entry interface in the garden setting',
-      'Completed view: curved vertical fins and identifiable entrance',
-      'Completed view: continuous edge with bamboo planting',
-      'Completed view: renewed garden interface seen from the hotel entry',
-      'Technical plan: Stair 20 / Level ±0.00 / 1:50',
-      'Technical plan: Stair 2 / Level ±0.00 / 1:50',
-      'Technical plan: stair and pressure-relief structures'
-    ],
+    kicker:'RONGHU LANDSCAPE ENHANCEMENT',
+    titleZh:'榕湖景观提升设计项目',
+    titleHant:'榕湖景觀提升設計項目',
+    titleEn:'Ronghu Landscape Enhancement Project',
+    descZh:'围绕榕湖周边公共景观节点开展提升设计，呈现建成现场、植物景观、空间界面与施工过程。',
+    descHant:'圍繞榕湖周邊公共景觀節點開展提升設計，呈現建成現場、植物景觀、空間界面與施工過程。',
+    descEn:'A landscape upgrade for public-space nodes around Ronghu, documented through completed views, planting, spatial interfaces and construction.',
+    tagZh:'景观提升',
+    tagHant:'景觀提升',
+    tagEn:'LANDSCAPE ENHANCEMENT',
     images:[
-      'assets/projects/ronghu/editorial/00-before.webp',
       'assets/projects/ronghu/01.webp',
       'assets/projects/ronghu/02.webp',
       'assets/projects/ronghu/03.webp',
-      'assets/projects/ronghu/05.webp',
-      'assets/projects/ronghu/editorial/11-plan-20-stair.webp',
-      'assets/projects/ronghu/editorial/12-plan-02-stair.webp',
-      'assets/projects/ronghu/editorial/13-plan-stair-relief.webp'
+      'assets/projects/ronghu/04.webp',
+      'assets/projects/ronghu/05.webp'
     ]
   },
   {
     index:'02',
     slug:'feifeng-pet-healing-classroom',
-    kicker:'FEIFENG PRIMARY SCHOOL · CAT-YU SENJING',
+    kicker:'FEIFENG PRIMARY SCHOOL',
     titleZh:'飞凤小学宠物疗愈教室设计',
     titleHant:'飛鳳小學寵物療癒教室設計',
     titleEn:'Feifeng Primary School Pet-Assisted Healing Classroom',
-    descZh:'由普通小学教室改造而来的宠物友好型疗愈空间。项目以“猫语森境”为主题，将阅读、围坐、自然体验与宠物观察整合到同一教室，通过轻自然色系、仿生构件与透明观察边界，建立儿童、教师与宠物之间安全、可观察、可参与的日常关系。',
-    descHant:'由普通小學教室改造而來的寵物友好型療癒空間。項目以「貓語森境」為主題，整合閱讀、圍坐、自然體驗與寵物觀察。',
-    descEn:'A conventional primary-school classroom transformed into a pet-friendly healing environment integrating reading, group activity, nature experience and animal observation.',
-    tagZh:'校园疗愈 · 室内改造',
-    tagHant:'校園療癒 · 室內改造',
-    tagEn:'CAMPUS HEALING · INTERIOR RENOVATION',
-    coverImage:'assets/projects/feifeng/editorial/06-completed-hero.webp',
-    captionsZh:[
-      '施工前现状：普通教室以成排课桌和单一课堂教学为主',
-      '施工前现状：窗边自然采光充足，但缺少可停留、可观察和可退避的多层次空间',
-      '方案过程：以“猫语森境”为主题，将仿生造型与轻自然色系引入教室',
-      '方案过程：阅读、围坐、观察与宠物友好空间被组织为连续场景',
-      '方案过程：原木、暖白、浅绿和浅灰构成低刺激的环境基调',
-      '完成空间：阅读、微景观活动与宠物观察进入日常使用场景',
-      '完成空间：透明边界保证动物可被观察，同时维持安全与管理',
-      '完成空间：儿童与教师在阅读、手作和自然体验中形成柔和互动',
-      '技术图纸：空间应用轴测与自然联结设计策略',
-      '技术图纸：宠物疗愈教室平面图'
-    ],
-    captionsHant:[
-      '施工前現狀','施工前現狀',
-      '方案過程：貓語森境','方案過程','方案過程',
-      '完成空間','完成空間','完成空間',
-      '技術圖紙：空間應用軸測與自然聯結策略',
-      '技術圖紙：寵物療癒教室平面圖'
-    ],
-    captionsEn:[
-      'Before renovation','Before renovation',
-      'Design process: Cat-Yu Senjing','Design process','Design process',
-      'Completed space','Completed space','Completed space',
-      'Technical drawing: spatial applications and nature-connection strategies',
-      'Technical drawing: classroom plan'
-    ],
+    descZh:'面向儿童日常心理支持，以自然联结与人宠互动为线索，整合阅读、交流、观察和宠物友好空间。',
+    descHant:'面向兒童日常心理支持，以自然聯結與人寵互動為線索，整合閱讀、交流、觀察和寵物友好空間。',
+    descEn:'A daily mental-health support space for children, integrating reading, communication, observation and pet-friendly settings through nature connection and human–animal interaction.',
+    tagZh:'校园疗愈',
+    tagHant:'校園療癒',
+    tagEn:'CAMPUS HEALING',
     images:[
-      'assets/projects/feifeng/editorial/00-before-01.webp',
-      'assets/projects/feifeng/editorial/01-before-02.webp',
+      'assets/projects/feifeng/01.webp',
       'assets/projects/feifeng/02.webp',
       'assets/projects/feifeng/03.webp',
       'assets/projects/feifeng/04.webp',
-      'assets/projects/feifeng/editorial/06-completed-hero.webp',
-      'assets/projects/feifeng/01.webp',
-      'assets/projects/feifeng/05.webp',
-      'assets/projects/feifeng/editorial/10-spatial-applications.webp',
-      'assets/projects/feifeng/editorial/11-classroom-plan.webp'
+      'assets/projects/feifeng/05.webp'
     ]
   },
   {
@@ -477,22 +588,89 @@ const competitionProjects = [
     captionsHant:['像素綠洲高清競賽展板'],
     captionsEn:['Pixel Oasis Competition Board'],
     images:['assets/projects/pixel-oasis/cover-hd.webp']
+  },
+  {
+    index:'02',
+    slug:'biophilic-micro-landscape',
+    kicker:'BIOPHILIC DESIGN / WORKSHOP P25–P31',
+    titleZh:'亲生物设计：微景观营造（P25–P31）',
+    titleHant:'親生物設計：微景觀營造（P25–P31）',
+    titleEn:'Biophilic Design: Micro-Landscape Creation (P25–P31)',
+    descZh:'选取《Biophilic Design》英文课件第25—31页，聚焦日常空间诊断、容器类型与植物组合、微景观结构与湿度管理、具身参与、八步制作流程及小组工作坊组织。',
+    descHant:'選取《Biophilic Design》英文課件第25—31頁，聚焦日常空間診斷、容器類型與植物組合、微景觀結構與濕度管理、具身參與、八步製作流程及小組工作坊組織。',
+    descEn:'A selected seven-page segment from the Biophilic Design deck (pages 25–31), focusing on everyday-space diagnosis, container-based planting, terrarium structure and moisture management, embodied participation, the eight-step making process and group workshop organisation.',
+    tagZh:'教学工作坊',
+    tagHant:'教學工作坊',
+    tagEn:'TEACHING WORKSHOP',
+    coverImage:'assets/projects/biophilic-micro-landscape/cover.webp',
+    pdfPath:'pdfs/biophilic-design-micro-landscape-P25-P31.pdf',
+    captionsZh:[
+      '日常空间诊断练习','容器类型决定植物组合','微景观构成与湿度管理','微景观制作中的具身参与','八步制作法（上）','八步制作法（下）','小组工作坊组织'
+    ],
+    captionsHant:[
+      '日常空間診斷練習','容器類型決定植物組合','微景觀構成與濕度管理','微景觀製作中的具身參與','八步製作法（上）','八步製作法（下）','小組工作坊組織'
+    ],
+    captionsEn:[
+      'Everyday-space diagnosis exercise','Container type determines plant combination','Terrarium composition and moisture management','Embodied participation in terrarium making','Eight steps for making a terrarium (Part I)','Eight steps for making a terrarium (Part II)','Group workshop organisation'
+    ],
+    images:[
+      'assets/projects/biophilic-micro-landscape/page-01.webp','assets/projects/biophilic-micro-landscape/page-02.webp','assets/projects/biophilic-micro-landscape/page-03.webp','assets/projects/biophilic-micro-landscape/page-04.webp','assets/projects/biophilic-micro-landscape/page-05.webp','assets/projects/biophilic-micro-landscape/page-06.webp','assets/projects/biophilic-micro-landscape/page-07.webp'
+    ]
   }
 ];
-const featureProjects = [];
+const featureProjects = [
+  {
+    index:'05',
+    slug:'shanshui-healing-workshop',
+    kicker:'SHANSHUI HEALING WORKSHOP',
+    titleZh:'山水情境疗愈工坊｜榕湖·叠彩具身体验',
+    titleHant:'山水情境療癒工坊｜榕湖·疊彩具身體驗',
+    titleEn:'Shanshui Healing Workshop | Ronghu–Diecai Embodied Experience',
+    descZh:'以桂林山水为情境，将科技疗愈融入日常生活的具身体验计划。活动时间为2026年5月6日至6月20日，地点为桂林榕湖与叠彩。',
+    descHant:'以桂林山水為情境，將科技療癒融入日常生活的具身體驗計劃。活動時間為2026年5月6日至6月20日，地點為桂林榕湖與疊彩。',
+    descEn:'An embodied experience program set within Guilin’s shanshui landscape, bringing technology-assisted healing into everyday life at Ronghu and Diecai from 6 May to 20 June 2026.',
+    tagZh:'具身体验',
+    tagHant:'具身體驗',
+    tagEn:'EMBODIED EXPERIENCE',
+    captionsZh:['草地静坐与设备体验','设备佩戴与参与者静坐体验','具身感知设备与现场记录','参与者佩戴设备开展环境体验','户外场景中的设备测量与观察'],
+    captionsHant:['草地靜坐與設備體驗','設備佩戴與參與者靜坐體驗','具身感知設備與現場記錄','參與者佩戴設備開展環境體驗','戶外場景中的設備測量與觀察'],
+    captionsEn:['Seated experience in a green setting','Participant wearing sensing equipment during a seated session','Embodied sensing equipment and field recording','Participant wearing equipment during environmental experience','Outdoor measurement and observation session'],
+    coverImage:'assets/healing-plan/01.jpg',
+    images:['assets/healing-plan/01.jpg','assets/healing-plan/02.jpg','assets/healing-plan/03.jpg','assets/healing-plan/04.jpg','assets/healing-plan/05.jpg']
+  }
+];
 const allShowcaseProjects = [...builtProjects,...competitionProjects,...featureProjects];
 const portalStreams = {
   healing:[
     {
-      date:'2026.07.24',
-      titleZh:'自然联结如何支持儿童的情绪恢复与空间安全感',
-      titleHant:'自然聯結如何支持兒童的情緒恢復與空間安全感',
-      titleEn:'How nature connectedness supports children’s emotional recovery',
-      summaryZh:'从自然接触、选择感与情绪调节之间的联系出发，为儿童友好型疗愈空间提供新的研究线索。',
-      summaryHant:'從自然接觸、選擇感與情緒調節之間的聯繫出發，為兒童友好型療癒空間提供新的研究線索。',
-      summaryEn:'A research lead on nature contact, perceived choice and emotional regulation in child-friendly healing spaces.',
-      image:'assets/directions/02-public-space-healing-v2.webp',
-      action:{type:'profile',section:'directions'}
+      date:'2026.12.09',
+      titleZh:'萌宠相伴，润心育善｜桂林首个公立学校萌宠心理疗愈室启用',
+      titleHant:'萌寵相伴，潤心育善｜桂林首個公立學校萌寵心理療癒室啟用',
+      titleEn:'Pets with Children, Healing with Care | Guilin public-school pet healing room opens',
+      summaryZh:'飞凤小学萌宠心理疗愈室正式启用，现场展示疗愈空间、猫咪辅助治疗师档案与学生作品，记录校校协同推进校园疗愈实践的重要节点。',
+      summaryHant:'飛鳳小學萌寵心理療癒室正式啟用，現場展示療癒空間、貓咪輔助治療師檔案與學生作品，記錄校校協同推進校園療癒實踐的重要節點。',
+      summaryEn:'Feifeng Primary School’s pet healing room is now open, presenting the new space, cat-assistant profiles and student works as part of a collaborative healing-environment practice.',
+      image:'assets/updates/feifeng-pet-room-launch-2026-12-09/cover.webp',
+      action:{type:'update',target:'feifeng-pet-room-launch-2026-12-09'}
+    },
+    {
+      date:'2026.11.21',
+      titleZh:'学术交流｜赴厦门参加园林康养与人居健康前沿论坛',
+      titleHant:'學術交流｜赴廈門參加園林康養與人居健康前沿論壇',
+      titleEn:'Academic Exchange | Landscape Wellness and Healthy Human Settlements Forum in Xiamen',
+      summaryZh:'2026年11月20日至21日，工作室成员赴华侨大学厦门校区参会，围绕园林康养与人居健康前沿展开交流，并汇报桂林穿山公园景观感知与恢复效益研究。',
+      summaryHant:'2026年11月20日至21日，工作室成員赴華僑大學廈門校區參會，圍繞園林康養與人居健康前沿展開交流，並彙報桂林穿山公園景觀感知與恢復效益研究。',
+      summaryEn:'Studio members attended the Xiamen landscape wellness forum and presented research on behavioural patterns, landscape perception and restorative benefits in Chuanshan Park, Guilin.',
+      image:'assets/updates/xiamen-healthy-landscape-forum-2026-11-21/cover.webp',
+      action:{type:'update',target:'xiamen-healthy-landscape-forum-2026-11-21'}
+    },
+    {
+      date:'2026.06.20',
+      titleZh:'山水情境疗愈工坊｜榕湖·叠彩具身体验',
+      titleHant:'山水情境療癒工坊｜榕湖·疊彩具身體驗',
+      titleEn:'Shanshui Healing Workshop | Ronghu–Diecai Embodied Experience',
+      image:'assets/healing-plan/01.jpg',
+      action:{type:'update',target:'ronghu-diecai-2026'}
     },
     {
       date:'2026.05.18',
@@ -511,35 +689,6 @@ const portalStreams = {
       action:{type:'project',target:'feifeng-pet-healing-classroom'}
     },
     {
-      date:'2026.03.12',
-      titleZh:'古典园林与私密活动：恢复性效应研究新阅读',
-      titleHant:'古典園林與私密活動：恢復性效應研究新閱讀',
-      titleEn:'Classical gardens and privacy-driven activities: a restorative reading',
-      image:'pages/fpubh-2024/page-001.webp',
-      action:{type:'paper',target:'fpubh-2024'}
-    },
-    {
-      date:'2026.02.08',
-      titleZh:'城市蓝绿空间如何影响日常心理健康',
-      titleHant:'城市藍綠空間如何影響日常心理健康',
-      titleEn:'How urban blue-green space shapes everyday mental health',
-      image:'assets/directions/03-ecological-garden-city-v2.webp',
-      action:{type:'profile',section:'directions'}
-    }
-  ],
-  team:[
-    {
-      date:'2026.07.28',
-      titleZh:'桫椤秘境项目内容上线：轻介入、深体验、显生态',
-      titleHant:'桫欏秘境項目內容上線：輕介入、深體驗、顯生態',
-      titleEn:'Suoluo Secret Realm published: minimal intervention, deep experience',
-      summaryZh:'团队完成佛山大香山度假区景观提升方案的网页整理，以原生桫椤林、溪流与瀑布构建沉浸式生态游线。',
-      summaryHant:'團隊完成佛山大香山度假區景觀提升方案的網頁整理，以原生桫欏林、溪流與瀑布構建沉浸式生態遊線。',
-      summaryEn:'The Xiangshan Resort landscape proposal is now presented online as an immersive ecological route through native tree-fern habitat.',
-      image:'assets/projects/suoluo-secret/cover.webp',
-      action:{type:'project',target:'suoluo-secret-xiangshan'}
-    },
-    {
       date:'2026.07.22',
       titleZh:'“像素绿洲”高清竞赛展板完成更新',
       titleHant:'「像素綠洲」高清競賽展板完成更新',
@@ -549,9 +698,9 @@ const portalStreams = {
     },
     {
       date:'2026.07.16',
-      titleZh:'团队成员页面更新：七位研究生完整介绍上线',
-      titleHant:'團隊成員頁面更新：七位研究生完整介紹上線',
-      titleEn:'Team page updated with seven postgraduate profiles',
+      titleZh:'团队成员页面更新：六位研究生完整介绍上线',
+      titleHant:'團隊成員頁面更新：六位研究生完整介紹上線',
+      titleEn:'Team page updated with six postgraduate profiles',
       image:'assets/team/han-zhuang.webp',
       action:{type:'section',target:'team'}
     },
@@ -562,14 +711,6 @@ const portalStreams = {
       titleEn:'Hanxin Liu’s full-screen profile and three research directions launched',
       image:'assets/portrait.webp',
       action:{type:'profile',section:'top'}
-    },
-    {
-      date:'2026.06.30',
-      titleZh:'19篇论文成果完成网页化阅读整理',
-      titleHant:'19篇論文成果完成網頁化閱讀整理',
-      titleEn:'Nineteen research papers prepared for web-based reading',
-      image:'pages/baozhuo-2021/page-001.webp',
-      action:{type:'paper',target:'baozhuo-2021'}
     },
     {
       date:'2026.06.18',
@@ -584,65 +725,31 @@ const portalStreams = {
 
 const projectEditorialData = {
   'ronghu-landscape':{
-    year:'2026',
-    locationZh:'中国 · 桂林 · 榕湖饭店',locationHant:'中國 · 桂林 · 榕湖飯店',locationEn:'Ronghu Hotel, Guilin, China',
-    statusZh:'已建成 · 景观提升',statusHant:'已建成 · 景觀提升',statusEn:'Completed · Landscape Enhancement',
-    factsZh:[
-      ['设计主题','漓韵山景'],
-      ['内容结构','施工前现状 / 建成效果 / 平面技术图']
-    ],
-    factsHant:[
-      ['設計主題','漓韻山景'],
-      ['內容結構','施工前現狀 / 建成效果 / 平面技術圖']
-    ],
-    factsEn:[
-      ['Design Theme','Liyun Shanjing'],
-      ['Page Structure','Existing condition / Completed views / Plans']
-    ],
+    year:'2026',locationZh:'中国 · 桂林 · 榕湖',locationHant:'中國 · 桂林 · 榕湖',locationEn:'Ronghu, Guilin, China',
+    statusZh:'设计实践',statusHant:'設計實踐',statusEn:'Design Practice',
     sectionsZh:[
-      {insertAt:0,title:'01｜施工前现状',body:'改造前，出地面楼梯间与泄爆口以相对独立的工程体量直接暴露在园林环境中，与周边道路、绿地及酒店园林界面之间缺少连续关系。现状图作为项目的起点，用于说明景观化更新需要回应的工程条件与场地背景。'},
-      {insertAt:1,title:'02｜建成效果',body:'更新完成后，竖向构件、入口轮廓与植物配置共同形成连续的景观界面。不同视角下的建成照片展示了构筑物如何弱化原有工程体量，并在道路转角、酒店入口和园林背景之间建立更统一的空间关系。'},
-      {insertAt:5,title:'03｜平面技术图',body:'三张平面图分别对应20#楼梯、2#楼梯以及出地面楼梯间与泄爆口，重点呈现构筑物边界、出入口、通行与维护空间，以及其与周边场地关系的技术控制。'}
+      {title:'从湖岸日常出发',body:'项目从榕湖周边既有公共空间的日常使用出发，梳理步行、停留、观景与交往行为，重新组织景观节点之间的关系。设计希望让更新后的空间既回应山水城市特征，也能承载居民熟悉而松弛的湖岸生活。'},
+      {title:'自然界面与恢复体验',body:'通过植物层次、水岸界面、休憩设施与视线通廊的协同调整，强化人在行走与停留过程中的自然联结。连续而不过度的设计介入，使水、树影与城市生活共同构成可感知的恢复性环境。'},
+      {title:'从方案走向现场',body:'项目将材料、植物与施工过程一并纳入表达，关注设计意图如何在真实场地中落地。细部控制与现场反馈共同推动公共景观从图纸转化为可使用、可维护的日常空间。'}
     ],
     sectionsEn:[
-      {insertAt:0,title:'01 | Existing condition',body:'The existing stair and pressure-relief structures appeared as isolated engineering volumes in the garden setting.'},
-      {insertAt:1,title:'02 | Completed views',body:'Completed photographs show how the new vertical interface, entrances and planting integrate the structures into the surrounding garden and hotel context.'},
-      {insertAt:5,title:'03 | Technical plans',body:'Three plans document the spatial relationship among structure boundaries, access, maintenance zones and the surrounding site.'}
+      {title:'Beginning with everyday life by the lake',body:'The project starts with walking, pausing, viewing and social activity around Ronghu, reorganizing the relationships between existing public-space nodes.'},
+      {title:'Natural interfaces and restorative experience',body:'Planting layers, waterfront edges, seating and view corridors are coordinated to strengthen nature connection without overpowering the familiar lakeside setting.'},
+      {title:'From proposal to site',body:'Materials, planting and construction are presented as part of the design story, showing how spatial intentions become a usable and maintainable public landscape.'}
     ]
   },
   'feifeng-pet-healing-classroom':{
-    year:'2026',
-    locationZh:'中国 · 桂林 · 飞凤小学',locationHant:'中國 · 桂林 · 飛鳳小學',locationEn:'Feifeng Primary School, Guilin, China',
-    statusZh:'已完成 · 校园疗愈空间改造',statusHant:'已完成 · 校園療癒空間改造',statusEn:'Completed · Campus Healing Interior',
-    factsZh:[
-      ['设计主题','猫语森境'],
-      ['设计单位','桂林理工大学刘韩昕教授工作室'],
-      ['设计人员','刘韩昕 / 何霁芸 / 黄田志磊'],
-      ['完成日期','2026.07.08']
-    ],
-    factsHant:[
-      ['設計主題','貓語森境'],
-      ['設計單位','桂林理工大學劉韓昕教授工作室'],
-      ['設計人員','劉韓昕 / 何霽芸 / 黃田志磊'],
-      ['完成日期','2026.07.08']
-    ],
-    factsEn:[
-      ['Theme','Cat-Yu Senjing'],
-      ['Design Studio','Hanxin Liu Studio · Guilin University of Technology'],
-      ['Designers','Hanxin Liu / Jiyun He / Tianzhilei Huang'],
-      ['Completion','2026.07.08']
-    ],
+    year:'2026',locationZh:'中国 · 桂林 · 飞凤小学',locationHant:'中國 · 桂林 · 飛鳳小學',locationEn:'Feifeng Primary School, Guilin, China',
+    statusZh:'校园空间设计',statusHant:'校園空間設計',statusEn:'Campus Interior',
     sectionsZh:[
-      {insertAt:0,title:'01｜改造前：一间典型小学教室',body:'原空间以成排课桌、黑板、吊灯和吊扇构成标准课堂秩序。连续外窗带来良好的自然采光，但活动模式单一，缺少阅读、围坐、安静观察与宠物互动所需要的多层次空间。改造的第一步不是增加装饰，而是重新分配儿童活动、教师照护和宠物观察之间的关系。'},
-      {insertAt:2,title:'02｜方案过程：从课堂秩序到“猫语森境”',body:'设计以“猫语森境”为主题，将猫耳、猫爪和树冠等柔和形态转化为空间语言，并以原木、暖白、浅绿和浅灰建立低刺激的环境基调。阅读台阶、组合桌、展示墙和透明观察界面共同形成可学习、可停留、可观察的连续场景。'},
-      {insertAt:5,title:'03｜完成空间：让疗愈进入日常使用',body:'完成后的空间不把疗愈设定为独立活动，而是嵌入阅读、手作、围坐和宠物观察等日常行为。开放的中心区域支持集体活动，边缘的阅读与观察位置提供更安静的停留选择；透明隔断在保持视觉联系的同时，也为动物活动和教师管理建立清晰边界。'},
-      {insertAt:8,title:'04｜技术图纸：空间策略与平面落位',body:'项目最后以两张技术图收束：空间应用轴测将自然光、植物、仿生形态、展望—庇护和宠物观察等策略对应到具体构件；平面图进一步落实阅读、活动、观察、储藏与宠物区域之间的关系，使设计概念转化为可使用、可管理的空间系统。'}
+      {title:'面向儿童的日常心理支持',body:'项目把疗愈从一次性活动转化为校园日常环境的一部分。阅读、交流、观察与安静停留被组织在同一空间中，为儿童提供可选择、可退让、可互动的多层次使用方式。'},
+      {title:'自然联结与人宠互动',body:'空间以自然材料、柔和色彩与宠物友好设施建立安全、亲近的氛围。人宠互动被视作情绪表达与社会交往的媒介，同时通过明确分区保障卫生、秩序与动物福利。'},
+      {title:'小尺度空间的多重场景',body:'可调整家具与模块化界面支持课程、个体观察、小组活动和开放阅读等不同情境，使有限教室能够在日常教学与疗愈活动之间灵活转换。'}
     ],
     sectionsEn:[
-      {insertAt:0,title:'01 | Before: a conventional classroom',body:'Rows of desks, blackboards and suspended fixtures defined a single teaching mode. Good daylight existed, but the room lacked spaces for reading, retreat, observation and animal-friendly activity.'},
-      {insertAt:2,title:'02 | Design process: Cat-Yu Senjing',body:'Soft biomorphic cues, timber, warm white and pale green reorganize the classroom into connected settings for reading, gathering, observation and pet-friendly use.'},
-      {insertAt:5,title:'03 | Completed space: healing in everyday use',body:'Restorative experience is embedded in ordinary reading, making, gathering and animal observation, with transparent boundaries balancing visual contact, management and animal welfare.'},
-      {insertAt:8,title:'04 | Technical drawings',body:'An exploded spatial-application drawing and the classroom plan connect nature-connection strategies with the final organization of reading, activity, observation, storage and pet zones.'}
+      {title:'Everyday mental-health support for children',body:'Healing is embedded into the everyday school environment through spaces for reading, conversation, observation and quiet retreat.'},
+      {title:'Nature connection and human–animal interaction',body:'Natural materials, gentle color and pet-friendly facilities create a safe setting where interaction supports emotional expression and social connection.'},
+      {title:'Multiple settings at a small scale',body:'Adjustable furniture and modular interfaces allow the classroom to shift among lessons, observation, group activity and open reading.'}
     ]
   },
   'suoluo-secret-xiangshan':{
@@ -671,16 +778,43 @@ const projectEditorialData = {
       {title:'Combinable dopamine scenes',body:'Modular elements support resting, play, planting and small events while preserving flexibility for future change.'}
     ]
   },
-
+  'biophilic-micro-landscape':{
+    year:'2026',locationZh:'Biophilic Design 英文课件 · P25–P31',locationHant:'Biophilic Design 英文課件 · P25–P31',locationEn:'Biophilic Design slide deck · pages 25–31',
+    statusZh:'专题课件 · 工作坊展示',statusHant:'專題課件 · 工作坊展示',statusEn:'Workshop Deck · Selected Pages',
+    sectionsZh:[
+      {title:'从空间诊断进入微景观设计',body:'这一组页面首先把“教室中的日常空间”作为观察对象，围绕采光与视野、停留与活动、维护与参与三个维度提出现场问题与可行改进，让亲生物设计从抽象理念进入具体空间判断。'},
+      {title:'容器—植物—湿度的结构逻辑',body:'课件进一步讨论容器类型如何影响植物组合，并用微景观的五层结构说明排水、隔离、基质、表层覆盖与植物配置之间的关系，同时区分封闭与开敞容器的湿度管理差异。'},
+      {title:'具身参与、八步制作与小组组织',body:'后续内容强调在制作过程中通过触摸、观察、情感表达与照护建立人与自然的联系，并以八步制作法和小组工作坊流程，将亲生物理念转化为可操作、可教学、可协作的实践活动。'}
+    ],
+    sectionsEn:[
+      {title:'From spatial diagnosis to micro-landscape design',body:'The selected slides begin by treating the everyday classroom as an object of diagnosis, using light and view, activity and stay, and maintenance and participation as three practical dimensions for improvement.'},
+      {title:'The structural logic of container, plants and moisture',body:'The deck then explains how container type shapes plant combinations and uses a five-layer terrarium structure to clarify drainage, separation, substrate, surface cover and planting, alongside moisture management in closed versus open containers.'},
+      {title:'Embodied participation, eight steps and group workshop delivery',body:'The final pages highlight touch, observation, emotion and care as pathways of human–nature connection, translating biophilic design into an eight-step making process and a teachable group-workshop format.'}
+    ]
+  },
+  'shanshui-healing-workshop':{
+    year:'2026',locationZh:'中国 · 桂林 · 榕湖与叠彩',locationHant:'中國 · 桂林 · 榕湖與疊彩',locationEn:'Ronghu & Diecai, Guilin, China',
+    statusZh:'具身体验计划',statusHant:'具身體驗計劃',statusEn:'Embodied Program',
+    sectionsZh:[
+      {title:'把山水转化为具身体验',body:'工坊以桂林山水为真实情境，邀请参与者通过行走、观察、感知记录与互动任务重新认识日常环境。自然景观不只是观看对象，也成为情绪调节和身体认知发生的媒介。'},
+      {title:'设备与参与者展示',body:'恢复现场设备佩戴、参与者静坐与户外实验记录等图像，直观呈现具身感知设备如何进入真实场景，并与参与者的环境体验同步开展。'},
+      {title:'科技疗愈融入日常',body:'计划将感知反馈与体验记录融入活动过程，尝试建立从身体反应、主观感受到空间特征的关联，为疗愈环境研究与公众参与之间搭建可持续的实践路径。'}
+    ],
+    sectionsEn:[
+      {title:'Turning shanshui into embodied experience',body:'The workshop uses Guilin’s real landscape as a setting for walking, observation, sensory recording and interaction.'},
+      {title:'Equipment and participant demonstration',body:'Field photographs show sensing equipment, seated sessions and outdoor experimental records, making the embodied research process visible in real settings.'},
+      {title:'Technology-assisted healing in daily life',body:'Perceptual feedback and experience records connect bodily response, subjective feeling and spatial characteristics within a public-facing research program.'}
+    ]
+  }
 };
 const teamMembers = [
   {nameZh:'刘敏怡',nameEn:'Minyi Liu',degreeZh:'桂林理工大学2024级城乡规划学在读研究生',degreeHant:'桂林理工大學2024級城鄉規劃學在讀研究生',degreeEn:'2024 graduate student in Urban and Rural Planning, Guilin University of Technology',image:'assets/team/liu-minyi.webp'},
   {nameZh:'韩庄',nameEn:'Zhuang Han',degreeZh:'桂林理工大学2024级城乡规划学在读研究生',degreeHant:'桂林理工大學2024級城鄉規劃學在讀研究生',degreeEn:'2024 graduate student in Urban and Rural Planning, Guilin University of Technology',image:'assets/team/han-zhuang.webp'},
   {nameZh:'于晨阳',nameEn:'Chenyang Yu',degreeZh:'桂林理工大学2024级风景园林在读研究生',degreeHant:'桂林理工大學2024級風景園林在讀研究生',degreeEn:'2024 graduate student in Landscape Architecture, Guilin University of Technology',image:'assets/team/yu-chenyang.webp'},
   {nameZh:'潘恒恒',nameEn:'Hengheng Pan',degreeZh:'桂林理工大学2025级风景园林在读研究生',degreeHant:'桂林理工大學2025級風景園林在讀研究生',degreeEn:'2025 graduate student in Landscape Architecture, Guilin University of Technology',image:'assets/team/pan-hengheng.webp'},
-  {nameZh:'郝婉汀',nameEn:'Wanting Hao',degreeZh:'桂林理工大学2026级风景园林在读研究生',degreeHant:'桂林理工大學2026級風景園林在讀研究生',degreeEn:'2026 graduate student in Landscape Architecture, Guilin University of Technology',image:'assets/team/hao-wanting.webp'},
   {nameZh:'黄田志磊',nameEn:'Tianzhilei Huang',degreeZh:'桂林理工大学2026级城乡规划学在读研究生',degreeHant:'桂林理工大學2026級城鄉規劃學在讀研究生',degreeEn:'2026 graduate student in Urban and Rural Planning, Guilin University of Technology',image:'assets/team/huang-tianzhilei.webp'},
-  {nameZh:'何霁芸',nameEn:'Jiyun He',degreeZh:'桂林理工大学2024级风景园林在读研究生',degreeHant:'桂林理工大學2024級風景園林在讀研究生',degreeEn:'2024 graduate student in Landscape Architecture, Guilin University of Technology',image:'assets/team/he-jiyun.webp'}
+  {nameZh:'何霁芸',nameEn:'Jiyun He',degreeZh:'桂林理工大学2024级风景园林在读研究生',degreeHant:'桂林理工大學2024級風景園林在讀研究生',degreeEn:'2024 graduate student in Landscape Architecture, Guilin University of Technology',image:'assets/team/he-jiyun.webp'},
+  {nameZh:'郝婉汀',nameEn:'Wanting Hao',degreeZh:'桂林理工大学2026级风景园林在读研究生',degreeHant:'桂林理工大學2026級風景園林在讀研究生',degreeEn:'2026 graduate student in Landscape Architecture, Guilin University of Technology',image:'assets/team/hao-wanting.webp'}
 ];
 const directionShowcases = [
   {
@@ -909,18 +1043,18 @@ async function applyInPageGoogleTranslation(code){
   }
   if (activeGlobalLanguage && activeGlobalLanguage !== code) {
     activeGlobalLanguage = code;
-    localStorage.setItem('hcl-global-language', code);
+    hclSafeStorage.setItem('hcl-global-language', code);
     writeGoogleTranslationCookie(code);
     window.location.reload();
     return;
   }
   lang = 'zh';
   data = window.SITE_DATA;
-  localStorage.setItem('hcl-language', 'zh');
+  hclSafeStorage.setItem('hcl-language', 'zh');
   themeFilter = zhText.all;
   yearFilter = zhText.all;
   activeGlobalLanguage = code;
-  localStorage.setItem('hcl-global-language', code);
+  hclSafeStorage.setItem('hcl-global-language', code);
   writeGoogleTranslationCookie(code);
   applyDocumentLanguage(code);
   applyStaticText();
@@ -1065,6 +1199,7 @@ function openPortalItem(item){
   if (item.action.type === 'project') openBuiltProject(item.action.target);
   if (item.action.type === 'paper') openReader(item.action.target);
   if (item.action.type === 'profile') openPersonalProfile(item.action.section || 'top');
+  if (item.action.type === 'update') openHealingUpdate(item.action.target);
   if (item.action.type === 'section') {
     document.getElementById(item.action.target)?.scrollIntoView({behavior:'smooth',block:'start'});
   }
@@ -1351,7 +1486,6 @@ function localizedEditorialSections(info){
 }
 
 function renderProjectArticle(project){
-  projectShowcase.dataset.projectSlug = project.slug;
   const info = projectEditorialData[project.slug] || {};
   const sections = localizedEditorialSections(info);
   const captions = localizedProjectCaptions(project);
@@ -1370,8 +1504,7 @@ function renderProjectArticle(project){
 
   const sectionIndexes = new Map();
   sections.forEach((section,index)=>{
-    const automatic = sections.length === 1 ? 0 : Math.round(index * Math.max(1,project.images.length-1) / Math.max(1,sections.length-1));
-    const insertion = Number.isInteger(section.insertAt) ? Math.max(0,Math.min(project.images.length-1,section.insertAt)) : automatic;
+    const insertion = sections.length === 1 ? 0 : Math.round(index * Math.max(1,project.images.length-1) / Math.max(1,sections.length-1));
     if (!sectionIndexes.has(insertion)) sectionIndexes.set(insertion,[]);
     sectionIndexes.get(insertion).push({section,index});
   });
@@ -1390,7 +1523,7 @@ function renderProjectArticle(project){
     </figure>
   `).join('');
 
-  const projectFacts = usesTraditionalContent() ? (info.factsHant || info.factsZh || []) : (usesChineseContent() ? (info.factsZh || []) : (info.factsEn || []));
+  const pdfLabel = usesTraditionalContent() ? '開啟原始 PDF' : (usesChineseContent() ? '打开原始 PDF' : 'OPEN ORIGINAL PDF');
   projectTechnical.innerHTML = `
     <small>PROJECT DATA</small>
     <h3>${usesChineseContent()?'项目信息':'Project Information'}</h3>
@@ -1401,8 +1534,8 @@ function renderProjectArticle(project){
       <div><dt>${usesChineseContent()?'项目阶段':'Status'}</dt><dd>${status}</dd></div>
       <div><dt>${usesChineseContent()?'设计年份':'Year'}</dt><dd>${info.year || '2026'}</dd></div>
       <div><dt>${usesChineseContent()?'研究团队':'Team'}</dt><dd>${usesChineseContent()?'刘韩昕老师疗愈城市研究团队':'Hanxin Liu · Healing City Research Team'}</dd></div>
-      ${projectFacts.map(item=>`<div><dt>${item[0]}</dt><dd>${item[1]}</dd></div>`).join('')}
     </dl>
+    ${project.pdfPath ? `<a class="project-pdf-link" href="${project.pdfPath}" target="_blank" rel="noopener"><span>${pdfLabel}</span><i aria-hidden="true">↗</i></a>` : ''}
   `;
   projectGalleryCounter.textContent = `${String(currentProjectImageIndex+1).padStart(2,'0')} / ${String(allShowcaseProjects.length).padStart(2,'0')}`;
   projectGalleryPrev.disabled = currentProjectImageIndex === 0;
@@ -1463,8 +1596,8 @@ function renderTeam(){
 
   const groups = [
     {labelZh:'研究小组',labelHant:'研究小組',labelEn:'RESEARCH GROUP',members:[0,1,2]},
-    {labelZh:'研究小组',labelHant:'研究小組',labelEn:'RESEARCH GROUP',members:[3,4]},
-    {labelZh:'研究小组',labelHant:'研究小組',labelEn:'RESEARCH GROUP',members:[6,5]}
+    {labelZh:'研究小组',labelHant:'研究小組',labelEn:'RESEARCH GROUP',members:[3]},
+    {labelZh:'研究小组',labelHant:'研究小組',labelEn:'RESEARCH GROUP',members:[5,4,6]}
   ];
   const groupLabel = group=>usesTraditionalContent()?group.labelHant:(usesChineseContent()?group.labelZh:group.labelEn);
   const memberMarkup = memberIndex=>{
@@ -1637,11 +1770,11 @@ function setLanguage(code){
   }
   const leavingGlobalTranslation = Boolean(activeGlobalLanguage);
   activeGlobalLanguage = '';
-  localStorage.removeItem('hcl-global-language');
+  hclSafeStorage.removeItem('hcl-global-language');
   writeGoogleTranslationCookie('');
   lang = code;
   data = lang === 'zh-Hant' ? (window.SITE_DATA_TW || window.SITE_DATA) : window.SITE_DATA;
-  localStorage.setItem('hcl-language', lang);
+  hclSafeStorage.setItem('hcl-language', lang);
   if (leavingGlobalTranslation) {
     window.location.reload();
     return;
@@ -1799,7 +1932,7 @@ function openTeamMemberProfile(index,trigger){
   teamMemberReturnTrigger = trigger || null;
   teamMemberDetailPhoto.src = member.image;
   teamMemberDetailPhoto.alt = chinese ? `${name}团队成员照片` : `${name}, team member`;
-  teamMemberDetailCount.textContent = `TEAM MEMBER · ${String(index+2).padStart(2,'0')} / 08`;
+  teamMemberDetailCount.textContent = `TEAM MEMBER · ${String(index+2).padStart(2,'0')} / ${String(teamMembers.length+1).padStart(2,'0')}`;
   teamMemberDetailRole.textContent = chinese ? '团队成员 · TEAM MEMBER' : 'HEALING CITY LAB · TEAM MEMBER';
   teamMemberDetailName.textContent = name;
   teamMemberDetailIntro.textContent = traditional
@@ -3470,7 +3603,21 @@ function ensureGestureCue(target,key,options={}){
 }
 
 function showGestureCue(target,key,options={}){
-  return;
+  if (!target || shownGestureCues.has(key) || (document.body.classList.contains('brand-story-open') && !options.allowWhileBrand)) return;
+  const cue = ensureGestureCue(target,key,options);
+  if (!cue) return;
+  shownGestureCues.add(key);
+  window.requestAnimationFrame(()=>cue.classList.add('is-visible'));
+  const dismiss = ()=>{
+    cue.classList.remove('is-visible');
+    target.removeEventListener('touchstart',dismiss);
+    target.removeEventListener('pointerdown',dismiss);
+    target.removeEventListener('wheel',dismiss);
+  };
+  target.addEventListener('touchstart',dismiss,{passive:true});
+  target.addEventListener('pointerdown',dismiss,{passive:true});
+  target.addEventListener('wheel',dismiss,{passive:true});
+  window.setTimeout(dismiss,options.coach?2350:2600);
 }
 
 function initGestureGuides(){
@@ -3524,32 +3671,3 @@ if (activeGlobalLanguage && ALL_GOOGLE_LANGUAGE_OPTIONS.some(item => item.code =
     applyInPageGoogleTranslation(storedCode);
   }, 80);
 }
-
-
-/* R7 · desktop navigation state */
-(()=>{
-  const links = [...document.querySelectorAll('.desktop-nav [data-desktop-nav]')];
-  if (!links.length) return;
-  const sections = ['news','papers','projects','team']
-    .map(id=>document.getElementById(id))
-    .filter(Boolean);
-  const setActive = id=>{
-    links.forEach(link=>link.classList.toggle('active',link.dataset.desktopNav===id));
-  };
-  links.forEach(link=>{
-    link.addEventListener('click',()=>{
-      setActive(link.dataset.desktopNav);
-    });
-  });
-  if ('IntersectionObserver' in window){
-    const observer = new IntersectionObserver(entries=>{
-      const visible = entries
-        .filter(e=>e.isIntersecting)
-        .sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];
-      if (visible?.target?.id) setActive(visible.target.id);
-    },{root:null,rootMargin:'-22% 0px -58% 0px',threshold:[0,.08,.2,.45]});
-    sections.forEach(section=>observer.observe(section));
-  }else{
-    setActive('news');
-  }
-})();

@@ -1,0 +1,10 @@
+Healing City Lab R18 上线检查
+
+[ ] 已完整解压 ZIP（不在 ZIP 里直接双击 index.html）
+[ ] index.html、style.css、app.js、data.js 均在网站根目录
+[ ] assets/、pages/、pdfs/ 文件夹均与 index.html 同层
+[ ] 在浏览器访问 /deploy-check.html，各项资源显示正常
+[ ] /style.css 返回 CSS，而不是404/HTML
+[ ] /assets/healing-city-icon.png 能加载原版彩色Logo
+[ ] 网站首页仍有7条疗愈动态，论文成果独立保留
+[ ] 手机端和电脑端分别检查一次，刷新浏览器缓存

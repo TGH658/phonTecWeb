@@ -7,31 +7,34 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="description" content="刘韩昕老师与 Healing City Lab 响应式多语言网站：疗愈动态、十九篇论文在线阅读、疗愈项目与团队介绍。">
-  <title>刘韩昕 · Healing City Lab｜手机端 / 电脑端响应式科研网站</title>
-  <link rel="icon" type="image/png" href="assets/healing-city-icon.png?v=20260728-old-logo-final">
-  <link rel="apple-touch-icon" href="assets/healing-city-icon.png?v=20260728-old-logo-final">
-  <link rel="stylesheet" href="style.css?v=20260923-r6">
-  <link rel="stylesheet" href="mobile-only.css?v=20260923-r6">
-  <link rel="stylesheet" href="desktop.css?v=20260923-r7-dual">
+  <meta name="description" content="Healing City Lab：城市疗愈与恢复性环境研究。浏览最新实验通告、疗愈动态、论文成果、疗愈项目与团队。">
+  <title>Healing City Lab｜城市疗愈与恢复性环境研究</title>
+  <link rel="icon" type="image/png" href="assets/healing-city-icon.png?v=20261211-r17">
+  <link rel="apple-touch-icon" href="assets/healing-city-icon.png?v=20261211-r17">
+  <style id="hcl-critical-fallback">
+    :root { color-scheme: dark; }
+    html { background:#07110d; }
+    body { background:linear-gradient(180deg,#0a1912,#06110c); color:#edf4ed; margin:0; font-family:"Microsoft YaHei","微软雅黑",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+    .app { background:linear-gradient(180deg,#0b2016,#07130f); min-height:100vh; }
+    img { max-width:100%; }
+    .topbar { background:#0b2016;color:#f6f7f2; }
+    a,button { cursor:pointer; }
+    .section, .projects-view { color:#f1f5ed; }
+    .section-intro-portal { background:#0b3022; color:#f4f6f2; }
+    .section-title, .project-hero h2 { color:#eff3ed; }
+  </style>
+  <link rel="stylesheet" href="style.css?v=20261211-r18">
+  <link rel="stylesheet" href="mobile-only.css?v=20261211-r18">
 </head>
 <body class="brand-story-open">
 <div class="app">
   <header class="topbar">
     <div class="brand">
       <button class="logo" id="brandLogoButton" type="button" aria-haspopup="dialog" aria-controls="brandStory" aria-expanded="true" title="查看 Logo 设计说明">
-        <img src="assets/healing-city-icon.png?v=20260728-old-logo-final" alt="Healing City Lab 城市肌理与自然根系旧版标志">
+        <img src="assets/healing-city-icon.png?v=20261211-r17" alt="Healing City Lab 城市肌理与自然根系品牌标志">
       </button>
       <div><b>HEALING CITY LAB</b><small>RESTORATIVE ENVIRONMENT</small></div>
     </div>
-
-    <nav class="desktop-nav" aria-label="桌面端主导航">
-      <a href="#news" data-desktop-nav="news">疗愈动态</a>
-      <a href="#papers" data-desktop-nav="papers">论文成果</a>
-      <a href="#projects" data-desktop-nav="projects">疗愈项目</a>
-      <a href="#team" data-desktop-nav="team">团队介绍</a>
-    </nav>
-
     <div class="top-actions">
       <button class="music-toggle is-on" id="musicToggle" type="button" aria-pressed="true" aria-label="关闭背景音乐" title="关闭背景音乐">
         <span class="music-indicator" aria-hidden="true"><span class="music-bars"><i></i><i></i><i></i></span></span>
@@ -47,33 +50,48 @@
       <div class="section-arrival-signal"><i aria-hidden="true"></i><span data-i18n="sectionArrival">已进入新板块</span><b>01 / 04</b></div>
       <div class="section-kicker"><span>01</span><div data-i18n="libraryKicker">HEALING UPDATES</div></div>
       <h2 class="section-title"><span data-i18n="libraryTitleA">疗愈动态</span></h2>
-      <p class="section-desc" data-i18n="libraryDesc">汇集论文成果、疗愈实践与竞赛项目，点击缩略图进入完整内容。</p>
+      <p class="section-desc" data-i18n="libraryDesc">记录团队最新实验通告、疗愈实践与项目进展，按更新时间呈现。</p>
       <div class="section-opener-count"><b>06</b><span data-i18n="libraryCountLabel">项内容</span></div>
     </header>
     <div class="library-carousel" id="libraryCarousel" aria-roledescription="carousel" aria-label="疗愈动态自动轮播">
       <button class="library-arrow library-prev" id="libraryPrev" type="button" aria-label="上一项">‹</button>
       <div class="library-viewport">
         <div class="library-track" id="libraryTrack">
-          <figure class="library-slide is-poster is-active" data-library-type="paper" data-library-target="fpubh-2024" role="button" tabindex="0" aria-label="打开论文成果：古典园林与私密活动">
-            <img src="pages/fpubh-2024/page-001.webp" alt="古典园林与私密活动论文封面">
-            <figcaption class="library-slide-caption"><small>01 · 论文成果</small><h3>古典园林与私密活动</h3><span>点击阅读 ↗</span></figcaption>
+          <figure class="library-slide is-workshop-feature is-active" data-library-type="update" data-library-target="feifeng-pet-room-launch-2026-12-09" role="button" tabindex="0" aria-label="打开疗愈动态：萌宠相伴，润心育善——桂林首个公立学校萌宠心理疗愈室启用">
+            <img src="assets/updates/feifeng-pet-room-launch-2026-12-09/cover.webp" alt="桂林飞凤小学萌宠心理疗愈室启用活动合影">
+            <figcaption class="library-slide-caption">
+              <small>2026.12.09 · 最新动态</small>
+              <h3>萌宠相伴，润心育善｜<br>萌宠心理疗愈室启用</h3>
+              <span>桂林首个公立学校萌宠心理疗愈空间 · 飞凤小学</span>
+            </figcaption>
+          </figure>
+          <figure class="library-slide" data-library-type="update" data-library-target="xiamen-healthy-landscape-forum-2026-11-21" role="button" tabindex="0" aria-label="打开疗愈动态：厦门园林康养与人居健康前沿学术论坛交流">
+            <img src="assets/updates/xiamen-healthy-landscape-forum-2026-11-21/cover.webp" alt="工作室成员在厦门园林康养与人居健康学术论坛现场合影" loading="lazy">
+            <figcaption class="library-slide-caption">
+              <small>2026.11.20—21 · 学术交流</small>
+              <h3>学术交流｜赴厦门参加<br>园林康养与人居健康前沿论坛</h3>
+              <span>学术论坛 · 研究生汇报 · 跨学科交流</span>
+            </figcaption>
+          </figure>
+          <figure class="library-slide is-editorial-workshop" data-library-type="update" data-library-target="art-healing-human-factors-2026-10-22" role="button" tabindex="0" aria-label="打开最新通告：10月22日艺术疗愈与人因工程工作坊（设备培训与志愿者招募）">
+            <img src="assets/updates/art-healing-2026-10-22/02.webp" alt="艺术疗愈与人因工程工作坊：专业人员现场准备感知设备">
+            <figcaption class="library-slide-caption">
+              <small>2026.10.22 · ART HEALING / HUMAN FACTORS</small>
+              <h3>艺术疗愈与<br>人因工程工作坊</h3>
+              <span>学院联合讲座 · 设备演示与培训 · 志愿者招募</span>
+            </figcaption>
+          </figure>
+          <figure class="library-slide is-shanshui-merged" data-library-type="update" data-library-target="ronghu-diecai-2026" role="button" tabindex="0" aria-label="打开疗愈动态：山水情境疗愈工坊｜榕湖·叠彩具身体验">
+            <img src="assets/healing-plan/01.jpg" alt="参与者在桂林山水绿地佩戴设备开展具身体验" loading="lazy">
+            <figcaption class="library-slide-caption"><small>2026.05—06 · 具身体验</small><h3>山水情境疗愈工坊｜榕湖·叠彩具身体验</h3><span>山水场景 · 环境感知 · 多模态设备测试</span></figcaption>
           </figure>
           <figure class="library-slide" data-library-type="project" data-library-target="ronghu-landscape" role="button" tabindex="0" aria-label="打开疗愈项目：榕湖景观提升项目">
             <img src="assets/projects/ronghu/01.webp" alt="榕湖景观提升项目" loading="lazy">
-            <figcaption class="library-slide-caption"><small>02 · 疗愈项目</small><h3>榕湖景观提升项目</h3><span>点击查看 ↗</span></figcaption>
+            <figcaption class="library-slide-caption"><small>2026.05 · 景观实践</small><h3>榕湖景观提升项目</h3><span>景观提升 · 空间更新</span></figcaption>
           </figure>
-          <figure class="library-slide is-poster is-top-aligned" data-library-type="project" data-library-target="pixel-oasis" role="button" tabindex="0" aria-label="打开竞赛项目：像素绿洲">
-            <img src="assets/projects/pixel-oasis/cover-hd.webp" alt="竞赛项目像素绿洲高清展板" loading="lazy">
-            <figcaption class="library-slide-caption"><small>03 · 竞赛项目</small><h3>像素绿洲</h3><span>点击查看 ↗</span></figcaption>
-          </figure>
-          <figure class="library-slide is-poster is-long-title" data-library-type="paper" data-library-target="guilin-waterfront-2025" role="button" tabindex="0" aria-label="打开论文成果：私密性活动视角下环境恢复性效应测度与感知偏好研究"><img src="pages/guilin-waterfront-2025/page-001.webp" alt="私密性活动视角下环境恢复性效应测度与感知偏好研究论文封面" loading="lazy"><figcaption class="library-slide-caption"><small>04 · 论文成果</small><h3>私密性活动视角下环境恢复性效应测度与感知偏好研究——以桂林滨水公共空间为例</h3><span>点击阅读 ↗</span></figcaption></figure>
           <figure class="library-slide is-top-aligned" data-library-type="update" data-library-target="flower-letter-2026" role="button" tabindex="0" aria-label="打开疗愈动态：花笺寄情，春日抚心">
             <img src="assets/updates/flower-letter-2026/01.webp" alt="花笺寄情，春日抚心疗愈植物手作活动" loading="lazy">
-            <figcaption class="library-slide-caption"><small>06 · 疗愈活动</small><h3>花笺寄情，春日抚心</h3><span>点击查看完整内容 ↗</span></figcaption>
-          </figure>
-          <figure class="library-slide" data-library-type="update" data-library-target="ronghu-diecai-2026" role="button" tabindex="0" aria-label="打开疗愈动态：榕湖叠彩疗愈工坊体验">
-            <img src="assets/updates/ronghu-diecai-2026/02.webp" alt="榕湖叠彩疗愈工坊现场体验与记录" loading="lazy">
-            <figcaption class="library-slide-caption"><small>07 · 具身体验</small><h3>榕湖｜叠彩疗愈工坊体验</h3><span>点击查看完整内容 ↗</span></figcaption>
+            <figcaption class="library-slide-caption"><small>05 · 疗愈活动</small><h3>花笺寄情，春日抚心</h3><span>点击查看完整内容 ↗</span></figcaption>
           </figure>
         </div>
       </div>
@@ -89,7 +107,7 @@
     <section class="project-hero section-intro-portal section-intro-portal-paper" data-section-portal="papers" data-portal-index="02">
       <div class="project-watermark" aria-hidden="true">02</div>
       <div class="section-arrival-signal"><i aria-hidden="true"></i><span data-i18n="sectionArrival">已进入新板块</span><b>02 / 04</b></div>
-      <div class="project-kicker"><span>PUBLICATIONS</span> / PAPERS</div>
+      <div class="section-kicker portal-kicker"><span>02</span><div data-i18n="projectsKicker">PUBLICATIONS / PAPERS</div></div>
       <h2 data-i18n="projectsTitle">论文成果</h2>
       <p data-i18n="projectsDesc">19篇论文原件完整保留。点击成果卡片查看中间页，再次点击进入原文阅读。</p>
       <div class="project-total section-opener-count"><b id="paperCount">19</b><span data-i18n="paperCountLabel">篇论文成果</span></div>
@@ -116,7 +134,7 @@
       <div class="section-kicker"><span>03</span><div data-i18n="builtProjectsKicker">HEALING PROJECTS</div></div>
       <h2 class="section-title"><span data-i18n="builtProjectsTitleA">疗愈项目</span></h2>
       <p class="section-desc" data-i18n="builtProjectsDesc">呈现团队已完成和正在推进的疗愈环境实践与竞赛探索，点击项目卡片进入完整项目长页。</p>
-      <div class="section-opener-count"><b>04</b><span data-i18n="builtProjectCountLabel">个项目内容</span></div>
+      <div class="section-opener-count"><b>05</b><span data-i18n="builtProjectCountLabel">个项目内容</span></div>
     </header>
     <div class="built-projects-grid" id="builtProjectsGrid"></div>
     <div class="project-subsection-head">
@@ -376,7 +394,7 @@
     </div>
     <div class="sheet-body achievement-body" id="achievementSwipeViewport">
       <div class="achievement-track" id="achievementTrack">
-        <div data-achieve-panel="projects" class="achievement-slide list-card active" id="projectList" aria-hidden="false"></div>
+        <div data-achieve-panel="projects" class="achievement-slide list-card active" id="projectList" aria-hidden="true"></div>
         <div data-achieve-panel="papers" class="achievement-slide list-card" id="paperListPanel" aria-hidden="true"></div>
         <div data-achieve-panel="books" class="achievement-slide book-grid" id="bookGrid" aria-hidden="true"></div>
       </div>
@@ -447,6 +465,10 @@
         <img id="directionStoryImage" src="" alt="">
         <figcaption id="directionStoryCaption">COLLAGE / RESEARCH MATERIAL</figcaption>
       </figure>
+      <div class="direction-story-scroll-hint" id="directionStoryScrollHint" aria-hidden="true">
+        <span>上下滑动查看完整拼贴</span>
+        <i>↓</i>
+      </div>
       <section class="direction-story-copy">
         <small id="directionStoryKicker">URBAN DESIGN / 01</small>
         <h2 id="directionStoryTitle">城市设计</h2>
@@ -472,7 +494,7 @@
       <div class="brand-story-logo-frame">
         <span class="brand-story-axis axis-x" aria-hidden="true"></span>
         <span class="brand-story-axis axis-y" aria-hidden="true"></span>
-        <img id="brandStoryLogo" src="assets/healing-city-icon.png?v=20260728-old-logo-final" alt="">
+        <img id="brandStoryLogo" src="assets/healing-city-icon.png?v=20261211-r17" alt="">
       </div>
     </div>
     <div class="brand-story-copy">
@@ -482,6 +504,7 @@
       <div class="brand-story-rule" aria-hidden="true"></div>
       <h3>LOGO CONCEPT</h3>
       <p id="brandStoryDescription">LOGO以树干、枝脉与根系贯通城市建筑肌理，象征自然生命力融入城市空间。方形构图呼应网站理性的界面秩序，黄绿配色传达生态修复、身心疗愈与人境共生的研究愿景。</p>
+      <p class="brand-story-team-note">团队聚焦建筑、城乡规划与风景园林交叉领域，致力于构建面向健康疗愈的环境设计研究体系。研究方向融合具身技术、神经认知等前沿科技，关注空间环境对感知、行为与身心健康的影响机制，推动健康疗愈理念在建筑、规划与景观设计中的应用研究与创新实践。</p>
     </div>
     <button class="brand-entry-trigger" id="brandEntryTrigger" type="button" aria-label="轻触进入网页">
       <span class="brand-entry-touch" aria-hidden="true"><i></i></span>
@@ -493,7 +516,21 @@
 <audio id="bgMusic" src="assets/audio/background-music.mp3" preload="auto" playsinline></audio>
 <div class="translation-toast" id="translationToast" role="status" aria-live="polite"></div>
 <div id="google_translate_element" class="google-translate-engine" aria-hidden="true"></div>
-<script src="data.js?v=20260723-hd-thumbnails-v4"></script>
-<script src="app.js?v=20260923-r7-dual"></script>
+<script src="data.js?v=20261211-r18"></script>
+<script src="app.js?v=20261211-r18"></script>
+<script id="hcl-deploy-diagnostic">
+window.addEventListener('load', function() {
+  const cssLink = [...document.querySelectorAll('link[rel="stylesheet"]')].find(e => e.getAttribute('href')?.includes('style.css'));
+  const hero = document.querySelector('.brand-story-logo-frame img');
+  const missingCode = !window.SITE_DATA || !document.querySelector('.library-dots button,.library-dots span,.library-dots i');
+  const missingLogo = !!(hero && hero.complete && hero.naturalWidth === 0);
+  if (!missingCode && !missingLogo) return;
+  const note = document.createElement('aside');
+  note.id='hcl-resource-alert';
+  note.style.cssText='position:fixed;z-index:99999;left:14px;right:14px;bottom:14px;margin:auto;max-width:560px;padding:14px 18px;border:1px solid #c1d899;border-radius:12px;background:#18352b;color:#fff;font:14px/1.65 Microsoft YaHei,sans-serif;box-shadow:0 8px 28px #0008';
+  note.textContent='网站素材未完整加载。请解压 ZIP 后，将 index.html、style.css、app.js、data.js 和 assets 等文件夹一起上传到网站根目录；可打开 deploy-check.html 检查路径。';
+  document.body.appendChild(note);
+});
+</script>
 </body>
 </html>

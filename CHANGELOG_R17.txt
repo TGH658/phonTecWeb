@@ -1,0 +1,10 @@
+Healing City Lab — R17 visual restoration / responsive deployment
+Date: 2026-12-11
+Base: R16 full deployment package (all R16 material retained).
+
+1. Re-enabled the intended desktop CSS breakpoints (disabled in R16 at 99999px), preserving the existing deep-green brand identity.
+2. Removed forced 430px desktop mobile-only canvas. Mobile, tablet and desktop layouts now vary by viewport.
+3. Added critical fallback colors to the HTML head and a diagnostic notice if essential scripts/images fail to load.
+4. Guarded localStorage so blocking storage during local previews will not abort website JavaScript.
+5. Added a standalone deployment resource checker and local-server launcher scripts.
+6. The 7 existing healing updates remain; the independent paper archive remains unchanged.

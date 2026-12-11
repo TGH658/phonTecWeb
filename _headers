@@ -1,0 +1,10 @@
+/index.html
+  Cache-Control: no-cache, must-revalidate
+/style.css
+  Cache-Control: no-cache, must-revalidate
+/mobile-only.css
+  Cache-Control: no-cache, must-revalidate
+/app.js
+  Cache-Control: no-cache, must-revalidate
+/data.js
+  Cache-Control: no-cache, must-revalidate
