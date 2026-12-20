@@ -43,6 +43,14 @@ let translationToastTimer = null;
 let googleTranslateLoadPromise = null;
 
 const zhText = {
+  welcomeSubtitle: "城市疗愈与恢复性环境研究",
+  welcomeAbout: "关于我们 · ABOUT",
+  welcomeAbout1: "Healing City Lab 是一支以具身疗愈为方向、聚焦城市疗愈与恢复性环境的设计研究型设计团队。当城市从效率的逻辑中生长，我们更愿意停下脚步，问一个朴素的问题：我们生活的空间，能不能让人真正放松下来，重新感受到自己？",
+  welcomeAbout2: "我们以建筑、规划、景观为基础，联合医学、心理、人因、教育等领域的伙伴开展跨学科合作，借助前沿具身科技，探索空间与具身智能的融合，以循证设计的方法，尝试一种不同于以往的环境设计：不再仅凭经验，而是让空间对人的影响变得可观测、可验证、可预测。",
+  welcomeAbout3: "我们主张，自然性、体验性与健康性并非彼此并列的目标，只是在同一空间中相互交织、共同生成的人居品质——让疗愈走出专用场所，回归日常生活，使每一次行走与停留，都成为人与环境相互滋养的日常实践。",
+  welcomeConnect: "加入我们 · CONNECT",
+  welcomeConnectCopy: "欢迎与我们一同探索人境共生的更多可能。",
+  welcomeEnter: "进入网站",
   heroEyebrow: 'HEALING CITY / 2026',
   heroTitleA: '让城市', heroTitleB: '成为疗愈',
   scrollDown:'向下浏览',
@@ -51,8 +59,8 @@ const zhText = {
   libraryKicker:'HEALING UPDATES', libraryTitleA:'疗愈动态', libraryTitleB:'', libraryDesc:'记录团队最新实验通告、疗愈实践与项目进展，按更新时间呈现。', libraryCountLabel:'项内容', libraryAuto:'AUTO SCROLL · 4.3秒自动切换',
   newsKicker:'HEALING NEWS EXPRESS', newsTitleA:'疗愈研究，', newsTitleB:'正在发生。', newsDesc:'汇集团队近期浏览的新文章与研究线索，为访客持续推送疗愈环境、城市健康与生态设计的新观点。', newsStatus:'TEAM CURATED · 持续更新', profileResearchTitle:'主要研究方向', profileResearchDesc:'完整展示城市设计、城市公共空间与疗愈环境、生态园林城市三项主要研究方向，点击卡片进入全屏滑动浏览。',
   portalHealing:'疗愈新闻', portalTeam:'团队动态', portalMore:'查看详情',
-  builtProjectsKicker:'HEALING PROJECTS', builtProjectsTitleA:'疗愈项目', builtProjectsTitleB:'', builtProjectsDesc:'呈现团队已完成和正在推进的疗愈环境实践与竞赛探索，点击项目卡片进入完整项目长页。', builtProjectCountLabel:'个项目内容', competitionTitle:'竞赛项目',
-  teamKicker:'THE HEALING CITY TEAM', teamTitleA:'团队介绍', teamTitleB:'', teamDesc:'由刘韩昕教授与七位研究生共同组成，点击成员头像进入个人介绍。', teamCountLabel:'位团队成员', teamLeader:'负责人 / 刘韩昕', teamLeaderEn:'TEAM LEADER', teamRoster:'团队成员', teamRosterEn:'TEAM MEMBERS', teamOrder:'排名不分先后 · TEAM MEMBERS',
+  builtProjectsKicker:'HEALING PROJECTS', builtProjectsTitleA:'疗愈项目', builtProjectsTitleB:'', builtProjectsDesc:'呈现团队已完成和正在推进的疗愈环境实践与竞赛探索，点击项目卡片进入完整项目长页。', builtProjectCountLabel:'个项目内容', competitionTitle:'竞赛与工作营成果',
+  teamKicker:'THE HEALING CITY TEAM', teamTitleA:'团队介绍', teamTitleB:'', teamDesc:'由刘韩昕副教授及其研究生组成，与王晓、宾国澍两位合作教师共同开展城市疗愈与恢复性环境设计研究。', teamLeaderCredential:'副教授 · 博士', teamLeader:'负责人 / 刘韩昕', teamLeaderEn:'TEAM LEADER', teamRoster:'团队成员', teamRosterEn:'TEAM MEMBERS', teamOrder:'排名不分先后 · TEAM MEMBERS',
   aboutKicker:'ABOUT THE LAB', aboutTitleA:'山水不是背景，', aboutTitleB:'而是身心恢复的媒介。', school:'桂林理工大学',
   moreProfile:'查看详细资料', moreAchievements:'查看科研成果概览', moreDirections:'主要研究方向',
   projectsKicker:'PUBLICATIONS / PAPERS', projectsTitle:'论文成果', projectsDesc:'19篇论文原件完整保留。点击成果卡片查看中间页，再次点击进入原文阅读。',
@@ -72,6 +80,14 @@ const zhText = {
 
 
 const zhHantText = {
+  welcomeSubtitle: "城市療癒與恢復性環境研究",
+  welcomeAbout: "關於我們 · ABOUT",
+  welcomeAbout1: "Healing City Lab 是一支以具身療癒為方向、聚焦城市療癒與恢復性環境的設計研究型設計團隊。當城市從效率的邏輯中生長，我們更願意停下腳步，問一個樸素的問題：我們生活的空間，能不能讓人真正放鬆下來，重新感受到自己？",
+  welcomeAbout2: "我們以建築、規劃、景觀為基礎，聯合醫學、心理、人因、教育等領域的夥伴開展跨學科合作，借助前沿具身科技，探索空間與具身智能的融合，以循證設計的方法，嘗試一種不同於以往的環境設計：不再僅憑經驗，而是讓空間對人的影響變得可觀測、可驗證、可預測。",
+  welcomeAbout3: "我們主張，自然性、體驗性與健康性並非彼此並列的目標，只是在同一空間中相互交織、共同生成的人居品質——讓療癒走出專用場所，回歸日常生活，使每一次行走與停留，都成為人與環境相互滋養的日常實踐。",
+  welcomeConnect: "加入我們 · CONNECT",
+  welcomeConnectCopy: "歡迎與我們一同探索人境共生的更多可能。",
+  welcomeEnter: "進入網站",
   heroEyebrow: 'HEALING CITY / 2026',
   heroTitleA: '讓城市', heroTitleB: '成為療癒',
   scrollDown:'向下瀏覽',
@@ -80,8 +96,8 @@ const zhHantText = {
   libraryKicker:'HEALING UPDATES', libraryTitleA:'療癒動態', libraryTitleB:'', libraryDesc:'記錄團隊最新實驗通告、療癒實踐與項目進展，按更新時間呈現。', libraryCountLabel:'項內容', libraryAuto:'AUTO SCROLL · 4.3秒自動切換',
   newsKicker:'HEALING NEWS EXPRESS', newsTitleA:'療癒研究，', newsTitleB:'正在發生。', newsDesc:'匯集團隊近期瀏覽的新文章與研究線索，為訪客持續推送療癒環境、城市健康與生態設計的新觀點。', newsStatus:'TEAM CURATED · 持續更新', profileResearchTitle:'主要研究方向', profileResearchDesc:'完整展示城市設計、城市公共空間與療癒環境、生態園林城市三項主要研究方向，點擊卡片進入全螢幕滑動瀏覽。',
   portalHealing:'療癒新聞', portalTeam:'團隊動態', portalMore:'查看詳情',
-  builtProjectsKicker:'HEALING PROJECTS', builtProjectsTitleA:'療癒項目', builtProjectsTitleB:'', builtProjectsDesc:'呈現團隊已完成和正在推進的療癒環境實踐與競賽探索，點擊項目卡片進入完整項目長頁。', builtProjectCountLabel:'個項目內容', competitionTitle:'競賽項目',
-  teamKicker:'THE HEALING CITY TEAM', teamTitleA:'團隊介紹', teamTitleB:'', teamDesc:'由劉韓昕教授與七位研究生共同組成，點擊成員頭像進入個人介紹。', teamCountLabel:'位團隊成員', teamLeader:'負責人 / 劉韓昕', teamLeaderEn:'TEAM LEADER', teamRoster:'團隊成員', teamRosterEn:'TEAM MEMBERS', teamOrder:'排名不分先後 · TEAM MEMBERS',
+  builtProjectsKicker:'HEALING PROJECTS', builtProjectsTitleA:'療癒項目', builtProjectsTitleB:'', builtProjectsDesc:'呈現團隊已完成和正在推進的療癒環境實踐與競賽探索，點擊項目卡片進入完整項目長頁。', builtProjectCountLabel:'個項目內容', competitionTitle:'競賽與工作營成果',
+  teamKicker:'THE HEALING CITY TEAM', teamTitleA:'團隊介紹', teamTitleB:'', teamDesc:'由劉韓昕副教授及其研究生組成，與王曉、賓國澍兩位合作教師共同開展城市療癒與恢復性環境設計研究。', teamLeaderCredential:'副教授 · 博士', teamLeader:'負責人 / 劉韓昕', teamLeaderEn:'TEAM LEADER', teamRoster:'團隊成員', teamRosterEn:'TEAM MEMBERS', teamOrder:'排名不分先後 · TEAM MEMBERS',
   aboutKicker:'ABOUT THE LAB', aboutTitleA:'山水不是背景，', aboutTitleB:'而是身心恢復的媒介。', school:'桂林理工大學',
   moreProfile:'查看詳細資料', moreAchievements:'查看科研成果概覽', moreDirections:'主要研究方向',
   projectsKicker:'PUBLICATIONS / PAPERS', projectsTitle:'論文成果', projectsDesc:'19篇論文原件完整保留。點擊成果卡片查看中間頁，再次點擊進入原文閱讀。',
@@ -100,6 +116,14 @@ const zhHantText = {
 };
 
 const enText = {
+  welcomeSubtitle: "Urban Healing & Restorative Environment Research",
+  welcomeAbout: "ABOUT",
+  welcomeAbout1: "Healing City Lab is a design research team focused on embodied healing, urban healing and restorative environments. As cities grow according to the logic of efficiency, we prefer to pause and ask a simple question: can the spaces we live in help us truly relax and reconnect with ourselves?",
+  welcomeAbout2: "Grounded in architecture, planning and landscape architecture, we collaborate across medicine, psychology, human factors and education. By drawing on emerging embodied technologies and exploring the integration of space and embodied intelligence, we pursue evidence-based design that makes the effects of environments on people observable, verifiable and predictable.",
+  welcomeAbout3: "We see nature, experience and health not as independent goals but as intertwined qualities of the living environment. We aim to bring healing beyond dedicated spaces and into everyday life, so that every walk and pause becomes an opportunity for people and their environments to nourish each other.",
+  welcomeConnect: "CONNECT",
+  welcomeConnectCopy: "Join us in exploring more possibilities for human–environment coexistence.",
+  welcomeEnter: "Enter website",
   heroEyebrow: 'HEALING CITY / 2026',
   heroTitleA: 'Make the city', heroTitleB: 'a place for healing',
   scrollDown:'Scroll down',
@@ -108,8 +132,8 @@ const enText = {
   libraryKicker:'HEALING UPDATES', libraryTitleA:'Healing Updates', libraryTitleB:'', libraryDesc:'Updates on research sessions, healing practices and projects, presented with the latest notice first.', libraryCountLabel:'items', libraryAuto:'AUTO SCROLL · 4.3 SECONDS',
   newsKicker:'HEALING NEWS EXPRESS', newsTitleA:'Healing research, ', newsTitleB:'as it happens.', newsDesc:'A team-curated stream of newly discovered articles and research leads across healing environments, urban health and ecological design.', newsStatus:'TEAM CURATED · UPDATED REGULARLY', profileResearchTitle:'Major Research Directions', profileResearchDesc:'The three retained directions are Urban Design, Urban Public Space & Healing Environments, and Ecological Garden City. Open a card for the full-screen swipe story.',
   portalHealing:'Healing News', portalTeam:'Team Updates', portalMore:'View details',
-  builtProjectsKicker:'HEALING PROJECTS', builtProjectsTitleA:'Healing Projects', builtProjectsTitleB:'', builtProjectsDesc:'Completed, ongoing and competition-based healing-environment practices. Open a card for the full project story.', builtProjectCountLabel:'projects', competitionTitle:'Competition Projects',
-  teamKicker:'THE HEALING CITY TEAM', teamTitleA:'Team', teamTitleB:'', teamDesc:'Hanxin Liu and seven graduate researchers. Open a portrait for the member profile.', teamCountLabel:'team members', teamLeader:'Team Leader / Hanxin Liu', teamLeaderEn:'TEAM LEADER', teamRoster:'Team Members', teamRosterEn:'TEAM MEMBERS', teamOrder:'IN NO PARTICULAR ORDER · TEAM MEMBERS',
+  builtProjectsKicker:'HEALING PROJECTS', builtProjectsTitleA:'Healing Projects', builtProjectsTitleB:'', builtProjectsDesc:'Completed, ongoing and competition-based healing-environment practices. Open a card for the full project story.', builtProjectCountLabel:'projects', competitionTitle:'Competitions & Workshop Outcomes',
+  teamKicker:'THE HEALING CITY TEAM', teamTitleA:'Team', teamTitleB:'', teamDesc:'Led by Associate Professor Hanxin Liu and his graduate students, the team collaborates with faculty members Wang Xiao and Bin Guoshu on urban healing and restorative environment design research.', teamLeaderCredential:'Associate Professor · PhD', teamLeader:'Team Leader / Hanxin Liu', teamLeaderEn:'TEAM LEADER', teamRoster:'Team Members', teamRosterEn:'TEAM MEMBERS', teamOrder:'IN NO PARTICULAR ORDER · TEAM MEMBERS',
   aboutKicker:'ABOUT THE LAB', aboutTitleA:'Shanshui is not a backdrop, ', aboutTitleB:'but a medium for restoration.', school:'Guilin University of Technology',
   moreProfile:'View detailed profile', moreAchievements:'View research overview', moreDirections:'Major research directions',
   projectsKicker:'PUBLICATIONS / PAPERS', projectsTitle:'Academic Publications', projectsDesc:'All 19 original papers are preserved. Tap a card for the intermediate page, then tap again to open the full text.',
@@ -263,6 +287,124 @@ const healingUpdateData = {
     "Graduate academic presentation by a studio member"
   ]
 },
+  'feifeng-pet-room-followup-2026-12-19': {
+  "kicker": "EVIDENCE-BASED DESIGN · FIELD STUDY",
+  "dateZh": "2026年12月19日 · 研究进展",
+  "dateHant": "2026年12月19日 · 研究進展",
+  "dateEn": "19 DECEMBER 2026 · FIELD STUDY UPDATE",
+  "placeZh": "桂林市飞凤小学 · 宠物疗愈教室",
+  "placeHant": "桂林市飛鳳小學 · 寵物療癒教室",
+  "placeEn": "Pet Healing Classroom, Feifeng Primary School, Guilin",
+  "titleZh": "从设计走向循证｜飞凤小学宠物疗愈教室持续性体验评估",
+  "titleHant": "從設計走向循證｜飛鳳小學寵物療癒教室持續性體驗評估",
+  "titleEn": "From Design to Evidence | Follow-up Evaluation of Feifeng Primary School’s Pet Healing Classroom",
+  "descZh": "飞凤小学宠物疗愈教室建成启用后，Healing City Lab 团队开展了现场体验与数据采集，并计划在校园内持续开展使用后评估。教室落成并不是研究的终点。我们希望通过心境问卷、空间设计评价与可穿戴生理测量相结合的方式，了解真实使用情境中师生的空间体验及体验前后的状态变化，为教室后续优化和校园恢复性环境设计积累依据。",
+  "descHant": "飛鳳小學寵物療癒教室建成啟用後，Healing City Lab 團隊開展了現場體驗與資料採集，並計劃在校園內持續開展使用後評估。教室落成並不是研究的終點。我們希望透過心境問卷、空間設計評價與穿戴式生理測量相結合的方式，了解真實使用情境中師生的空間體驗及體驗前後的狀態變化，為教室後續優化和校園恢復性環境設計累積依據。",
+  "descEn": "Following the opening of the pet healing classroom at Feifeng Primary School, Healing City Lab has conducted on-site experiences and data collection and plans to continue post-occupancy evaluation in the school. The completion of the classroom is not the end of the research. By combining mood questionnaires, spatial design evaluations and wearable physiological measurements in a real school setting, the study aims to understand teachers’ and students’ experiences and changes in their state before and after each session, informing classroom refinement and restorative campus design.",
+  "sectionsZh": [
+    {
+      "title": "固定时段，持续记录真实体验",
+      "body": "后续体验活动计划在每周一、周二开展，每日开放两个研究时段：上午9:00至12:00，下午15:00至17:00，具体轮次由学校协调确认。首阶段拟邀请40名三至六年级学生与40名在职教师自愿参与，安排20轮体验，每轮2名学生、2名教师，单次时长30分钟。以上为计划人数与轮次，并非已经完成的样本数量。"
+    },
+    {
+      "title": "30分钟的体验与评估",
+      "body": "前5分钟填写简式心境问卷，随后15分钟按照个人意愿进行自主空间体验，最后10分钟完成心境后测及简短空间体验评价。现场已开展生理手环佩戴与设备记录，研究结合可穿戴手环采集体验过程中的生理数据，并通过体验前后评价了解参与者的即时感受。量表版本、设备型号及具体测量指标以后续确认的研究方案为准。"
+    },
+    {
+      "title": "分区体验，尊重人宠双方",
+      "body": "学生在无直接接触猫咪的观察区活动，可选择观察猫咪、绘画速写、静坐、微景观照护或交流；教师在独立的宠物区开展观察或由现场人员引导的近距离互动。学生与教师的活动分区独立、分别引导，参与者可自主选择是否参与每项活动，猫咪也保有自由躲藏和退避的空间。"
+    },
+    {
+      "title": "从空间体验到循证设计",
+      "body": "团队希望将师生的主观体验、前后心境评价、空间设计评分及拟采集的生理数据相互参照，分析空间使用中的需求与问题，而非预先假定疗愈效果。研究开展应以校方协调、参与者自愿、知情同意及数据去标识化处理为前提，未成年人参与还需监护人同意。研究数据用于空间体验与设计评价，不用于个体医学或心理诊断。"
+    }
+  ],
+  "sectionsHant": [
+    {
+      "title": "固定時段，持續記錄真實體驗",
+      "body": "後續體驗活動計劃在每週一、週二開展，每日開放兩個研究時段：上午9:00至12:00，下午15:00至17:00，具體輪次由學校協調確認。首階段擬邀請40名三至六年級學生與40名在職教師自願參與，安排20輪體驗，每輪2名學生、2名教師，單次時長30分鐘。以上為計劃人數與輪次，並非已經完成的樣本數量。"
+    },
+    {
+      "title": "30分鐘的體驗與評估",
+      "body": "前5分鐘填寫簡式心境問卷，隨後15分鐘按照個人意願進行自主空間體驗，最後10分鐘完成心境後測及簡短空間體驗評價。現場已開展生理手環佩戴與設備記錄，研究結合穿戴式手環採集體驗過程中的生理資料，並透過體驗前後評價了解參與者的即時感受。量表版本、設備型號及具體測量指標以後續確認的研究方案為準。"
+    },
+    {
+      "title": "分區體驗，尊重人寵雙方",
+      "body": "學生在無直接接觸貓咪的觀察區活動，可選擇觀察貓咪、繪畫速寫、靜坐、微景觀照護或交流；教師在獨立的寵物區開展觀察或由現場人員引導的近距離互動。學生與教師的活動分區獨立、分別引導，參與者可自主選擇是否參與每項活動，貓咪也保有自由躲藏和退避的空間。"
+    },
+    {
+      "title": "從空間體驗到循證設計",
+      "body": "團隊希望將師生的主觀體驗、前後心境評價、空間設計評分及擬採集的生理資料相互參照，分析空間使用中的需求與問題，而非預先假定療癒效果。研究開展應以校方協調、參與者自願、知情同意及資料去識別化處理為前提，未成年人參與還需監護人同意。研究資料用於空間體驗與設計評價，不用於個體醫學或心理診斷。"
+    }
+  ],
+  "sectionsEn": [
+    {
+      "title": "Regular sessions to document real experiences",
+      "body": "Follow-up activities are planned for Mondays and Tuesdays, with sessions scheduled within 9:00–12:00 and 15:00–17:00 each day. Individual times will be coordinated with the school. The initial plan is to invite 40 students in grades 3–6 and 40 current teachers to volunteer across 20 sessions, each involving two students and two teachers for 30 minutes. These are planned participant and session totals, not the number of participants who have already completed the study."
+    },
+    {
+      "title": "A 30-minute experience and evaluation",
+      "body": "Participants complete a brief mood questionnaire during the first five minutes, spend the next 15 minutes in self-directed spatial activities, and complete a post-experience mood questionnaire and short spatial experience assessment during the final ten minutes. The field sessions have included wristband fitting and device recording; wearable wristbands are used to collect physiological data during the experience. Questionnaire versions, device models and measurement variables will follow the confirmed research protocol."
+    },
+    {
+      "title": "Separate activity zones and respect for participants and cats",
+      "body": "Students remain in a no-direct-contact observation zone and can observe cats, draw, sit quietly, care for miniature gardens or converse. Teachers use a separate pet area for observation or supervised close interaction. The two groups are guided independently. Participants may decline any activity, and cats are free to retreat and hide."
+    },
+    {
+      "title": "From experience to evidence-based design",
+      "body": "The team aims to compare subjective experiences, pre- and post-session mood assessments, spatial design ratings and planned physiological measurements to examine needs and issues in the classroom, without assuming a healing effect in advance. Research should be conducted with school coordination, voluntary participation, informed consent and de-identification of data; minors also require guardian consent. The data are intended for environmental experience and design assessment, not individual medical or psychological diagnosis."
+    }
+  ],
+  "images": [
+    "assets/updates/feifeng-pet-room-followup-2026-12-19/235311.webp",
+    "assets/updates/feifeng-pet-room-followup-2026-12-19/235613.webp",
+    "assets/updates/feifeng-pet-room-followup-2026-12-19/235612.webp",
+    "assets/updates/feifeng-pet-room-followup-2026-12-19/field-06-observation.webp",
+    "assets/updates/feifeng-pet-room-followup-2026-12-19/field-07-wearables.webp",
+    "assets/updates/feifeng-pet-room-followup-2026-12-19/field-08-fitting.webp",
+    "assets/updates/feifeng-pet-room-followup-2026-12-19/field-09-monitoring.webp",
+    "assets/updates/feifeng-pet-room-followup-2026-12-19/field-10-spatial-experience.webp",
+    "assets/updates/feifeng-pet-room-followup-2026-12-19/235506_0_1_3148885.webp",
+    "assets/updates/feifeng-pet-room-followup-2026-12-19/235503.webp"
+  ],
+  "captionsZh": [
+    "数据采集当天：学生在教室中自主开展活动，远景可见观察区与宠物区的空间关系",
+    "隔着透明界面观察猫咪：学生与引导人员在分区空间内交流",
+    "现场手作体验：学生展示自己的作品",
+    "研究人员陪同学生在透明展示界面外观察猫咪",
+    "参与学生佩戴生理手环，现场记录设备准备情况",
+    "研究人员协助学生佩戴和调整生理手环",
+    "现场同步进行手环佩戴检查与平板设备记录",
+    "研究人员陪同学生在宠物疗愈教室内开展空间体验",
+    "宠物区现场：成人参与者在猫咪陪伴下交流",
+    "宠物区现场：成人参与者与猫咪近距离互动"
+  ],
+  "captionsHant": [
+    "資料採集當天：學生在教室中自主開展活動，遠景可見觀察區與寵物區的空間關係",
+    "隔著透明界面觀察貓咪：學生與引導人員在分區空間內交流",
+    "現場手作體驗：學生展示自己的作品",
+    "研究人員陪同學生在透明展示介面外觀察貓咪",
+    "參與學生佩戴生理手環，現場記錄設備準備情況",
+    "研究人員協助學生佩戴和調整生理手環",
+    "現場同步進行手環佩戴檢查與平板設備記錄",
+    "研究人員陪同學生在寵物療癒教室內開展空間體驗",
+    "寵物區現場：成人參與者在貓咪陪伴下交流",
+    "寵物區現場：成人參與者與貓咪近距離互動"
+  ],
+  "captionsEn": [
+    "Data collection day: students take part in activities inside the classroom, showing the relationship between the observation and pet zones",
+    "Observing a cat through the transparent partition and conversing with an activity facilitator",
+    "Hands-on activity: students show their creations",
+    "A researcher accompanies a student observing cats through the transparent display partition",
+    "Participating students wear physiological wristbands during on-site equipment preparation",
+    "A researcher assists students in fitting and adjusting physiological wristbands",
+    "Wristband fitting checks and recording on a tablet during the field session",
+    "A researcher accompanies students during the spatial experience in the pet healing classroom",
+    "Adults converse in the pet area with cats nearby",
+    "Close interaction between adult participants and cats in the pet area"
+  ]
+},
+
   'feifeng-pet-room-launch-2026-12-09': {
     kicker:'HEALING CLASSROOM · SCHOOL UPDATE',
     dateZh:'2026年12月9日 · 疗愈动态',
@@ -342,45 +484,94 @@ const healingUpdateData = {
     captionsEn:['Workshop poster: Art Healing & Human Factors','Pre-session setup: technical support and equipment arrival','Case sharing: nature audiovisual experience and post-stress recovery','Live demonstration: EEG and multimodal testing process','Multimodal wristbands and wearable brain–computer interface devices']
   },
   'teachers-day-micro-landscape-2026': {
-    kicker:"TEACHERS' DAY · MICRO-LANDSCAPE WORKSHOP",
-    dateZh:'2026年9月10日（教师节）',
-    dateHant:'2026年9月10日（教師節）',
-    dateEn:'10 SEPTEMBER 2026 · TEACHERS’ DAY',
-    placeZh:'桂林市飞凤小学',
-    placeHant:'桂林市飛鳳小學',
-    placeEn:'Feifeng Primary School · Guilin',
-    titleZh:'教师节专题｜飞凤小学微景观制作活动',
-    titleHant:'教師節專題｜飛鳳小學微景觀製作活動',
-    titleEn:'Teachers’ Day Special · Feifeng Primary School Micro-landscape Workshop',
-    descZh:'2026年9月10日教师节，Healing City Lab 在桂林市飞凤小学开展微景观制作活动。活动以自然联结与亲自然疗愈为线索，通过植物配置、微型场景营造与现场交流，让教师在动手创作中感受绿色环境带来的放松、愉悦与节日仪式感，并完成属于自己的微景观作品。',
-    descHant:'2026年9月10日教師節，Healing City Lab 在桂林市飛鳳小學開展微景觀製作活動。活動以自然聯結與親自然療癒為線索，透過植物配置、微型場景營造與現場交流，讓教師在動手創作中感受綠色環境帶來的放鬆、愉悅與節日儀式感，並完成屬於自己的微景觀作品。',
-    descEn:'On Teachers’ Day, 10 September 2026, Healing City Lab held a micro-landscape workshop at Feifeng Primary School in Guilin. Framed by nature connectedness and nature-based healing, the activity combined planting, miniature scene-making and shared reflection, allowing teachers to experience relaxation, pleasure and a meaningful festive ritual through hands-on creation.',
-    sectionsZh:[
-      {title:'自然联结与疗愈导入',body:'活动从自然联结与亲自然疗愈出发，通过现场讲解将植物、微景观与日常身心恢复联系起来，为后续制作建立清晰的体验线索。'},
-      {title:'微景观制作与共同创作',body:'参与教师围绕植物、土壤、容器与微型场景进行组合，在材料选择、种植与细节营造中完成个人作品，并通过交流与协作共享制作过程。'},
-      {title:'作品完成与教师节纪念',body:'从现场制作到成品展示，微景观成为教师节当天可被触摸、观察并带回日常生活的自然媒介，也记录了团队与飞凤小学共同开展疗愈实践的一次真实现场。'}
-    ],
-    sectionsHant:[
-      {title:'自然聯結與療癒導入',body:'活動從自然聯結與親自然療癒出發，透過現場講解將植物、微景觀與日常身心恢復連結起來，為後續製作建立清晰的體驗線索。'},
-      {title:'微景觀製作與共同創作',body:'參與教師圍繞植物、土壤、容器與微型場景進行組合，在材料選擇、種植與細節營造中完成個人作品，並透過交流與協作共享製作過程。'},
-      {title:'作品完成與教師節紀念',body:'從現場製作到成品展示，微景觀成為教師節當天可被觸摸、觀察並帶回日常生活的自然媒介，也記錄了團隊與飛鳳小學共同開展療癒實踐的一次真實現場。'}
-    ],
-    sectionsEn:[
-      {title:'Nature connectedness and healing introduction',body:'The workshop began with a short introduction linking plants, miniature landscapes and everyday restoration through the lens of nature connectedness and nature-based healing.'},
-      {title:'Hands-on micro-landscape making',body:'Teachers composed plants, soil, containers and miniature scene elements, developing their own pieces through planting, detailed arrangement and shared making.'},
-      {title:'Completed works as a Teachers’ Day memory',body:'From the making process to the final group display, each micro-landscape became a tangible natural medium that could be observed, cared for and taken back into everyday life.'}
-    ],
-    images:[
-      'assets/updates/teachers-day-micro-landscape-2026/poster.webp',
-      'assets/updates/teachers-day-micro-landscape-2026/02.webp',
-      'assets/updates/teachers-day-micro-landscape-2026/03.webp',
-      'assets/updates/teachers-day-micro-landscape-2026/04.webp',
-      'assets/updates/teachers-day-micro-landscape-2026/05.webp'
-    ],
-    captionsZh:['教师节专题活动海报','活动现场：自然联结与亲自然疗愈内容导入','微景观制作：植物、土壤与容器的现场组合','教师参与制作与现场交流','活动合影与微景观作品展示'],
-    captionsHant:['教師節專題活動海報','活動現場：自然聯結與親自然療癒內容導入','微景觀製作：植物、土壤與容器的現場組合','教師參與製作與現場交流','活動合影與微景觀作品展示'],
-    captionsEn:['Teachers’ Day special workshop poster','Workshop introduction to nature connectedness and nature-based healing','Hands-on composition of plants, soil and containers','Teachers making micro-landscapes and exchanging ideas','Group presentation of completed micro-landscape works']
-  },
+  "kicker": "TEACHERS’ DAY · NATURE CONNECTEDNESS WORKSHOP",
+  "dateZh": "2026年9月10日 · 校园疗愈实践",
+  "dateHant": "2026年9月10日 · 校園療癒實踐",
+  "dateEn": "10 SEPTEMBER 2026 · SCHOOL HEALING PRACTICE",
+  "placeZh": "桂林市飞凤小学",
+  "placeHant": "桂林市飛鳳小學",
+  "placeEn": "Feifeng Primary School · Guilin",
+  "titleZh": "巧手润心灵，微光悦己身｜飞凤小学植物微景观疗愈沙龙",
+  "titleHant": "巧手潤心靈，微光悅己身｜飛鳳小學植物微景觀療癒沙龍",
+  "titleEn": "Nurturing the Mind through Handcraft · Feifeng Primary School Micro-landscape Healing Workshop",
+  "descZh": "2026年9月10日，桂林理工大学刘韩昕工作室走进桂林市飞凤小学，面向学校教师开展植物微景观疗愈沙龙。活动将自然联结主题讲座与植物微景观手工制作相结合，让教师在日常教学工作之余，重新感受自然、关注自我，体验亲手创造绿色空间的乐趣。",
+  "descHant": "2026年9月10日，桂林理工大學劉韓昕工作室走進桂林市飛鳳小學，面向學校教師開展植物微景觀療癒沙龍。活動將自然聯結主題講座與植物微景觀手工製作相結合，讓教師在日常教學工作之餘，重新感受自然、關注自我，體驗親手創造綠色空間的樂趣。",
+  "descEn": "On 10 September 2026, the Hanxin Liu Studio at Guilin University of Technology visited Feifeng Primary School in Guilin to hold a plant micro-landscape healing workshop for teachers. Combining a talk on nature connectedness with hands-on creation, the event invited teachers to reconnect with nature, attend to their own well-being and experience the joy of creating a small green space.",
+  "sectionsZh": [
+    {
+      "title": "从自然联结到亲生物疗愈",
+      "body": "何霁芸以《基于自然联结的植物微景观疗愈沙龙活动》为主题，围绕自然接触、情感体验、美感、意义与生命关怀，介绍人与自然建立联系的多种路径，探讨如何将亲自然疗愈理念融入校园及日常生活。"
+    },
+    {
+      "title": "用双手创造属于自己的自然世界",
+      "body": "在手工实践环节，教师们通过选择植物、铺设基质、栽植绿植、布置苔藓和景观小品，将自然材料组合成一座座独具特色的微型花园，在观察、触摸与创作中体验人与自然的互动。活动课件以感知自然、选择自然、创造自然、表达自然、关怀自然、分享自然为体验线索，将自然联结的理念转化为可以亲身参与的制作过程。"
+    },
+    {
+      "title": "让自然联结延续至日常生活",
+      "body": "活动不仅关注作品的完成，也强调后续对植物的观察与照料。通过将微景观带回工作和生活空间，让自然体验从一次集体活动延伸至日常，探索面向教师群体的低门槛、可持续的亲自然疗愈实践。"
+    }
+  ],
+  "sectionsHant": [
+    {
+      "title": "從自然聯結到親生物療癒",
+      "body": "何霽芸以《基於自然聯結的植物微景觀療癒沙龍活動》為主題，圍繞自然接觸、情感體驗、美感、意義與生命關懷，介紹人與自然建立聯繫的多種路徑，探討如何將親自然療癒理念融入校園及日常生活。"
+    },
+    {
+      "title": "用雙手創造屬於自己的自然世界",
+      "body": "在手工實踐環節，教師們透過選擇植物、鋪設基質、栽植綠植、布置苔蘚和景觀小品，將自然材料組合成一座座獨具特色的微型花園，在觀察、觸摸與創作中體驗人與自然的互動。活動課件以感知自然、選擇自然、創造自然、表達自然、關懷自然、分享自然為體驗線索，將自然聯結的理念轉化為可以親身參與的製作過程。"
+    },
+    {
+      "title": "讓自然聯結延續至日常生活",
+      "body": "活動不僅關注作品的完成，也強調後續對植物的觀察與照料。透過將微景觀帶回工作和生活空間，讓自然體驗從一次集體活動延伸至日常，探索面向教師群體的低門檻、可持續的親自然療癒實踐。"
+    }
+  ],
+  "sectionsEn": [
+    {
+      "title": "From nature connectedness to biophilic healing",
+      "body": "In the talk “Plant Micro-landscape Healing Workshop Based on Nature Connectedness,” Jiyun He introduced five pathways for connecting with nature: contact, emotion, beauty, meaning and compassion. The session explored how nature-based healing principles might be integrated into school settings and everyday life."
+    },
+    {
+      "title": "Creating a small natural world by hand",
+      "body": "Teachers selected plants, prepared planting substrates, planted greenery and arranged moss and miniature ornaments to create individual gardens. Observation, touch and creative making offered a direct way to engage with nature. The workshop materials followed six experiential steps: sensing, choosing, creating, expressing, caring for and sharing nature, turning the concept of nature connectedness into hands-on participation."
+    },
+    {
+      "title": "Extending nature connectedness into everyday life",
+      "body": "Beyond completing the pieces, the workshop emphasized continued observation and plant care. Bringing the miniature gardens into work and living spaces extends the experience beyond the group activity, exploring accessible and sustainable nature-based practices for teachers."
+    }
+  ],
+  "images": [
+    "assets/updates/teachers-day-micro-landscape-2026/235610.webp",
+    "assets/updates/teachers-day-micro-landscape-2026/235609.webp",
+    "assets/updates/teachers-day-micro-landscape-2026/235608.webp",
+    "assets/updates/teachers-day-micro-landscape-2026/235607.webp",
+    "assets/updates/teachers-day-micro-landscape-2026/235606.webp",
+    "assets/updates/teachers-day-micro-landscape-2026/235605.webp"
+  ],
+  "captionsZh": [
+    "自然联结主题讲座：飞凤小学教师节工会活动现场",
+    "教师将植物与基质放入玻璃容器，制作微型花园",
+    "微景观手工实践：现场交流与制作指导",
+    "教师布置种植材料，共同完成微景观",
+    "活动交流：展示亲手制作的绿色作品",
+    "参与活动的教师与团队合影，展示植物微景观作品"
+  ],
+  "captionsHant": [
+    "自然聯結主題講座：飛鳳小學教師節工會活動現場",
+    "教師將植物與基質放入玻璃容器，製作微型花園",
+    "微景觀手工實踐：現場交流與製作指導",
+    "教師布置種植材料，共同完成微景觀",
+    "活動交流：展示親手製作的綠色作品",
+    "參與活動的教師與團隊合影，展示植物微景觀作品"
+  ],
+  "captionsEn": [
+    "Talk on nature connectedness during the Teachers’ Day union event",
+    "Teachers create small gardens with plants and substrate in glass containers",
+    "Hands-on micro-landscape making, conversation and guidance",
+    "Teachers arrange planting materials and create their gardens",
+    "Sharing and displaying a handmade green creation",
+    "Teachers and the team pose with their plant micro-landscape creations"
+  ]
+},
   'flower-letter-2026': {
     kicker:'HEALING FLORAL WORKSHOP',
     dateZh:'2026年4月26日',
@@ -512,7 +703,7 @@ const builtProjects = [
       'assets/projects/ronghu/01.webp',
       'assets/projects/ronghu/02.webp',
       'assets/projects/ronghu/03.webp',
-      'assets/projects/ronghu/04.webp',
+      'assets/projects/ronghu/04-clean-r27.webp',
       'assets/projects/ronghu/05.webp'
     ]
   },
@@ -537,8 +728,55 @@ const builtProjects = [
       'assets/projects/feifeng/05.webp'
     ]
   },
+{
+  "index": "03",
+  "slug": "feifeng-pet-healing-classroom-progress",
+  "kicker": "FEIFENG PRIMARY SCHOOL / BUILT PROJECT",
+  "titleZh": "飞凤小学宠物疗愈教室｜建成与使用进展",
+  "titleHant": "飛鳳小學寵物療癒教室｜建成與使用進展",
+  "titleEn": "Feifeng Pet Healing Classroom | Completion and Use",
+  "descZh": "以桂林市飞凤小学64㎡既有教室为改造对象，将亲生物设计与自然联结转化为儿童友好的校园环境。教室已建成启用，后续持续开展真实空间体验与使用后评估。",
+  "descHant": "以桂林市飛鳳小學64㎡既有教室為改造對象，將親生物設計與自然聯結轉化為兒童友好的校園環境。教室已建成啟用，後續持續開展真實空間體驗與使用後評估。",
+  "descEn": "A 64 m² classroom renovation at Feifeng Primary School in Guilin translates biophilic design and nature connectedness into a child-friendly school environment. The classroom is complete and in use, with follow-up spatial experience and post-occupancy evaluation underway.",
+  "tagZh": "建成实践",
+  "tagHant": "建成實踐",
+  "tagEn": "BUILT PROJECT",
+  "coverImage": "assets/projects/feifeng-progress/235400.webp",
+  "images": [
+    "assets/projects/feifeng-progress/235398.webp",
+    "assets/projects/feifeng-progress/235394.webp",
+    "assets/projects/feifeng-progress/235395.webp",
+    "assets/projects/feifeng-progress/235396.webp",
+    "assets/projects/feifeng-progress/235397.webp",
+    "assets/projects/feifeng-progress/235400.webp"
+  ],
+  "captionsZh": [
+    "教室整体空间效果展示：自然色彩、木质家具与透明人宠界面",
+    "空间设计效果图：阅读休憩区与猫咪活动区",
+    "建成细部：宠物生活与休息设施",
+    "建成细部：猫咪攀爬设施与曲线台阶",
+    "建成细部：猫咪休息与照护设施",
+    "教室建成现场全景：学生观察区与猫咪活动区"
+  ],
+  "captionsHant": [
+    "教室整體空間效果展示：自然色彩、木質家具與透明人寵界面",
+    "空間設計效果圖：閱讀休憩區與貓咪活動區",
+    "建成細部：寵物生活與休息設施",
+    "建成細部：貓咪攀爬設施與曲線台階",
+    "建成細部：貓咪休息與照護設施",
+    "教室建成現場全景：學生觀察區與貓咪活動區"
+  ],
+  "captionsEn": [
+    "Overall spatial visualization: natural colors, wooden furniture and transparent human–animal boundary",
+    "Design rendering: reading and resting area alongside the cat activity zone",
+    "Built detail: pet living and resting facilities",
+    "Built detail: cat climbing structures and curved steps",
+    "Built detail: cat resting and care facilities",
+    "Completed classroom: student observation and cat activity zones"
+  ]
+},
   {
-    index:'03',
+    index:'04',
     slug:'suoluo-secret-xiangshan',
     kicker:'SUOLUO SECRET REALM / XIANGSHAN RESORT',
     titleZh:'桫椤秘境——佛山大香山度假区景观提升',
@@ -602,7 +840,7 @@ const competitionProjects = [
     tagZh:'教学工作坊',
     tagHant:'教學工作坊',
     tagEn:'TEACHING WORKSHOP',
-    coverImage:'assets/projects/biophilic-micro-landscape/cover.webp',
+    coverImage:'assets/projects/biophilic-micro-landscape/cover-field-r31.webp',
     pdfPath:'pdfs/biophilic-design-micro-landscape-P25-P31.pdf',
     captionsZh:[
       '日常空间诊断练习','容器类型决定植物组合','微景观构成与湿度管理','微景观制作中的具身参与','八步制作法（上）','八步制作法（下）','小组工作坊组织'
@@ -616,8 +854,130 @@ const competitionProjects = [
     images:[
       'assets/projects/biophilic-micro-landscape/page-01.webp','assets/projects/biophilic-micro-landscape/page-02.webp','assets/projects/biophilic-micro-landscape/page-03.webp','assets/projects/biophilic-micro-landscape/page-04.webp','assets/projects/biophilic-micro-landscape/page-05.webp','assets/projects/biophilic-micro-landscape/page-06.webp','assets/projects/biophilic-micro-landscape/page-07.webp'
     ]
-  }
+  },
+{
+  "index": "03",
+  "slug": "qingchen-house-pet-healing-classroom",
+  "kicker": "QINGCHEN HOUSE / COMPETITION PROJECT",
+  "titleZh": "晴晨屋·宠物疗愈教室",
+  "titleHant": "晴晨屋·寵物療癒教室",
+  "titleEn": "Qingchen House · Pet Healing Classroom",
+  "descZh": "校园亲生物设计与儿童疗愈实践，以桂林市飞凤小学为例，呈现既有教室改造、亲生物设计转译、人宠共融情境与项目研究展板。",
+  "descHant": "校園親生物設計與兒童療癒實踐，以桂林市飛鳳小學為例，呈現既有教室改造、親生物設計轉譯、人寵共融情境與項目研究展板。",
+  "descEn": "Biophilic school design and child-focused restorative practice at Feifeng Primary School, Guilin, presenting classroom renovation, design translation, human–animal scenarios and the research-oriented project board.",
+  "tagZh": "竞赛项目",
+  "tagHant": "競賽項目",
+  "tagEn": "COMPETITION",
+  "coverImage": "assets/projects/qingchen-house/235251.webp",
+  "boardPath": "assets/projects/qingchen-house/235251.webp",
+  "images": [
+    "assets/projects/qingchen-house/235251.webp"
+  ],
+  "captionsZh": [
+    "晴晨屋·宠物疗愈教室｜竞赛展板原图"
+  ],
+  "captionsHant": [
+    "晴晨屋·寵物療癒教室｜競賽展板原圖"
+  ],
+  "captionsEn": [
+    "Qingchen House · Pet Healing Classroom | Original competition board"
+  ]
+}
 ];
+competitionProjects.push(...[
+  {
+    "index": "04",
+    "slug": "digitalfutures-he-jiyun",
+    "kicker": "DIGITALFUTURES 2025 / WORKSHOP",
+    "coverImage": "assets/projects/digitalfutures-he-jiyun/cover.jpeg",
+    "pdfPath": "pdfs/digitalfutures-he-jiyun-selected.pdf",
+    "images": [
+      "assets/projects/digitalfutures-he-jiyun/page-16.webp",
+      "assets/projects/digitalfutures-he-jiyun/page-17.webp",
+      "assets/projects/digitalfutures-he-jiyun/page-18.webp"
+    ],
+    "titleZh": "数字未来工作营｜Smart Eyes on the Street",
+    "titleHant": "數字未來工作營｜Smart Eyes on the Street",
+    "titleEn": "DigitalFUTURES Workshop | Smart Eyes on the Street",
+    "descZh": "2025年7月，同济大学数字未来暑期工作营围绕公共空间、计算机视觉与生成式人工智能展开探索，呈现M3小组成果、现场交流及实践记录。",
+    "descHant": "2025年7月，同濟大學數字未來暑期工作營圍繞公共空間、計算機視覺與生成式人工智能展開探索，呈現M3小組成果、現場交流及實踐記錄。",
+    "descEn": "The July 2025 DigitalFUTURES summer workshop at Tongji University explored digital methods for urban public space. This feature presents the M3 group outcomes, exhibition and workshop documentation exploring public space, computer vision and generative AI.",
+    "tagZh": "工作营成果",
+    "tagHant": "工作營成果",
+    "tagEn": "WORKSHOP OUTCOME",
+    "captionsZh": [
+      "工作营主题 Smart Eyes on the Street 与参营合影（原PDF第16页）",
+      "M3小组展板与导师指导交流（原PDF第17页）",
+      "工作营团队交流、成果展示与现场体验（原PDF第18页）"
+    ],
+    "captionsHant": [
+      "工作營主題 Smart Eyes on the Street 與參營合影（原PDF第16頁）",
+      "M3小組展板與導師指導交流（原PDF第17頁）",
+      "工作營團隊交流、成果展示與現場體驗（原PDF第18頁）"
+    ],
+    "captionsEn": [
+      "Smart Eyes on the Street theme and workshop group photo (source PDF p. 16)",
+      "M3 group board and instructor exchange (source PDF p. 17)",
+      "Workshop collaboration, exhibition and on-site activities (source PDF p. 18)"
+    ]
+  },
+  {
+    "index": "05",
+    "slug": "digitalfutures-huang-tianzhilei",
+    "kicker": "DIGITALFUTURES 2025 / WORKSHOP",
+    "coverImage": "assets/projects/digitalfutures-huang-tianzhilei/cover.webp",
+    "pdfPath": "pdfs/digitalfutures-huang-tianzhilei-selected.pdf",
+    "images": [
+      "assets/projects/digitalfutures-huang-tianzhilei/page-02.webp",
+      "assets/projects/digitalfutures-huang-tianzhilei/page-03.webp",
+      "assets/projects/digitalfutures-huang-tianzhilei/page-04.webp",
+      "assets/projects/digitalfutures-huang-tianzhilei/page-16.webp",
+      "assets/projects/digitalfutures-huang-tianzhilei/page-17.webp",
+      "assets/projects/digitalfutures-huang-tianzhilei/page-18.webp",
+      "assets/projects/digitalfutures-huang-tianzhilei/page-21.webp",
+      "assets/projects/digitalfutures-huang-tianzhilei/cover.webp"
+    ],
+    "titleZh": "数字未来工作营｜NEBULA 混合现实瑜伽疗愈场",
+    "titleHant": "數字未來工作營｜NEBULA 混合現實瑜伽療癒場",
+    "titleEn": "DigitalFUTURES Workshop | NEBULA Mixed-Reality Yoga Healing Field",
+    "descZh": "2025同济大学数字未来工作营成果，结合混合现实、深度相机与脑电反馈探索动态瑜伽场景中的身体行为计算、虚实空间交互及具身体验。",
+    "descHant": "2025同濟大學數字未來工作營成果，結合混合現實、深度相機與腦電反饋探索動態瑜伽場景中的身體行為計算、虛實空間交互及具身體驗。",
+    "descEn": "A 2025 DigitalFUTURES workshop outcome combining mixed reality, depth cameras and EEG feedback to explore bodily behaviour, spatial interaction and embodied experience in dynamic yoga.",
+    "tagZh": "工作营成果",
+    "tagHant": "工作營成果",
+    "tagEn": "WORKSHOP OUTCOME",
+    "captionsZh": [
+      "混合现实与人居环境设计的工作营背景（原PDF第2页）",
+      "BodyMR 与行为计算工具的工作框架（原PDF第3页）",
+      "具身形态学理论基础（原PDF第4页）",
+      "DigitalFUTURES 2025 工作营主题（原PDF第16页）",
+      "ZED 动态捕捉、设备与数据记录（原PDF第17页）",
+      "MR 眼镜体验与计算设计界面（原PDF第18页）",
+      "瑜伽体验、骨骼关键点捕捉与波形记录（原PDF第21页）",
+      "NEBULA 项目海报、成果表达及参营记录（补充成果图）"
+    ],
+    "captionsHant": [
+      "混合現實與人居環境設計的工作營背景（原PDF第2頁）",
+      "BodyMR 與行為計算工具的工作框架（原PDF第3頁）",
+      "具身形態學理論基礎（原PDF第4頁）",
+      "DigitalFUTURES 2025 工作營主題（原PDF第16頁）",
+      "ZED 動態捕捉、設備與數據記錄（原PDF第17頁）",
+      "MR 眼鏡體驗與計算設計界面（原PDF第18頁）",
+      "瑜伽體驗、骨骼關鍵點捕捉與波形記錄（原PDF第21頁）",
+      "NEBULA 項目海報、成果表達及參營記錄（補充成果圖）"
+    ],
+    "captionsEn": [
+      "Mixed reality and inhabited-space design context (source PDF p. 2)",
+      "BodyMR and behavioural computation framework (source PDF p. 3)",
+      "Embodied morphology reference (source PDF p. 4)",
+      "DigitalFUTURES 2025 workshop theme (source PDF p. 16)",
+      "ZED motion capture, equipment and data recordings (source PDF p. 17)",
+      "MR headset experience and computational design interface (source PDF p. 18)",
+      "Yoga experience, skeletal keypoints and waveforms (source PDF p. 21)",
+      "NEBULA poster, final presentation and workshop record (supplementary image)"
+    ]
+  }
+]);
 const featureProjects = [
   {
     index:'05',
@@ -642,6 +1002,20 @@ const featureProjects = [
 const allShowcaseProjects = [...builtProjects,...competitionProjects,...featureProjects];
 const portalStreams = {
   healing:[
+{
+    "date": "2026.12.19",
+    "titleZh": "从设计走向循证｜飞凤小学宠物疗愈教室持续性体验评估",
+    "titleHant": "從設計走向循證｜飛鳳小學寵物療癒教室持續性體驗評估",
+    "titleEn": "From Design to Evidence | Follow-up Evaluation of Feifeng Primary School’s Pet Healing Classroom",
+    "summaryZh": "团队已开展现场体验与数据采集，后续每周一、周二持续评估，结合心境问卷、空间设计评价与拟使用的可穿戴生理手环。",
+    "summaryHant": "團隊已開展現場體驗與資料採集，後續每週一、週二持續評估，結合心境問卷、空間設計評價與擬使用的穿戴式生理手環。",
+    "summaryEn": "On-site activity and data collection have begun. Further evaluation on Mondays and Tuesdays will combine mood questionnaires, spatial design evaluation and planned wearable physiological measurements.",
+    "image": "assets/updates/feifeng-pet-room-followup-2026-12-19/235311.webp",
+    "action": {
+        "type": "update",
+        "target": "feifeng-pet-room-followup-2026-12-19"
+    }
+},
     {
       date:'2026.12.09',
       titleZh:'萌宠相伴，润心育善｜桂林首个公立学校萌宠心理疗愈室启用',
@@ -698,9 +1072,9 @@ const portalStreams = {
     },
     {
       date:'2026.07.16',
-      titleZh:'团队成员页面更新：六位研究生完整介绍上线',
-      titleHant:'團隊成員頁面更新：六位研究生完整介紹上線',
-      titleEn:'Team page updated with six postgraduate profiles',
+      titleZh:'团队成员页面更新：研究生个人介绍上线',
+      titleHant:'團隊成員頁面更新：研究生個人介紹上線',
+      titleEn:'Team page updated with postgraduate profiles',
       image:'assets/team/han-zhuang.webp',
       action:{type:'section',target:'team'}
     },
@@ -752,6 +1126,84 @@ const projectEditorialData = {
       {title:'Multiple settings at a small scale',body:'Adjustable furniture and modular interfaces allow the classroom to shift among lessons, observation, group activity and open reading.'}
     ]
   },
+  'feifeng-pet-healing-classroom-progress':{
+  "year": "2026",
+  "locationZh": "广西桂林市飞凤小学",
+  "locationHant": "廣西桂林市飛鳳小學",
+  "locationEn": "Feifeng Primary School, Guilin, Guangxi, China",
+  "statusZh": "已建成启用 · 使用后评估",
+  "statusHant": "已建成啟用 · 使用後評估",
+  "statusEn": "Completed and in use · Post-occupancy evaluation",
+  "projectNameZh": "飞凤小学宠物疗愈教室",
+  "projectNameHant": "飛鳳小學寵物療癒教室",
+  "projectNameEn": "Feifeng Primary School Pet Healing Classroom",
+  "projectTypeZh": "儿童友好型校园疗愈空间",
+  "projectTypeHant": "兒童友好型校園療癒空間",
+  "projectTypeEn": "Child-friendly restorative school environment",
+  "areaZh": "64㎡",
+  "areaHant": "64㎡",
+  "areaEn": "64 m²",
+  "conceptZh": "亲生物设计与自然联结",
+  "conceptHant": "親生物設計與自然聯結",
+  "conceptEn": "Biophilic design and nature connectedness",
+  "teamZh": "桂林理工大学刘韩昕工作室",
+  "teamHant": "桂林理工大學劉韓昕工作室",
+  "teamEn": "Hanxin Liu Studio, Guilin University of Technology",
+  "sectionsZh": [
+    {
+      "title": "让自然走进课堂",
+      "body": "项目位于桂林市飞凤小学，以校园内64㎡既有教室为改造对象，探索亲生物设计理念在儿童友好型校园空间中的应用。不同于以教学功能为主的传统教室，我们希望通过真实生命的参与，为儿童创造一个能够亲近自然、舒缓情绪、感知生命的校园空间。"
+    },
+    {
+      "title": "从观察到退避：四种人宠相处情境",
+      "body": "设计以自然联结为导向，将动物观察、自然探索与日常阅读融入空间。透明界面组织学生观察区与猫咪活动区，支持观察、接近、互动、退避四种情境。儿童可自主选择观察与接近，教师在相应区域引导互动，参与者可以主动退出；猫咪也拥有自主选择和退避的空间。设计旨在构建儿童、教师与猫咪之间安全、适度且可持续的相处关系。"
+    },
+    {
+      "title": "兼顾儿童体验与动物需求",
+      "body": "温润的木质材料、柔和的自然色彩与富有生命意象的空间形态，共同营造具有亲和力的室内环境。猫咪活动区设置攀爬栖架、休息箱与照护设施，为猫咪保留自主停留和躲藏的选择。在关注儿童感受的同时，设计将动物的自主性纳入空间组织。"
+    },
+    {
+      "title": "从设计方案到建成使用",
+      "body": "教室已于2026年12月9日正式启用。团队在建成空间中开展体验活动与数据采集，并计划通过心境问卷、空间评价和可穿戴生理测量开展后续使用评估。空间落成是循证研究的新起点，后续将结合真实使用反馈持续完善设计与活动组织，不预先断言疗愈效果。让自然走进课堂，让关爱在日常相处中发生。"
+    }
+  ],
+  "sectionsHant": [
+    {
+      "title": "讓自然走進課堂",
+      "body": "項目位於桂林市飛鳳小學，以校園內64㎡既有教室為改造對象，探索親生物設計理念在兒童友好型校園空間中的應用。不同於以教學功能為主的傳統教室，我們希望透過真實生命的參與，為兒童創造一個能夠親近自然、舒緩情緒、感知生命的校園空間。"
+    },
+    {
+      "title": "從觀察到退避：四種人寵相處情境",
+      "body": "設計以自然聯結為導向，將動物觀察、自然探索與日常閱讀融入空間。透明界面組織學生觀察區與貓咪活動區，支持觀察、接近、互動、退避四種情境。兒童可自主選擇觀察與接近，教師在相應區域引導互動，參與者可以主動退出；貓咪也擁有自主選擇和退避的空間。設計旨在構建兒童、教師與貓咪之間安全、適度且可持續的相處關係。"
+    },
+    {
+      "title": "兼顧兒童體驗與動物需求",
+      "body": "溫潤的木質材料、柔和的自然色彩與富有生命意象的空間形態，共同營造具有親和力的室內環境。貓咪活動區設置攀爬棲架、休息箱與照護設施，為貓咪保留自主停留和躲藏的選擇。在關注兒童感受的同時，設計將動物的自主性納入空間組織。"
+    },
+    {
+      "title": "從設計方案到建成使用",
+      "body": "教室已於2026年12月9日正式啟用。團隊在建成空間中開展體驗活動與資料採集，並計劃透過心境問卷、空間評價和穿戴式生理測量開展後續使用評估。空間落成是循證研究的新起點，後續將結合真實使用回饋持續完善設計與活動組織，不預先斷言療癒效果。讓自然走進課堂，讓關愛在日常相處中發生。"
+    }
+  ],
+  "sectionsEn": [
+    {
+      "title": "Bringing nature into the classroom",
+      "body": "This project renovates an existing 64 m² classroom at Feifeng Primary School, Guilin, to explore biophilic design in a child-friendly school setting. Unlike a conventional teaching-focused classroom, the presence of living animals creates opportunities for children to encounter nature, unwind and engage with other living beings."
+    },
+    {
+      "title": "From observation to retreat: four human–animal scenarios",
+      "body": "Animal observation, nature exploration and everyday reading are incorporated into the space. The transparent interface separates the student observation area and cat activity zone, supporting observation, approach, interaction and retreat. Children may choose to observe or approach the interface; teachers guide interaction in the appropriate area. Both people and cats retain opportunities to step away. The design seeks an appropriate, safe and sustainable relationship among children, teachers and cats."
+    },
+    {
+      "title": "Children’s experiences and animal needs",
+      "body": "Warm wood, gentle natural colors and life-inspired forms create an inviting environment. Climbing perches, resting boxes and care facilities provide choices for the cats to stay or hide. Animal autonomy is integrated into spatial organization alongside children’s experiences."
+    },
+    {
+      "title": "From design to everyday use",
+      "body": "The classroom officially opened on 9 December 2026. The team has conducted on-site experiences and data collection, with further post-occupancy evaluation planned through mood questionnaires, spatial ratings and wearable physiological measurements. Completion is a new starting point for evidence-based design; future improvements will be informed by actual use rather than assumptions about restorative effects."
+    }
+  ]
+},
   'suoluo-secret-xiangshan':{
     year:'2026',locationZh:'中国 · 佛山 · 大香山度假区',locationHant:'中國 · 佛山 · 大香山度假區',locationEn:'Xiangshan Resort, Foshan, China',
     statusZh:'景观提升方案',statusHant:'景觀提升方案',statusEn:'Landscape Proposal',
@@ -778,6 +1230,36 @@ const projectEditorialData = {
       {title:'Combinable dopamine scenes',body:'Modular elements support resting, play, planting and small events while preserving flexibility for future change.'}
     ]
   },
+  'qingchen-house-pet-healing-classroom':{
+  "year": "2026",
+  "locationZh": "广西桂林市飞凤小学",
+  "locationHant": "廣西桂林市飛鳳小學",
+  "locationEn": "Feifeng Primary School, Guilin, Guangxi, China",
+  "statusZh": "竞赛作品展示",
+  "statusHant": "競賽作品展示",
+  "statusEn": "Competition Project Showcase",
+  "teamZh": "桂林理工大学刘韩昕工作室",
+  "teamHant": "桂林理工大學劉韓昕工作室",
+  "teamEn": "Hanxin Liu Studio, Guilin University of Technology",
+  "sectionsZh": [
+    {
+      "title": "校园亲生物设计与儿童疗愈实践",
+      "body": "“晴晨屋”以飞凤小学宠物疗愈教室为案例，在一张展板中组织项目基本信息、亲生物理论与设计策略、空间应用、平面图与四种人宠相处情境，并呈现研究图表和空间图像。下方保留用户提供的完整原始展板，可打开原图查看细节。"
+    }
+  ],
+  "sectionsHant": [
+    {
+      "title": "校園親生物設計與兒童療癒實踐",
+      "body": "「晴晨屋」以飛鳳小學寵物療癒教室為案例，在一張展板中組織項目基本資訊、親生物理論與設計策略、空間應用、平面圖與四種人寵相處情境，並呈現研究圖表和空間圖像。下方保留使用者提供的完整原始展板，可開啟原圖查看細節。"
+    }
+  ],
+  "sectionsEn": [
+    {
+      "title": "Biophilic school design and child-focused restorative practice",
+      "body": "Qingchen House presents the Feifeng Primary School pet healing classroom in a single board, bringing together project information, biophilic theory, design strategies, spatial application, a floor plan, four human–animal scenarios, research graphics and spatial images. The original supplied board is preserved below and can be opened at full size."
+    }
+  ]
+},
   'biophilic-micro-landscape':{
     year:'2026',locationZh:'Biophilic Design 英文课件 · P25–P31',locationHant:'Biophilic Design 英文課件 · P25–P31',locationEn:'Biophilic Design slide deck · pages 25–31',
     statusZh:'专题课件 · 工作坊展示',statusHant:'專題課件 · 工作坊展示',statusEn:'Workshop Deck · Selected Pages',
@@ -807,14 +1289,736 @@ const projectEditorialData = {
     ]
   }
 };
+// R30: reviewed long-form editorial text; original sources, media and paper files remain intact.
+for(const [slug,copy] of Object.entries(window.HCL_R30_COPY?.updates||{})){
+  if(healingUpdateData[slug])Object.assign(healingUpdateData[slug],copy);
+}
+for(const [slug,copy] of Object.entries(window.HCL_R30_COPY?.projects||{})){
+  if(projectEditorialData[slug])Object.assign(projectEditorialData[slug],copy);
+}
+
+Object.assign(projectEditorialData, {
+  "digitalfutures-he-jiyun": {
+    "year": "2025",
+    "locationZh": "中国 · 上海 · 同济大学",
+    "locationHant": "中國 · 上海 · 同濟大學",
+    "locationEn": "Tongji University, Shanghai, China",
+    "statusZh": "工作营阶段性成果",
+    "statusHant": "工作營階段性成果",
+    "statusEn": "Workshop prototype / interim results",
+    "projectNameZh": "数字未来工作营｜Smart Eyes on the Street",
+    "projectNameHant": "數字未來工作營｜Smart Eyes on the Street",
+    "projectNameEn": "DigitalFUTURES Workshop | Smart Eyes on the Street",
+    "projectTypeZh": "数字设计工作营",
+    "projectTypeHant": "數字設計工作營",
+    "projectTypeEn": "Computational design workshop",
+    "teamZh": "何霁芸 · M3小组",
+    "teamHant": "何霽芸 · M3小組",
+    "teamEn": "He Jiyun · M3 group",
+    "articleDescZh": "2025年7月，桂林理工大学研究生参加同济大学第十五届数字未来暑期工作营的 Smart Eyes on the Street 方向。工作营关注生成式人工智能和计算机视觉如何参与公共空间与生活场景的研究和设计。本次展示以个人分享材料第16至18页为依据，记录工作营主题、M3小组成果及学习交流过程。",
+    "articleDescHant": "2025年7月，桂林理工大學研究生參加同濟大學第十五屆數字未來暑期工作營的 Smart Eyes on the Street 方向。工作營關注生成式人工智能和計算機視覺如何參與公共空間與生活場景的研究和設計。本次展示以個人分享材料第16至18頁為依據，記錄工作營主題、M3小組成果及學習交流過程。",
+    "articleDescEn": "In July 2025, a Guilin University of Technology graduate student joined Smart Eyes on the Street at the 15th DigitalFUTURES Summer Workshops at Tongji University. The workshop explored generative AI and computer vision in public-space research and design. This feature draws on pages 16–18 of the workshop presentation and documents the theme, M3 group outputs and learning experience.",
+    "sectionsZh": [
+      {
+        "title": "从公共空间观察到数字化表达",
+        "body": "Smart Eyes on the Street 将街道、公共空间及生活场景置于数字技术的观察视野之中。第16页的工作营主题图呈现了计算机视觉、街道尺度分析与生成式设计之间的联系。传统空间设计往往从现场调研、图纸和经验判断出发，而图像资料的计算分析能够为观察空间使用、识别视觉要素及表达设计问题提供新的工具。工作营的学习价值在于将不同技术置于具体空间问题中理解，而不是简单追求算法和画面的复杂程度。对风景园林研究而言，这种训练也提示我们在面对街道与公共空间时，需要关注可观察的环境特征、真实的使用体验和后续可验证的设计判断之间的关系。"
+      },
+      {
+        "title": "M3小组成果：记忆、文化与山水场景",
+        "body": "第17页保留了M3小组展板及现场指导交流的照片。展板呈现三类不同的生成式表达实践：一是以“家在厂上”为主题，通过连续影像表达工厂与居住空间相互叠合的生活记忆；二是围绕敦煌壁画保护，探索以图像生成与数字修复表达文化遗产的可能性，展板提及掩膜、LoRA与图像修复等方法；三是以桂林雁山区喀斯特山水为背景，尝试将峰丛、溶洞及层叠岩体的形态特征转化为度假空间的设计意象。这些成果的共同点是让数字工具参与叙事、视觉表达与场地构想，但其生成方案与真实文物修复、实际建筑建成仍应明确区分。此处按小组展板展示，不将共同成果归为个人独立创作。"
+      },
+      {
+        "title": "实践交流与后续研究启发",
+        "body": "第18页记录了工作营期间的团队交流、成果展示、现场体验及设备操作等情景，体现了短期工作营从学习工具到讨论设计问题、形成协作成果的过程。不同专业背景的参与者围绕同一主题交流，有助于比较技术路径与表达方式，也使设计问题能够在反馈中不断调整。对于疗愈城市与恢复性环境研究，这段实践的启发是将数字技术应用进一步连接到人的感知、行为与环境品质。未来可结合街景图像、现场观察与主观评价，探索更有依据的环境分析与设计回应，同时保留实际调查与生成图像之间的证据边界。这里呈现的三页为工作营学习与阶段性成果记录，而非经验证的研究结论。"
+      }
+    ],
+    "sectionsHant": [
+      {
+        "title": "從公共空間觀察到數字化表達",
+        "body": "Smart Eyes on the Street 將街道、公共空間及生活場景置於數字技術的觀察視野之中。第16頁的工作營主題圖呈現了計算機視覺、街道尺度分析與生成式設計之間的聯繫。傳統空間設計往往從現場調研、圖紙和經驗判斷出發，而圖像資料的計算分析能夠為觀察空間使用、識別視覺要素及表達設計問題提供新的工具。工作營的學習價值在於將不同技術置於具體空間問題中理解，而不是簡單追求算法和畫面的複雜程度。對風景園林研究而言，這種訓練也提示我們在面對街道與公共空間時，需要關注可觀察的環境特徵、真實的使用體驗和後續可驗證的設計判斷之間的關係。"
+      },
+      {
+        "title": "M3小組成果：記憶、文化與山水場景",
+        "body": "第17頁保留了M3小組展板及現場指導交流的照片。展板呈現三類不同的生成式表達實踐：一是以“家在廠上”為主題，通過連續影像表達工廠與居住空間相互疊合的生活記憶；二是圍繞敦煌壁畫保護，探索以圖像生成與數字修復表達文化遺產的可能性，展板提及掩膜、LoRA與圖像修復等方法；三是以桂林雁山區喀斯特山水為背景，嘗試將峰叢、溶洞及層疊岩體的形態特徵轉化為度假空間的設計意象。這些成果的共同點是讓數字工具參與敘事、視覺表達與場地構想，但其生成方案與真實文物修復、實際建築建成仍應明確區分。此處按小組展板展示，不將共同成果歸為個人獨立創作。"
+      },
+      {
+        "title": "實踐交流與後續研究啓發",
+        "body": "第18頁記錄了工作營期間的團隊交流、成果展示、現場體驗及設備操作等情景，體現了短期工作營從學習工具到討論設計問題、形成協作成果的過程。不同專業背景的參與者圍繞同一主題交流，有助於比較技術路徑與表達方式，也使設計問題能夠在反饋中不斷調整。對於療癒城市與恢復性環境研究，這段實踐的啓發是將數字技術應用進一步連接到人的感知、行為與環境品質。未來可結合街景圖像、現場觀察與主觀評價，探索更有依據的環境分析與設計回應，同時保留實際調查與生成圖像之間的證據邊界。這裡呈現的三頁為工作營學習與階段性成果記錄，而非經驗證的研究結論。"
+      }
+    ],
+    "sectionsEn": [
+      {
+        "title": "From observation to digital representation",
+        "body": "The workshop theme brings streets, public space and everyday life into the field of digital observation. The graphic on page 16 links computer vision, street-scale analysis and generative design. Image-based analysis can complement field investigation and drawings, helping identify visual features and communicate spatial questions. For landscape research, the value lies in connecting tools to specific site problems and keeping design judgments open to verification."
+      },
+      {
+        "title": "M3 group outcomes: memory, culture and landscape",
+        "body": "Page 17 documents the M3 presentation and discussion with an instructor. The board includes Home Above the Factory, digital image-restoration explorations inspired by Dunhuang murals, and a resort concept drawing on Guilin’s karst scenery. They show how generative tools can support narrative, visual representation and design exploration; conceptual images do not establish completed restoration or construction. The outcomes are presented as group work."
+      },
+      {
+        "title": "Exchange and implications for future research",
+        "body": "Page 18 records team exchange, exhibitions, on-site experience and equipment use. The workshop links tool learning, design discussion and collaborative outputs. For restorative-environment research, this experience suggests connecting digital methods to perception, behaviour and environmental quality, while distinguishing field evidence from generated representations. The selected pages document learning and interim outcomes, not validated research findings."
+      }
+    ]
+  },
+  "digitalfutures-huang-tianzhilei": {
+    "year": "2025",
+    "locationZh": "中国 · 上海 · 同济大学",
+    "locationHant": "中國 · 上海 · 同濟大學",
+    "locationEn": "Tongji University, Shanghai, China",
+    "statusZh": "工作营阶段性成果",
+    "statusHant": "工作營階段性成果",
+    "statusEn": "Workshop prototype / interim results",
+    "projectNameZh": "数字未来工作营｜NEBULA 混合现实瑜伽疗愈场",
+    "projectNameHant": "數字未來工作營｜NEBULA 混合現實瑜伽療癒場",
+    "projectNameEn": "DigitalFUTURES Workshop | NEBULA Mixed-Reality Yoga Healing Field",
+    "projectTypeZh": "数字设计工作营",
+    "projectTypeHant": "數字設計工作營",
+    "projectTypeEn": "Computational design workshop",
+    "teamZh": "黄田志磊 · NEBULA项目小组",
+    "teamHant": "黃田志磊 · NEBULA項目小組",
+    "teamEn": "Huang Tianzhilei · NEBULA project group",
+    "articleDescZh": "2025年第十五届数字未来暑期工作营以 QUANTUM HABITATION 为主题。NEBULA 项目围绕人因工程与混合现实技术展开，通过动态瑜伽任务探索身体动作、脑电记录与虚拟空间反馈之间的关系。本次展示选取分享材料第2、3、4、16、17、18及21页，并结合提供的最终成果介绍图呈现工作营实践。",
+    "articleDescHant": "2025年第十五屆數字未來暑期工作營以 QUANTUM HABITATION 為主題。NEBULA 項目圍繞人因工程與混合現實技術展開，通過動態瑜伽任務探索身體動作、腦電記錄與虛擬空間反饋之間的關係。本次展示選取分享材料第2、3、4、16、17、18及21頁，並結合提供的最終成果介紹圖呈現工作營實踐。",
+    "articleDescEn": "At the 15th DigitalFUTURES Summer Workshops in 2025, themed QUANTUM HABITATION, the NEBULA project explored human factors and mixed reality through the relationship between yoga movement, EEG recording and virtual spatial feedback. The article uses the selected source pages 2, 3, 4, 16, 17, 18 and 21, alongside the supplied final-results image.",
+    "sectionsZh": [
+      {
+        "title": "虚实融合的人居环境",
+        "body": "分享材料从人居环境的数字化演进出发，讨论虚拟现实与混合现实的差异及其对空间设计的启发。混合现实使数字对象与真实场地建立关联，参与者可以在保留对周围环境感知的同时与虚拟内容互动。工作营以自主研发的 BodyMR 混合现实软件服务端、BodyAnalytics Grasshopper 行为计算插件等工具为基础，连接头戴式显示器和深度相机，尝试将身体行为信息纳入空间设计反馈。第4页引用的具身形态学研究为这种探索提供理论线索：从身体行为出发理解计算性几何和建筑空间的关系。"
+      },
+      {
+        "title": "NEBULA：以瑜伽为具身互动任务",
+        "body": "项目以动态瑜伽为具体实验情境。根据成果介绍图，系统使用 ZED 深度相机记录身体动作，通过身体关键点、视线及肢体动态信息建立虚拟单元与空间之间的映射，并将脑电 Alpha 波信息纳入反馈逻辑，用于探索与呼吸节奏相关的空间形态变化。与传统的静态效果图不同，这种设计尝试使空间表达随人体行动而变化，让参与者通过动作与可见反馈产生交互。相关演示体现的是原型系统和交互设计思路，脑电信号与心理状态的具体关系仍需在规范的实验条件及统计分析中检验。"
+      },
+      {
+        "title": "真实场地中的动作捕捉与混合现实体验",
+        "body": "第17、18页分别记录了 ZED 摄像机的动态捕捉过程以及混合现实眼镜的使用情境。第21页进一步并列展示真人瑜伽体验、骨骼关键点图像、波形记录和实际场地。图像说明工作营尝试把可穿戴设备、动作记录和环境体验置于同一工作流程中：参与者完成动作，设备采集信息，数字工具处理数据并形成空间反馈。在场地应用中，设备佩戴、光照、动作识别条件及数据同步都会影响记录质量。将这些因素纳入分析，才能让后续空间设计研究建立更可靠的证据链。"
+      },
+      {
+        "title": "从实验原型到成果表达",
+        "body": "最终成果图展示 NEBULA 项目海报、交互反馈流程及工作营合影。根据提供的介绍，黄田志磊参与核心实验，并负责项目标志、效果图和最终成果图纸的视觉表达。该经验将实验操作、设计原型和成果沟通联系起来，也为疗愈环境研究提供了将人因数据与空间设计结合的实践参考。项目处于工作营原型探索阶段，不能仅凭设备演示或波形图判断瑜伽疗愈效果。后续若开展循证研究，应明确实验任务、评价指标与对照条件，并区分技术可行性和实际恢复效益。"
+      }
+    ],
+    "sectionsHant": [
+      {
+        "title": "虛實融合的人居環境",
+        "body": "分享材料從人居環境的數字化演進出發，討論虛擬現實與混合現實的差異及其對空間設計的啓發。混合現實使數字對象與真實場地建立關聯，參與者可以在保留對周圍環境感知的同時與虛擬內容互動。工作營以自主研發的 BodyMR 混合現實軟件服務端、BodyAnalytics Grasshopper 行為計算插件等工具為基礎，連接頭戴式顯示器和深度相機，嘗試將身體行為信息納入空間設計反饋。第4頁引用的具身形態學研究為這種探索提供理論線索：從身體行為出發理解計算性幾何和建築空間的關係。"
+      },
+      {
+        "title": "NEBULA：以瑜伽為具身互動任務",
+        "body": "項目以動態瑜伽為具體實驗情境。根據成果介紹圖，系統使用 ZED 深度相機記錄身體動作，通過身體關鍵點、視線及肢體動態信息建立虛擬單元與空間之間的映射，並將腦電 Alpha 波信息納入反饋邏輯，用於探索與呼吸節奏相關的空間形態變化。與傳統的靜態效果圖不同，這種設計嘗試使空間表達隨人體行動而變化，讓參與者通過動作與可見反饋產生交互。相關演示體現的是原型系統和交互設計思路，腦電信號與心理狀態的具體關係仍需在規範的實驗條件及統計分析中檢驗。"
+      },
+      {
+        "title": "真實場地中的動作捕捉與混合現實體驗",
+        "body": "第17、18頁分別記錄了 ZED 攝像機的動態捕捉過程以及混合現實眼鏡的使用情境。第21頁進一步並列展示真人瑜伽體驗、骨骼關鍵點圖像、波形記錄和實際場地。圖像說明工作營嘗試把可穿戴設備、動作記錄和環境體驗置於同一工作流程中：參與者完成動作，設備採集信息，數字工具處理數據並形成空間反饋。在場地應用中，設備佩戴、光照、動作識別條件及數據同步都會影響記錄質量。將這些因素納入分析，才能讓後續空間設計研究建立更可靠的證據鏈。"
+      },
+      {
+        "title": "從實驗原型到成果表達",
+        "body": "最終成果圖展示 NEBULA 項目海報、交互反饋流程及工作營合影。根據提供的介紹，黃田志磊參與核心實驗，並負責項目標誌、效果圖和最終成果圖紙的視覺表達。該經驗將實驗操作、設計原型和成果溝通聯繫起來，也為療癒環境研究提供了將人因數據與空間設計結合的實踐參考。項目處於工作營原型探索階段，不能僅憑設備演示或波形圖判斷瑜伽療癒效果。後續若開展循證研究，應明確實驗任務、評價指標與對照條件，並區分技術可行性和實際恢復效益。"
+      }
+    ],
+    "sectionsEn": [
+      {
+        "title": "Mixed reality and inhabited space",
+        "body": "The source introduces the transition from virtual to mixed reality. Mixed reality relates digital objects to physical settings while allowing participants to perceive the surrounding environment. BodyMR and BodyAnalytics Grasshopper tools connect head-mounted displays and depth cameras to incorporate bodily behaviour in spatial feedback. The embodied-morphology reference on page 4 offers a theoretical connection between body movement and computational geometry."
+      },
+      {
+        "title": "NEBULA: yoga as an embodied interaction task",
+        "body": "NEBULA uses dynamic yoga as an interaction setting. The supplied results graphic describes ZED depth-camera recording, mapping of body keypoints, gaze and limb dynamics, and EEG-derived alpha information in the feedback logic. The prototype explores spatial responses related to breathing and movement, rather than static renderings. Any interpretation of EEG or restorative outcomes requires controlled evaluation."
+      },
+      {
+        "title": "Motion capture and mixed-reality experience in a real setting",
+        "body": "Pages 17 and 18 show ZED motion capture and mixed-reality headset use. Page 21 juxtaposes yoga experience, tracked skeletal keypoints, waveforms and the physical setting. This demonstrates a workflow integrating movement, sensing, computational processing and spatial feedback. Device fit, light, tracking conditions and data synchronisation matter for later analysis."
+      },
+      {
+        "title": "From experimental prototype to visual communication",
+        "body": "The supplied results graphic includes the NEBULA poster, interaction feedback workflow and workshop group photograph. It identifies Huang’s contribution to core experiments, logo, renderings and final presentation graphics. The prototype offers a reference for integrating human-factors data with design; demonstrations and waveforms alone do not establish restorative outcomes. Future evidence-based evaluation would need defined tasks, measures and controls."
+      }
+    ]
+  }
+});
+
 const teamMembers = [
-  {nameZh:'刘敏怡',nameEn:'Minyi Liu',degreeZh:'桂林理工大学2024级城乡规划学在读研究生',degreeHant:'桂林理工大學2024級城鄉規劃學在讀研究生',degreeEn:'2024 graduate student in Urban and Rural Planning, Guilin University of Technology',image:'assets/team/liu-minyi.webp'},
-  {nameZh:'韩庄',nameEn:'Zhuang Han',degreeZh:'桂林理工大学2024级城乡规划学在读研究生',degreeHant:'桂林理工大學2024級城鄉規劃學在讀研究生',degreeEn:'2024 graduate student in Urban and Rural Planning, Guilin University of Technology',image:'assets/team/han-zhuang.webp'},
-  {nameZh:'于晨阳',nameEn:'Chenyang Yu',degreeZh:'桂林理工大学2024级风景园林在读研究生',degreeHant:'桂林理工大學2024級風景園林在讀研究生',degreeEn:'2024 graduate student in Landscape Architecture, Guilin University of Technology',image:'assets/team/yu-chenyang.webp'},
-  {nameZh:'潘恒恒',nameEn:'Hengheng Pan',degreeZh:'桂林理工大学2025级风景园林在读研究生',degreeHant:'桂林理工大學2025級風景園林在讀研究生',degreeEn:'2025 graduate student in Landscape Architecture, Guilin University of Technology',image:'assets/team/pan-hengheng.webp'},
-  {nameZh:'黄田志磊',nameEn:'Tianzhilei Huang',degreeZh:'桂林理工大学2026级城乡规划学在读研究生',degreeHant:'桂林理工大學2026級城鄉規劃學在讀研究生',degreeEn:'2026 graduate student in Urban and Rural Planning, Guilin University of Technology',image:'assets/team/huang-tianzhilei.webp'},
-  {nameZh:'何霁芸',nameEn:'Jiyun He',degreeZh:'桂林理工大学2024级风景园林在读研究生',degreeHant:'桂林理工大學2024級風景園林在讀研究生',degreeEn:'2024 graduate student in Landscape Architecture, Guilin University of Technology',image:'assets/team/he-jiyun.webp'},
-  {nameZh:'郝婉汀',nameEn:'Wanting Hao',degreeZh:'桂林理工大学2026级风景园林在读研究生',degreeHant:'桂林理工大學2026級風景園林在讀研究生',degreeEn:'2026 graduate student in Landscape Architecture, Guilin University of Technology',image:'assets/team/hao-wanting.webp'}
+  {nameZh:'刘敏怡',nameEn:'Minyi Liu',degreeZh:'桂林理工大学2024级城乡规划学在读研究生',degreeHant:'桂林理工大學2024級城鄉規劃學在讀研究生',degreeEn:'2024 graduate student in Urban and Rural Planning, Guilin University of Technology',image:'assets/team/r27/liu-minyi.webp',avatarCrop:'--avatar-width:100%;--avatar-left:0%;--avatar-top:0%'},
+  {nameZh:'韩庄',nameEn:'Zhuang Han',degreeZh:'桂林理工大学2024级城乡规划学在读研究生',degreeHant:'桂林理工大學2024級城鄉規劃學在讀研究生',degreeEn:'2024 graduate student in Urban and Rural Planning, Guilin University of Technology',image:'assets/team/r27/han-zhuang.webp',avatarCrop:'--avatar-width:100%;--avatar-left:0%;--avatar-top:0%'},
+  {nameZh:'于晨阳',nameEn:'Chenyang Yu',degreeZh:'桂林理工大学2024级风景园林在读研究生',degreeHant:'桂林理工大學2024級風景園林在讀研究生',degreeEn:'2024 graduate student in Landscape Architecture, Guilin University of Technology',image:'assets/team/r27/yu-chenyang.webp',avatarCrop:'--avatar-width:100%;--avatar-left:0%;--avatar-top:0%'},
+  {nameZh:'潘恒恒',nameEn:'Hengheng Pan',degreeZh:'桂林理工大学2025级风景园林在读研究生',degreeHant:'桂林理工大學2025級風景園林在讀研究生',degreeEn:'2025 graduate student in Landscape Architecture, Guilin University of Technology',image:'assets/team/r27/pan-hengheng.webp',avatarCrop:'--avatar-width:100%;--avatar-left:0%;--avatar-top:0%'},
+  {nameZh:'黄田志磊',nameEn:'Tianzhilei Huang',degreeZh:'桂林理工大学2026级城乡规划学在读研究生',degreeHant:'桂林理工大學2026級城鄉規劃學在讀研究生',degreeEn:'2026 graduate student in Urban and Rural Planning, Guilin University of Technology',image:'assets/team/r27/huang-tianzhilei.webp',avatarCrop:'--avatar-width:100%;--avatar-left:0%;--avatar-top:0%'},
+  {nameZh:'何霁芸',nameEn:'Jiyun He',degreeZh:'桂林理工大学2024级风景园林在读研究生',degreeHant:'桂林理工大學2024級風景園林在讀研究生',degreeEn:'2024 graduate student in Landscape Architecture, Guilin University of Technology',image:'assets/team/r27/he-jiyun.webp',avatarCrop:'--avatar-width:100%;--avatar-left:0%;--avatar-top:0%'},
+  {nameZh:'郝婉汀',nameEn:'Wanting Hao',degreeZh:'桂林理工大学2026级风景园林在读研究生',degreeHant:'桂林理工大學2026級風景園林在讀研究生',degreeEn:'2026 graduate student in Landscape Architecture, Guilin University of Technology',image:'assets/team/r27/hao-wanting.webp',avatarCrop:'--avatar-width:100%;--avatar-left:0%;--avatar-top:0%'}
+];
+const facultyMembers = [
+  {
+    "nameZh": "王晓",
+    "nameHant": "王曉",
+    "nameEn": "Xiao Wang",
+    "image": "assets/team/r27/wang-xiao.webp",
+    "titleZh": "讲师 · 硕士",
+    "titleHant": "講師 · 碩士",
+    "titleEn": "Lecturer · Master’s degree",
+    "introZh": "桂林理工大学讲师，主要研究儿童友好城市与疗愈空间环境。具有城乡规划和国际规划与开发的教育背景，参与国家级、省部级科研课题及城市规划实践，并开展教学创新与学生竞赛指导。",
+    "introHant": "桂林理工大學講師，主要研究兒童友好城市與療癒空間環境。具有城鄉規劃和國際規劃與開發的教育背景，參與國家級、省部級科研課題及城市規劃實踐，並開展教學創新與學生競賽指導。",
+    "introEn": "Lecturer at Guilin University of Technology, focusing on child-friendly cities and therapeutic spatial environments. Her background spans urban and rural planning and international planning and development, with research, planning practice, teaching innovation and student mentoring.",
+    "factsZh": [
+      [
+        "研究方向",
+        "儿童友好城市"
+      ],
+      [
+        "研究方向",
+        "疗愈空间环境"
+      ],
+      [
+        "最高学位",
+        "硕士"
+      ],
+      [
+        "毕业院校",
+        "英国卡迪夫大学"
+      ]
+    ],
+    "factsHant": [
+      [
+        "研究方向",
+        "兒童友好城市"
+      ],
+      [
+        "研究方向",
+        "療癒空間環境"
+      ],
+      [
+        "最高學位",
+        "碩士"
+      ],
+      [
+        "畢業院校",
+        "英國卡迪夫大學"
+      ]
+    ],
+    "factsEn": [
+      [
+        "Research",
+        "Child-friendly cities"
+      ],
+      [
+        "Research",
+        "Therapeutic environments"
+      ],
+      [
+        "Degree",
+        "Master’s"
+      ],
+      [
+        "University",
+        "Cardiff University"
+      ]
+    ],
+    "basicZh": [
+      [
+        "学校",
+        "桂林理工大学"
+      ],
+      [
+        "职称",
+        "讲师"
+      ],
+      [
+        "性别",
+        "女"
+      ],
+      [
+        "民族",
+        "满族"
+      ],
+      [
+        "籍贯",
+        "广西桂林"
+      ],
+      [
+        "最高学位",
+        "硕士"
+      ],
+      [
+        "毕业院校",
+        "英国卡迪夫大学"
+      ],
+      [
+        "邮箱",
+        "148392686@qq.com"
+      ],
+      [
+        "QQ",
+        "148392686"
+      ],
+      [
+        "通讯地址",
+        "桂林市建干路12号"
+      ],
+      [
+        "邮编",
+        "541004"
+      ]
+    ],
+    "basicHant": [
+      [
+        "學校",
+        "桂林理工大學"
+      ],
+      [
+        "職稱",
+        "講師"
+      ],
+      [
+        "性別",
+        "女"
+      ],
+      [
+        "民族",
+        "滿族"
+      ],
+      [
+        "籍貫",
+        "廣西桂林"
+      ],
+      [
+        "最高學位",
+        "碩士"
+      ],
+      [
+        "畢業院校",
+        "英國卡迪夫大學"
+      ],
+      [
+        "電子郵件",
+        "148392686@qq.com"
+      ],
+      [
+        "QQ",
+        "148392686"
+      ],
+      [
+        "通訊地址",
+        "桂林市建干路12號"
+      ],
+      [
+        "郵編",
+        "541004"
+      ]
+    ],
+    "basicEn": [
+      [
+        "Institution",
+        "Guilin University of Technology"
+      ],
+      [
+        "Title",
+        "Lecturer"
+      ],
+      [
+        "Gender",
+        "Female"
+      ],
+      [
+        "Ethnicity",
+        "Manchu"
+      ],
+      [
+        "Hometown",
+        "Guilin, Guangxi"
+      ],
+      [
+        "Degree",
+        "Master’s"
+      ],
+      [
+        "University",
+        "Cardiff University"
+      ],
+      [
+        "Email",
+        "148392686@qq.com"
+      ],
+      [
+        "QQ",
+        "148392686"
+      ],
+      [
+        "Address",
+        "12 Jiangan Road, Guilin"
+      ],
+      [
+        "Postal code",
+        "541004"
+      ]
+    ],
+    "sectionsZh": [
+      [
+        "教育背景",
+        [
+          "2012.09–2013.08　英国卡迪夫大学，国际规划与开发，硕士。",
+          "2007.09–2012.07　华中科技大学，城乡规划学（五年制），学士。"
+        ]
+      ],
+      [
+        "科研工作",
+        [
+          "主持、参与国家级、省部级课题8项；发表论文十余篇，其中SCI论文4篇；参与桂林“十四五”住房发展规划等横向项目十余项。"
+        ]
+      ],
+      [
+        "教学工作",
+        [
+          "获省部级、校级教学奖励十余项。近五年获广西高校教师教学创新大赛一等奖1项、二等奖1项、三等奖2项（主持与参与），广西高等学校（本科）自治区级教学成果二等奖（5/20），桂林理工大学“十佳青年授课教师”等荣誉。",
+          "指导学生获全国性、省部级竞赛奖项数十项；获国家级、区级大学生创新创业训练计划立项十余项；指导本科生发表知网检索省级期刊论文人次十余次。"
+        ]
+      ]
+    ],
+    "sectionsHant": [
+      [
+        "教育背景",
+        [
+          "2012.09–2013.08　英國卡迪夫大學，國際規劃與開發，碩士。",
+          "2007.09–2012.07　華中科技大學，城鄉規劃學（五年制），學士。"
+        ]
+      ],
+      [
+        "科研工作",
+        [
+          "主持、參與國家級、省部級課題8項；發表論文十餘篇，其中SCI論文4篇；參與桂林「十四五」住房發展規劃等橫向項目十餘項。"
+        ]
+      ],
+      [
+        "教學工作",
+        [
+          "獲省部級、校級教學獎勵十餘項。近五年獲廣西高校教師教學創新大賽一等獎1項、二等獎1項、三等獎2項（主持與參與），廣西高等學校（本科）自治區級教學成果二等獎（5/20），桂林理工大學「十佳青年授課教師」等榮譽。",
+          "指導學生獲全國性、省部級競賽獎項數十項；獲國家級、區級大學生創新創業訓練計劃立項十餘項；指導本科生發表知網檢索省級期刊論文人次十餘次。"
+        ]
+      ]
+    ],
+    "sectionsEn": [
+      [
+        "Education",
+        [
+          "Sep 2012–Aug 2013: Master’s in International Planning and Development, Cardiff University, UK.",
+          "Sep 2007–Jul 2012: Bachelor’s in Urban and Rural Planning (five-year programme), Huazhong University of Science and Technology."
+        ]
+      ],
+      [
+        "Research",
+        [
+          "Led or participated in eight national and provincial/ministerial research projects; published more than ten papers, including four SCI-indexed papers; participated in more than ten commissioned projects, including Guilin’s 14th Five-Year Housing Development Plan."
+        ]
+      ],
+      [
+        "Teaching",
+        [
+          "Received more than ten provincial and university teaching awards, including first, second and third prizes in the Guangxi Higher Education Teaching Innovation Competition (one, one and two awards respectively), a second prize for Guangxi undergraduate teaching achievements (5/20), and the university’s Top Ten Young Instructors honour.",
+          "Mentored students to dozens of national and provincial competition awards, more than ten national or regional undergraduate innovation and entrepreneurship projects, and more than ten undergraduate publication instances in CNKI-indexed provincial journals."
+        ]
+      ]
+    ]
+  },
+  {
+    "nameZh": "宾国澍",
+    "nameHant": "賓國澍",
+    "nameEn": "Guoshu Bin",
+    "image": "assets/team/r27/bin-guoshu.webp",
+    "detailImage": "assets/team/r27/bin-guoshu-sketch.webp",
+    "titleZh": "讲师 · 硕士",
+    "titleHant": "講師 · 碩士",
+    "titleEn": "Lecturer · Master’s degree",
+    "introZh": "桂林理工大学讲师，主要研究低碳城市与绿色建筑。研究涉及城市碳排放、建筑全生命周期、生态足迹及可持续发展。承担城乡规划相关教学，并长期指导数学建模和创新创业竞赛。",
+    "introHant": "桂林理工大學講師，主要研究低碳城市與綠色建築。研究涉及城市碳排放、建築全生命週期、生態足跡及可持續發展。承擔城鄉規劃相關教學，並長期指導數學建模和創新創業競賽。",
+    "introEn": "Lecturer at Guilin University of Technology, focusing on low-carbon cities and green buildings. His research covers urban carbon emissions, building life cycles, ecological footprints and sustainability. He teaches urban and rural planning and mentors students in mathematical modelling and innovation competitions.",
+    "factsZh": [
+      [
+        "研究方向",
+        "低碳城市"
+      ],
+      [
+        "研究方向",
+        "绿色建筑"
+      ],
+      [
+        "最高学位",
+        "硕士"
+      ],
+      [
+        "毕业院校",
+        "北京大学、滑铁卢大学"
+      ]
+    ],
+    "factsHant": [
+      [
+        "研究方向",
+        "低碳城市"
+      ],
+      [
+        "研究方向",
+        "綠色建築"
+      ],
+      [
+        "最高學位",
+        "碩士"
+      ],
+      [
+        "畢業院校",
+        "北京大學、滑鐵盧大學"
+      ]
+    ],
+    "factsEn": [
+      [
+        "Research",
+        "Low-carbon cities"
+      ],
+      [
+        "Research",
+        "Green buildings"
+      ],
+      [
+        "Degree",
+        "Master’s"
+      ],
+      [
+        "Universities",
+        "Peking University; University of Waterloo"
+      ]
+    ],
+    "basicZh": [
+      [
+        "学校",
+        "桂林理工大学"
+      ],
+      [
+        "职称",
+        "讲师"
+      ],
+      [
+        "性别",
+        "男"
+      ],
+      [
+        "民族",
+        "汉族"
+      ],
+      [
+        "籍贯",
+        "桂林"
+      ],
+      [
+        "出生年月",
+        "1979年5月"
+      ],
+      [
+        "最高学位",
+        "硕士"
+      ],
+      [
+        "毕业院校",
+        "北京大学、滑铁卢大学（University of Waterloo）"
+      ],
+      [
+        "通讯地址",
+        "桂林市建干路12号"
+      ],
+      [
+        "邮编",
+        "541004"
+      ]
+    ],
+    "basicHant": [
+      [
+        "學校",
+        "桂林理工大學"
+      ],
+      [
+        "職稱",
+        "講師"
+      ],
+      [
+        "性別",
+        "男"
+      ],
+      [
+        "民族",
+        "漢族"
+      ],
+      [
+        "籍貫",
+        "桂林"
+      ],
+      [
+        "出生年月",
+        "1979年5月"
+      ],
+      [
+        "最高學位",
+        "碩士"
+      ],
+      [
+        "畢業院校",
+        "北京大學、滑鐵盧大學（University of Waterloo）"
+      ],
+      [
+        "通訊地址",
+        "桂林市建干路12號"
+      ],
+      [
+        "郵編",
+        "541004"
+      ]
+    ],
+    "basicEn": [
+      [
+        "Institution",
+        "Guilin University of Technology"
+      ],
+      [
+        "Title",
+        "Lecturer"
+      ],
+      [
+        "Gender",
+        "Male"
+      ],
+      [
+        "Ethnicity",
+        "Han"
+      ],
+      [
+        "Hometown",
+        "Guilin"
+      ],
+      [
+        "Birth date",
+        "May 1979"
+      ],
+      [
+        "Degree",
+        "Master’s"
+      ],
+      [
+        "Universities",
+        "Peking University; University of Waterloo"
+      ],
+      [
+        "Address",
+        "12 Jiangan Road, Guilin"
+      ],
+      [
+        "Postal code",
+        "541004"
+      ]
+    ],
+    "sectionsZh": [
+      [
+        "教授课程",
+        [
+          "《城乡规划学专业英语》《城市经济学》《规划布局自然基础》《城乡生态与环境规划》等。"
+        ]
+      ],
+      [
+        "竞赛指导",
+        [
+          "多次指导学生参加美国大学生数学建模竞赛（MCM/ICM）获奖，最高至国际二等奖。",
+          "多次指导大学生创新创业及互联网+赛事，2023广西互联网+大赛银奖。"
+        ]
+      ],
+      [
+        "参与课题",
+        [
+          "2023广西哲学社会科学研究课题“广西城市公共空间改造提升路径研究”（23FSH018）。"
+        ]
+      ],
+      [
+        "翻译与跨学科实践",
+        [
+          "外国语学院特聘翻译学硕导，高级中英双语翻译，十余年笔译经验，文字总量逾500万，发表译著2部、译作20篇。",
+          "《纽约时报儿童版》（中文刊名《栩栩多多》）、《风景园林》《金融市场研究》指定双语高翻。服务万豪、希尔顿、加拿大驻华使馆、教育部中外语言交流合作中心（原孔子学院）等机构；加拿大总理特鲁多两次访华期间全程负责加方笔译工作。",
+          "央视电影频道（CCTV6）及多家影视公司指定高翻，字幕和剧本汉译英作品百余部，包括2022北京冬奥会、2023杭州亚运会等大赛宣传片、中华文化海外传播官方系列短片、《如懿传》、国家食药监总局等政府部门宣传片，以及CCTV6微电影、剧情短片和纪录片。"
+        ]
+      ]
+    ],
+    "sectionsHant": [
+      [
+        "教授課程",
+        [
+          "《城鄉規劃學專業英語》《城市經濟學》《規劃布局自然基礎》《城鄉生態與環境規劃》等。"
+        ]
+      ],
+      [
+        "競賽指導",
+        [
+          "多次指導學生參加美國大學生數學建模競賽（MCM/ICM）獲獎，最高至國際二等獎。",
+          "多次指導大學生創新創業及互聯網+賽事，2023廣西互聯網+大賽銀獎。"
+        ]
+      ],
+      [
+        "參與課題",
+        [
+          "2023廣西哲學社會科學研究課題「廣西城市公共空間改造提升路徑研究」（23FSH018）。"
+        ]
+      ],
+      [
+        "翻譯與跨學科實踐",
+        [
+          "外國語學院特聘翻譯學碩導，高級中英雙語翻譯，十餘年筆譯經驗，文字總量逾500萬，發表譯著2部、譯作20篇。",
+          "《紐約時報兒童版》（中文刊名《栩栩多多》）、《風景園林》《金融市場研究》指定雙語高翻。服務萬豪、希爾頓、加拿大駐華使館、教育部中外語言交流合作中心等機構；加拿大總理特魯多兩次訪華期間全程負責加方筆譯工作。",
+          "央視電影頻道（CCTV6）及多家影視公司指定高翻，字幕和劇本漢譯英作品百餘部，包括北京冬奧會、杭州亞運會宣傳片、海外文化傳播短片、《如懿傳》、政府宣傳片，以及微電影、劇情短片及紀錄片。"
+        ]
+      ]
+    ],
+    "sectionsEn": [
+      [
+        "Teaching",
+        [
+          "Professional English for Urban and Rural Planning; Urban Economics; Natural Foundations of Planning and Layout; Urban and Rural Ecology and Environmental Planning, among other courses."
+        ]
+      ],
+      [
+        "Competition mentoring",
+        [
+          "Mentored award-winning teams in the Mathematical Contest in Modeling / Interdisciplinary Contest in Modeling (MCM/ICM), including an international second prize.",
+          "Mentored innovation and entrepreneurship and Internet+ competition teams, including the 2023 Guangxi Internet+ silver award."
+        ]
+      ],
+      [
+        "Research project",
+        [
+          "2023 Guangxi Philosophy and Social Science project: Research on pathways for upgrading urban public spaces in Guangxi (23FSH018)."
+        ]
+      ],
+      [
+        "Translation and interdisciplinary practice",
+        [
+          "Appointed master’s supervisor in translation at the School of Foreign Languages; senior Chinese–English translator with over a decade of experience, more than five million words, two translated books and twenty translated works.",
+          "Designated bilingual translator for the New York Times for Kids Chinese edition, Landscape Architecture and Financial Market Research; served Marriott, Hilton, the Canadian Embassy and the Ministry of Education’s Center for Language Education and Cooperation, including Canadian-side written translation during two visits to China by Prime Minister Trudeau.",
+          "Designated translator for CCTV6 and film companies, with over one hundred Chinese-to-English subtitle and script projects, including the 2022 Beijing Winter Olympics and 2023 Hangzhou Asian Games promotional films, cultural shorts, Ruyi’s Royal Love in the Palace, government promotional films, microfilms, narrative shorts and documentaries."
+        ]
+      ]
+    ],
+    "papersZh": [
+      "Can Cui, Bofeng Cai, Guoshu Bin, Zhen Wang. (2020). Decennary spatial pattern changes and scaling effects of CO₂ emissions of urban agglomerations in China. Cities, 105, 102818.",
+      "Cui Can, Wang Zhen, Bin Guoshu. (2019). Life-cycle CO₂ emissions and their driving factors in construction sector in China. Chinese Geographical Science, 29(2), 293–305.",
+      "Zhen Wang, Liyuan Wei, Beibei Niu, Yong Liu, Guoshu Bin. (2017). Controlling sectors’ embedded carbon emissions through supply chains: A perspective of power-of-pull approach. Applied Energy, 206, 1544–1551.",
+      "Bin, G., & Parker, P. (2012). Measuring buildings for sustainability: Comparing the initial and retrofit ecological footprint of a century home – the REEP House. Applied Energy, 93, 24–32.",
+      "毛锋、宾国澍、肖劲松（2005）。生态足迹与区域可持续发展评价。地域研究与开发，24(5)，42–47。"
+    ],
+    "papersHant": [
+      "Can Cui, Bofeng Cai, Guoshu Bin, Zhen Wang. (2020). Decennary spatial pattern changes and scaling effects of CO₂ emissions of urban agglomerations in China. Cities, 105, 102818.",
+      "Cui Can, Wang Zhen, Bin Guoshu. (2019). Life-cycle CO₂ emissions and their driving factors in construction sector in China. Chinese Geographical Science, 29(2), 293–305.",
+      "Zhen Wang, Liyuan Wei, Beibei Niu, Yong Liu, Guoshu Bin. (2017). Controlling sectors’ embedded carbon emissions through supply chains: A perspective of power-of-pull approach. Applied Energy, 206, 1544–1551.",
+      "Bin, G., & Parker, P. (2012). Measuring buildings for sustainability: Comparing the initial and retrofit ecological footprint of a century home – the REEP House. Applied Energy, 93, 24–32.",
+      "毛鋒、賓國澍、肖勁松（2005）。生態足跡與區域可持續發展評價。地域研究與開發，24(5)，42–47。"
+    ],
+    "papersEn": [
+      "Can Cui, Bofeng Cai, Guoshu Bin, Zhen Wang. (2020). Decennary spatial pattern changes and scaling effects of CO₂ emissions of urban agglomerations in China. Cities, 105, 102818.",
+      "Cui Can, Wang Zhen, Bin Guoshu. (2019). Life-cycle CO₂ emissions and their driving factors in construction sector in China. Chinese Geographical Science, 29(2), 293–305.",
+      "Zhen Wang, Liyuan Wei, Beibei Niu, Yong Liu, Guoshu Bin. (2017). Controlling sectors’ embedded carbon emissions through supply chains: A perspective of power-of-pull approach. Applied Energy, 206, 1544–1551.",
+      "Bin, G., & Parker, P. (2012). Measuring buildings for sustainability: Comparing the initial and retrofit ecological footprint of a century home – the REEP House. Applied Energy, 93, 24–32.",
+      "Mao Feng, Bin Guoshu, Xiao Jinsong (2005). Ecological footprint and regional sustainable development evaluation [in Chinese]. Areal Research and Development, 24(5), 42–47."
+    ]
+  }
 ];
 const directionShowcases = [
   {
@@ -1289,7 +2493,7 @@ function stopLibraryAutoplay(){
 
 function startLibraryAutoplay(){
   stopLibraryAutoplay();
-  if (prefersReducedMotion() || document.hidden || !librarySlides.length) return;
+  if (prefersReducedMotion() || document.hidden || !librarySlides.length || !document.getElementById('brandStory').hidden) return;
   libraryAutoTimer = window.setInterval(()=>setLibrarySlide(librarySlideIndex+1,{restart:false}),4300);
 }
 
@@ -1358,10 +2562,10 @@ function projectCardMarkup(project,index){
         <img src="${project.coverImage || project.images[0]}" alt="${localizedProjectValue(project,'title')}" loading="${index===0?'eager':'lazy'}" decoding="async">
         <div class="built-project-cover-top">
           <span>${localizedProjectValue(project,'tag')}</span>
+          <time class="r29-card-year">${projectEditorialData[project.slug]?.year||''}</time>
         </div>
       </figure>
       <div class="built-project-copy">
-        <small>${project.kicker}</small>
         <h3><span>${localizedProjectValue(project,'title')}</span></h3>
         <p>${localizedProjectValue(project,'desc')}</p>
         <div><span>${usesChineseContent()?'查看完整项目':'VIEW FULL PROJECT'}</span><i aria-hidden="true">↗</i></div>
@@ -1382,13 +2586,77 @@ function wireProjectCards(container){
   });
 }
 
+const r29ProjectState={query:'',category:'all',year:'all'};
+const r29ProjectGroups={
+  'ronghu-landscape':['landscape','waterfront'],
+  'feifeng-pet-healing-classroom':['campus','design'],
+  'feifeng-pet-healing-classroom-progress':['campus','implementation'],
+  'suoluo-secret-xiangshan':['landscape','ecology'],
+  'pixel-oasis':['competition','landscape'],
+  'biophilic-micro-landscape':['workshop','campus'],
+  'qingchen-house-pet-healing-classroom':['competition','campus'],
+  'digitalfutures-he-jiyun':['workshop','competition'],
+  'digitalfutures-huang-tianzhilei':['workshop','competition']
+};
+const r29CategoryLabels={
+  all:['全部','全部','All'],
+  landscape:['景观设计','景觀設計','Landscape'],
+  campus:['校园疗愈','校園療癒','Campus healing'],
+  ecology:['生态文旅','生態文旅','Ecotourism'],
+  competition:['竞赛项目','競賽項目','Competition'],
+  workshop:['教学工作坊','教學工作坊','Teaching workshop']
+};
+function r29Locale(zh,hant,en){return usesTraditionalContent()?hant:usesChineseContent()?zh:en;}
+function r29ProjectFilter(project){
+  const info=projectEditorialData[project.slug]||{};
+  const groups=r29ProjectGroups[project.slug]||[];
+  const hay=normalizeSearchText([project.titleZh,project.titleHant,project.titleEn,project.descZh,project.descHant,project.descEn,project.tagZh,project.tagEn,info.locationZh,info.locationHant,info.locationEn,info.teamZh,info.teamHant,info.teamEn,info.year,groups.map(g=>r29CategoryLabels[g]?.join(' ')||g),...(info.sectionsZh||[]).map(s=>s.title+' '+s.body)].join(' '));
+  return (r29ProjectState.category==='all'||groups.includes(r29ProjectState.category))&&(r29ProjectState.year==='all'||info.year===r29ProjectState.year)&&getSearchTokens(r29ProjectState.query).every(t=>hay.includes(t));
+}
+function r29RenderProjectFilters(total,matched){
+  const search=document.getElementById('r29ProjectQuery'), clear=document.getElementById('r29ProjectClear');
+  search.placeholder=r29Locale('搜索项目名称、地点或关键词','搜尋專案名稱、地點或關鍵詞','Search project, location or keywords');
+  clear.hidden=!r29ProjectState.query;
+  const categories=document.getElementById('r29ProjectCategories'),years=document.getElementById('r29ProjectYears');
+  const options=Object.keys(r29CategoryLabels);
+  categories.innerHTML=options.map(k=>`<button type="button" data-project-category="${k}" class="chip ${r29ProjectState.category===k?'active':''}" aria-pressed="${r29ProjectState.category===k}">${r29Locale(...r29CategoryLabels[k])}</button>`).join('');
+  const available=[...new Set([...builtProjects,...competitionProjects].map(p=>projectEditorialData[p.slug]?.year).filter(Boolean))].sort().reverse();
+  years.innerHTML=['all',...available].map(k=>`<button type="button" data-project-year="${k}" class="chip ${r29ProjectState.year===k?'active':''}" aria-pressed="${r29ProjectState.year===k}">${k==='all'?r29Locale('全部','全部','All'):k}</button>`).join('');
+  const active=r29ProjectState.query||r29ProjectState.category!=='all'||r29ProjectState.year!=='all';
+  document.getElementById('r29ProjectFeedback').innerHTML=active?r29Locale(`找到 <strong>${matched}</strong> 个项目，共 ${total} 个。`,`找到 <strong>${matched}</strong> 個專案，共 ${total} 個。`,`<strong>${matched}</strong> of ${total} projects.`):r29Locale(`共收录 <strong>${total}</strong> 个项目，可按名称、地点、类型或年份检索。`,`共收錄 <strong>${total}</strong> 個專案，可按名稱、地點、類型或年份檢索。`,`<strong>${total}</strong> projects. Search by name, location, type or year.`);
+  document.getElementById('r29ProjectCount').textContent=String(total).padStart(2,'0');
+}
+function r29ResetProjects(){
+  Object.assign(r29ProjectState,{query:'',category:'all',year:'all'});
+  document.getElementById('r29ProjectQuery').value='';
+  renderBuiltProjects();
+}
+function r29BindProjectFilters(){
+  const form=document.getElementById('r29ProjectSearch'),input=document.getElementById('r29ProjectQuery');
+  const search=()=>{r29ProjectState.query=input.value.trim();renderBuiltProjects();};
+  form.addEventListener('submit',e=>{e.preventDefault();search();});
+  input.addEventListener('input',search);
+  document.getElementById('r29ProjectClear').addEventListener('click',()=>{input.value='';search();input.focus();});
+  document.getElementById('r29ProjectCategories').addEventListener('click',e=>{const b=e.target.closest('[data-project-category]');if(b){r29ProjectState.category=b.dataset.projectCategory;renderBuiltProjects();document.querySelector('[data-project-category="'+r29ProjectState.category+'"]')?.focus({preventScroll:true});}});
+  document.getElementById('r29ProjectYears').addEventListener('click',e=>{const b=e.target.closest('[data-project-year]');if(b){r29ProjectState.year=b.dataset.projectYear;renderBuiltProjects();document.querySelector('[data-project-year="'+r29ProjectState.year+'"]')?.focus({preventScroll:true});}});
+}
+
 function renderBuiltProjects(){
-  builtProjectsGrid.innerHTML = builtProjects.map(projectCardMarkup).join('');
-  competitionProjectsGrid.innerHTML = competitionProjects.map(projectCardMarkup).join('');
+  const built=builtProjects.filter(r29ProjectFilter), competition=competitionProjects.filter(r29ProjectFilter);
+  const total=builtProjects.length+competitionProjects.length;
+  const head=competitionProjectsGrid.previousElementSibling;
+  builtProjectsGrid.innerHTML=built.map(projectCardMarkup).join('');
+  competitionProjectsGrid.innerHTML=competition.map(projectCardMarkup).join('');
+  builtProjectsGrid.hidden=!built.length;
+  competitionProjectsGrid.hidden=!competition.length;
+  head.hidden=!competition.length;
+  const empty=document.getElementById('r29ProjectEmpty');
+  empty.hidden=Boolean(built.length+competition.length);
+  if(!empty.hidden){empty.innerHTML=`<b>${r29Locale('没有找到匹配项目','沒有找到符合條件的專案','No matching projects')}</b><p>${r29Locale('尝试更换关键词或筛选条件。','嘗試更換關鍵詞或篩選條件。','Try another keyword or filter.')}</p><button type="button">${r29Locale('清除搜索与筛选','清除搜尋與篩選','Clear search and filters')}</button>`;empty.querySelector('button').addEventListener('click',r29ResetProjects);}
+  r29RenderProjectFilters(total,built.length+competition.length);
   wireProjectCards(builtProjectsGrid);
   wireProjectCards(competitionProjectsGrid);
 }
-
 
 function localizedUpdateField(item,key){
   if (usesTraditionalContent()) return item[`${key}Hant`] || item[`${key}Zh`] || item[`${key}En`] || '';
@@ -1415,14 +2683,13 @@ function renderHealingUpdate(item){
 
   const sectionIndexes = new Map();
   sections.forEach((section,index)=>{
-    const insertion = sections.length === 1 ? 0 : Math.round(index * Math.max(1,item.images.length-1) / Math.max(1,sections.length-1));
+    const insertion = sections.length === 1 ? 0 : Math.round(index * Math.max(0,item.images.length-1) / Math.max(1,sections.length-1));
     if (!sectionIndexes.has(insertion)) sectionIndexes.set(insertion,[]);
     sectionIndexes.get(insertion).push({section,index});
   });
 
   const storyMarkup = (section,index)=>`
     <section class="project-story-section update-story-section">
-      <small>HEALING NOTE / ${String(index+1).padStart(2,'0')}</small>
       <h3>${section.title}</h3>
       <p>${section.body}</p>
     </section>
@@ -1432,7 +2699,7 @@ function renderHealingUpdate(item){
     ${(sectionIndexes.get(index) || []).map(entry=>storyMarkup(entry.section,entry.index)).join('')}
     <figure class="project-article-figure update-article-figure">
       <img src="${image}" alt="${title} · ${index+1}" loading="${index===0?'eager':'lazy'}" decoding="async">
-      <figcaption><span>${captions[index] || (usesChineseContent()?'活动现场':'Workshop image')}</span><i>${String(index+1).padStart(2,'0')} / ${String(item.images.length).padStart(2,'0')}</i></figcaption>
+      <figcaption><span>${captions[index] || (usesChineseContent()?'活动现场':'Workshop image')}</span></figcaption>
     </figure>
   `).join('');
   updateShowcaseArticle.scrollTop = 0;
@@ -1482,6 +2749,7 @@ function localizedProjectCaptions(project){
 }
 
 function localizedEditorialSections(info){
+  if (usesTraditionalContent()) return info.sectionsHant || info.sectionsZh || [];
   return usesChineseContent() ? (info.sectionsZh || []) : (info.sectionsEn || []);
 }
 
@@ -1492,9 +2760,16 @@ function renderProjectArticle(project){
   const title = localizedProjectValue(project,'title');
   const location = localizedProjectValue(info,'location') || (usesChineseContent() ? '项目场地' : 'Project Site');
   const status = localizedProjectValue(info,'status') || localizedProjectValue(project,'tag');
+  const projectName = localizedProjectValue(info,'projectName') || title;
+  const projectType = localizedProjectValue(info,'projectType') || localizedProjectValue(project,'tag');
+  const area = localizedProjectValue(info,'area');
+  const concept = localizedProjectValue(info,'concept');
+  const team = localizedProjectValue(info,'team') || (usesChineseContent()?'刘韩昕老师疗愈城市研究团队':'Hanxin Liu · Healing City Research Team');
+  const originalBoardLabel = usesTraditionalContent() ? '開啟原尺寸展板' : (usesChineseContent()?'打开原尺寸展板':'OPEN FULL-SIZE BOARD');
+
   document.getElementById('projectShowcaseKicker').textContent = `${project.kicker}`;
   document.getElementById('projectShowcaseTitle').textContent = title;
-  document.getElementById('projectShowcaseDesc').textContent = localizedProjectValue(project,'desc');
+  document.getElementById('projectShowcaseDesc').textContent = localizedProjectValue(info,'articleDesc') || localizedProjectValue(project,'desc');
   projectEditorialMeta.innerHTML = `
     <div><small>${usesChineseContent()?'类型':'TYPE'}</small><b>${localizedProjectValue(project,'tag')}</b></div>
     <div><small>${usesChineseContent()?'地点':'LOCATION'}</small><b>${location}</b></div>
@@ -1504,36 +2779,37 @@ function renderProjectArticle(project){
 
   const sectionIndexes = new Map();
   sections.forEach((section,index)=>{
-    const insertion = sections.length === 1 ? 0 : Math.round(index * Math.max(1,project.images.length-1) / Math.max(1,sections.length-1));
+    const insertion = sections.length === 1 ? 0 : Math.round(index * Math.max(0,project.images.length-1) / Math.max(1,sections.length-1));
     if (!sectionIndexes.has(insertion)) sectionIndexes.set(insertion,[]);
     sectionIndexes.get(insertion).push({section,index});
   });
   const storyMarkup = (section,index)=>`
     <section class="project-story-section">
-      <small>DESIGN NARRATIVE / ${String(index+1).padStart(2,'0')}</small>
       <h3>${section.title}</h3>
       <p>${section.body}</p>
     </section>
   `;
   projectGalleryTrack.innerHTML = project.images.map((image,index)=>`
     ${(sectionIndexes.get(index) || []).map(item=>storyMarkup(item.section,item.index)).join('')}
+    ${project.boardPath === image ? `<div class="project-board-actions"><a class="project-pdf-link" href="${project.boardPath}" target="_blank" rel="noopener"><span>${originalBoardLabel}</span><i aria-hidden="true">↗</i></a></div>` : ''}
     <figure class="project-article-figure">
       <img src="${image}" alt="${title} · ${index+1}" loading="${index===0?'eager':'lazy'}" decoding="async">
-      <figcaption><span>${captions[index] || (usesChineseContent()?'项目图像':'Project Image')}</span><i>${String(index+1).padStart(2,'0')} / ${String(project.images.length).padStart(2,'0')}</i></figcaption>
+      <figcaption><span>${captions[index] || (usesChineseContent()?'项目图像':'Project Image')}</span></figcaption>
     </figure>
   `).join('');
 
   const pdfLabel = usesTraditionalContent() ? '開啟原始 PDF' : (usesChineseContent() ? '打开原始 PDF' : 'OPEN ORIGINAL PDF');
   projectTechnical.innerHTML = `
-    <small>PROJECT DATA</small>
     <h3>${usesChineseContent()?'项目信息':'Project Information'}</h3>
     <dl>
-      <div><dt>${usesChineseContent()?'项目名称':'Project'}</dt><dd>${title}</dd></div>
-      <div><dt>${usesChineseContent()?'项目类型':'Type'}</dt><dd>${localizedProjectValue(project,'tag')}</dd></div>
+      <div><dt>${usesChineseContent()?'项目名称':'Project'}</dt><dd>${projectName}</dd></div>
+      <div><dt>${usesChineseContent()?'项目类型':'Type'}</dt><dd>${projectType}</dd></div>
+      ${area ? `<div><dt>${usesTraditionalContent()?'建築面積':(usesChineseContent()?'建筑面积':'Area')}</dt><dd>${area}</dd></div>` : ''}
+      ${concept ? `<div><dt>${usesTraditionalContent()?'設計理念':(usesChineseContent()?'设计理念':'Design concept')}</dt><dd>${concept}</dd></div>` : ''}
       <div><dt>${usesChineseContent()?'项目地点':'Location'}</dt><dd>${location}</dd></div>
       <div><dt>${usesChineseContent()?'项目阶段':'Status'}</dt><dd>${status}</dd></div>
       <div><dt>${usesChineseContent()?'设计年份':'Year'}</dt><dd>${info.year || '2026'}</dd></div>
-      <div><dt>${usesChineseContent()?'研究团队':'Team'}</dt><dd>${usesChineseContent()?'刘韩昕老师疗愈城市研究团队':'Hanxin Liu · Healing City Research Team'}</dd></div>
+      <div><dt>${usesChineseContent()?'研究团队':'Team'}</dt><dd>${team}</dd></div>
     </dl>
     ${project.pdfPath ? `<a class="project-pdf-link" href="${project.pdfPath}" target="_blank" rel="noopener"><span>${pdfLabel}</span><i aria-hidden="true">↗</i></a>` : ''}
   `;
@@ -1594,18 +2870,29 @@ function renderTeam(){
   teamGrid.innerHTML = '';
   if (leaderCard) teamGrid.append(leaderCard);
 
-  const groups = [
-    {labelZh:'研究小组',labelHant:'研究小組',labelEn:'RESEARCH GROUP',members:[0,1,2]},
-    {labelZh:'研究小组',labelHant:'研究小組',labelEn:'RESEARCH GROUP',members:[3]},
-    {labelZh:'研究小组',labelHant:'研究小組',labelEn:'RESEARCH GROUP',members:[5,4,6]}
-  ];
+  const studentLabel = usesTraditionalContent()?'研究生團隊':(usesChineseContent()?'研究生团队':'Graduate Students');
+  const facultyLabel = usesTraditionalContent()?'教師團隊':(usesChineseContent()?'教师团队':'Faculty');
+  const groups = [{labelZh:'研究生团队',labelHant:'研究生團隊',labelEn:'Graduate Students',members:[0,1,2,3,5,4,6]}];
   const groupLabel = group=>usesTraditionalContent()?group.labelHant:(usesChineseContent()?group.labelZh:group.labelEn);
+  const faculty = document.createElement('section');
+  faculty.className = 'team-faculty team-subgroup';
+  faculty.setAttribute('aria-label',facultyLabel);
+  faculty.innerHTML = `<div class="team-subgroup-head"><h3>${facultyLabel}</h3></div><div class="team-faculty-grid team-subgroup-grid"></div>`;
+  const facultyGrid = faculty.querySelector('.team-faculty-grid');
+  if (leaderCard) facultyGrid.append(leaderCard);
+  facultyMembers.forEach((member,index)=>{
+    const name = usesTraditionalContent()?member.nameHant:(usesChineseContent()?member.nameZh:member.nameEn);
+    facultyGrid.insertAdjacentHTML('beforeend',`<article class="team-member-card team-faculty-card">
+      <button class="team-member-avatar team-avatar-button avatar-window" type="button" data-faculty-profile="${index}" aria-label="${name}"><img src="${member.image}" alt="${name}" loading="lazy" decoding="async"></button>
+      <div class="team-member-copy"><h4>${name}</h4><small>${usesTraditionalContent()?member.titleHant:(usesChineseContent()?member.titleZh:member.titleEn)}</small></div>
+    </article>`);
+  });
+  teamGrid.append(faculty);
   const memberMarkup = memberIndex=>{
     const member = teamMembers[memberIndex];
-    const displayIndex = String(memberIndex+2).padStart(2,'0');
     return `
       <article class="team-member-card team-member-expandable">
-        <button class="team-member-avatar team-avatar-button" type="button" data-team-profile="${memberIndex}" aria-label="${usesChineseContent()?'打开团队成员介绍：':'Open team member profile: '}${usesChineseContent()?member.nameZh:member.nameEn}">
+        <button class="team-member-avatar team-avatar-button avatar-window" style="${member.avatarCrop}" type="button" data-team-profile="${memberIndex}" aria-label="${usesChineseContent()?'打开团队成员介绍：':'Open team member profile: '}${usesChineseContent()?member.nameZh:member.nameEn}">
           <img src="${member.image}" alt="${usesChineseContent()?member.nameZh:member.nameEn}" loading="lazy" decoding="async">
         </button>
         <div class="team-member-copy">
@@ -1617,7 +2904,7 @@ function renderTeam(){
 
   teamGrid.insertAdjacentHTML('beforeend',groups.map((group,groupIndex)=>`
     <section class="team-subgroup team-subgroup-${groupIndex+1}" aria-label="${groupLabel(group)}" data-group-size="${group.members.length}">
-      <div class="team-subgroup-head"><span>${groupLabel(group)}</span></div>
+      <div class="team-subgroup-head"><h3>${groupLabel(group)}</h3></div>
       <div class="team-subgroup-grid">${group.members.map(memberMarkup).join('')}</div>
     </section>
   `).join(''));
@@ -1925,14 +3212,20 @@ function openPersonalProfile(section='top',trigger=null){
 function openTeamMemberProfile(index,trigger){
   const member = teamMembers[index];
   if (!member || !teamMemberSheet) return;
+  teamMemberSheet.querySelector('.member-profile-facts').hidden = false;
+  teamMemberSheet.classList.remove('r28-faculty-profile','r28-sketch-profile');
+  teamMemberSheet.querySelector('.profile-full-copy > .r28-faculty-facts')?.remove();
+  document.getElementById('facultyProfileNav').hidden=true;
+  document.getElementById('facultyProfileDetail').hidden=true;
   const chinese = usesChineseContent();
   const traditional = usesTraditionalContent();
   const name = chinese ? member.nameZh : member.nameEn;
   const status = traditional ? member.degreeHant : (chinese ? member.degreeZh : member.degreeEn);
   teamMemberReturnTrigger = trigger || null;
   teamMemberDetailPhoto.src = member.image;
+  teamMemberDetailPhoto.parentElement.setAttribute("style",member.avatarCrop);
   teamMemberDetailPhoto.alt = chinese ? `${name}团队成员照片` : `${name}, team member`;
-  teamMemberDetailCount.textContent = `TEAM MEMBER · ${String(index+2).padStart(2,'0')} / ${String(teamMembers.length+1).padStart(2,'0')}`;
+  teamMemberDetailCount.textContent = 'TEAM MEMBER';
   teamMemberDetailRole.textContent = chinese ? '团队成员 · TEAM MEMBER' : 'HEALING CITY LAB · TEAM MEMBER';
   teamMemberDetailName.textContent = name;
   teamMemberDetailIntro.textContent = traditional
@@ -1948,6 +3241,7 @@ function openTeamMemberProfile(index,trigger){
   teamMemberStatusLabel.textContent = chinese ? (traditional?'在讀資訊':'在读信息') : 'Academic Status';
   teamMemberGroupLabel.textContent = chinese ? (traditional?'團隊身份':'团队身份') : 'Team Role';
   openSheet('teamMemberSheet');
+  document.getElementById('teamMemberSheetBody').scrollTop=0;
 }
 
 const copyrightPage = document.getElementById('copyrightPage');
@@ -2031,7 +3325,7 @@ function fadeMusic(targetVolume, duration = 900, onComplete){
 }
 
 async function startBackgroundMusic({restart = false} = {}){
-  if (!bgMusic || !musicEnabled) return false;
+  if (!bgMusic || !musicEnabled || !document.getElementById('brandStory')?.hidden) return false;
   try {
     if (restart || (Number.isFinite(bgMusic.duration) && bgMusic.currentTime >= bgMusic.duration - .2)) {
       bgMusic.currentTime = 0;
@@ -2118,7 +3412,56 @@ document.getElementById('openResearchDirections')?.addEventListener('click',even
   event.stopPropagation();
   openPersonalProfile('directions');
 });
+function openFacultyProfile(index,trigger){
+  const member=facultyMembers[index];
+  if (!member) return;
+  const suffix=usesTraditionalContent()?'Hant':(usesChineseContent()?'Zh':'En');
+  const pick=key=>member[key+suffix] || member[key+'Zh'];
+  const name=pick('name');
+  const words=usesTraditionalContent()?['個人簡介','基本資料','教學科研情況','代表論文','查看詳細資料','研究與教學','代表論文']:
+    (usesChineseContent()?['个人简介','基本信息','教学科研情况','代表论文','查看详细资料','研究与教学','代表论文']:
+    ['Personal profile','Basic information','Teaching and research','Selected publications','View details','Research & teaching','Publications']);
+  const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const info=items=>items.map(([label,value])=>`<div class="item"><small>${esc(label)}</small><b>${esc(value)}</b></div>`).join('');
+  teamMemberReturnTrigger=trigger;
+  teamMemberDetailPhoto.src=member.detailImage || member.image;
+  teamMemberDetailPhoto.parentElement.removeAttribute('style');
+  teamMemberDetailPhoto.alt=name;
+  teamMemberDetailName.textContent=name;
+  teamMemberDetailIntro.textContent=pick('intro');
+  teamMemberSheetTitle.textContent=name+' · '+words[0];
+  teamMemberDetailRole.textContent=pick('title');
+  const facts=teamMemberSheet.querySelector('.member-profile-facts');
+  facts.hidden=true;
+  teamMemberSheet.classList.add('r28-faculty-profile');
+  teamMemberSheet.classList.toggle('r28-sketch-profile',Boolean(member.detailImage));
+  const nav=document.getElementById('facultyProfileNav');
+  const detail=document.getElementById('facultyProfileDetail');
+  const papers=pick('papers')||[];
+  nav.hidden=false;
+  nav.innerHTML=`<button type="button" data-faculty-jump="facultyBasic">${words[4]}</button><button type="button" data-faculty-jump="facultyResearch">${words[5]}</button>${papers.length?`<button type="button" data-faculty-jump="facultyPapers">${words[6]}</button>`:''}`;
+  detail.hidden=false;
+  detail.innerHTML=`<div class="profile-full-facts r28-faculty-facts">${pick('facts').map(([label,value])=>`<div><small>${esc(label)}</small><b>${esc(value)}</b></div>`).join('')}</div>
+    <div class="overview-grid r28-faculty-overview">
+      <section class="info-card" id="facultyBasic"><h4>${words[1]}</h4><div class="info-table">${info(pick('basic'))}</div></section>
+      <section class="info-card" id="facultyResearch"><h4>${words[2]}</h4>${pick('sections').map(([label,paras])=>`<section class="r28-bio-section"><h5>${esc(label)}</h5>${paras.map(para=>`<p>${esc(para)}</p>`).join('')}</section>`).join('')}</section>
+    </div>
+    ${papers.length?`<section class="info-card r28-faculty-papers" id="facultyPapers"><h4>${words[3]}</h4><ol>${papers.map(p=>`<li>${esc(p)}</li>`).join('')}</ol></section>`:''}`;
+  // Keep the summary facts inside the hero, just like the team leader.
+  const old=teamMemberSheet.querySelector('.profile-full-copy > .r28-faculty-facts');
+  if(old) old.remove();
+  nav.before(detail.querySelector('.r28-faculty-facts'));
+  nav.querySelectorAll('button').forEach(button=>button.addEventListener('click',()=>document.getElementById(button.dataset.facultyJump)?.scrollIntoView({behavior:prefersReducedMotion()?'auto':'smooth',block:'start'})));
+  openSheet('teamMemberSheet');
+  document.getElementById('teamMemberSheetBody').scrollTop=0;
+}
+
 teamGrid?.addEventListener('click',event=>{
+  const facultyTrigger = event.target.closest('[data-faculty-profile]');
+  if (facultyTrigger) {
+    openFacultyProfile(Number(facultyTrigger.dataset.facultyProfile),facultyTrigger);
+    return;
+  }
   const trigger = event.target.closest('[data-team-profile]');
   if (!trigger) return;
   if (trigger.dataset.teamProfile === 'leader') {
@@ -2441,130 +3784,46 @@ directionStoryShell?.addEventListener('touchcancel',()=>{
 
 const brandLogoButton = document.getElementById('brandLogoButton');
 const brandStory = document.getElementById('brandStory');
-const brandStoryPanel = document.getElementById('brandStoryPanel');
-const brandStoryLogo = document.getElementById('brandStoryLogo');
-const brandStoryClose = document.getElementById('brandStoryClose');
-const brandStoryBackdrop = document.getElementById('brandStoryBackdrop');
 const brandEntryTrigger = document.getElementById('brandEntryTrigger');
-let brandStoryAnimating = false;
-let brandStoryTouchStart = null;
+const mainApp = document.querySelector('.app');
 
 function prefersReducedMotion(){
   return window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 }
 
-function brandLogoMorphTransform(){
-  const source = brandLogoButton.getBoundingClientRect();
-  const target = brandStoryLogo.getBoundingClientRect();
-  const sourceCenterX = source.left+source.width/2;
-  const sourceCenterY = source.top+source.height/2;
-  const targetCenterX = target.left+target.width/2;
-  const targetCenterY = target.top+target.height/2;
-  return `translate3d(${sourceCenterX-targetCenterX}px,${sourceCenterY-targetCenterY}px,0) scale(${source.width/Math.max(1,target.width)})`;
+function setBrandStoryVisible(visible){
+  brandStory.hidden = !visible;
+  brandStory.classList.toggle('open',visible);
+  brandStory.setAttribute('aria-hidden',String(!visible));
+  brandLogoButton.setAttribute('aria-expanded',String(visible));
+  document.body.classList.toggle('brand-story-open',visible);
+  mainApp.inert = visible;
+  if (visible) { if (bgMusic && !bgMusic.paused) stopBackgroundMusic(); }
+  else if (musicEnabled) startBackgroundMusic();
 }
 
 function openBrandStory(){
-  if (!brandStory?.hidden || brandStoryAnimating) return;
-  brandStoryAnimating = true;
-  brandStory.hidden = false;
-  brandStory.setAttribute('aria-hidden','false');
-  brandLogoButton.setAttribute('aria-expanded','true');
-  document.body.classList.add('brand-story-open');
+  if (!brandStory.hidden) return;
+  setBrandStoryVisible(true);
+  stopLibraryAutoplay();
   pushLayerHistory('brand-story');
-
-  window.requestAnimationFrame(()=>{
-    const initialTransform = brandLogoMorphTransform();
-    brandStory.classList.add('open');
-    brandLogoButton.classList.add('is-story-open');
-    window.setTimeout(()=>showGestureCue(
-      brandStory,
-      'page-brand-vertical',
-      {coach:true,direction:'vertical',allowWhileBrand:true,label:usesChineseContent()?'向上滑动查看完整说明':'SWIPE UP FOR THE FULL STORY'}
-    ),420);
-    if (!prefersReducedMotion() && brandStoryLogo.animate) {
-      const animation = brandStoryLogo.animate([
-        {transform:initialTransform,filter:'brightness(.86)'},
-        {transform:'translate3d(0,0,0) scale(1)',filter:'brightness(1)'}
-      ],{
-        duration:620,
-        easing:'cubic-bezier(.18,.82,.22,1)',
-        fill:'both'
-      });
-      animation.finished.catch(()=>{}).finally(()=>{
-        animation.cancel();
-        brandStoryAnimating = false;
-        brandStoryClose.focus({preventScroll:true});
-      });
-    } else {
-      brandStoryAnimating = false;
-      brandStoryClose.focus({preventScroll:true});
-    }
-  });
+  brandStory.querySelector('.welcome-scroll').scrollTop = 0;
+  brandEntryTrigger.focus({preventScroll:true});
 }
 
 function closeBrandStory(options={}){
-  if (brandStory?.hidden || brandStoryAnimating) return;
+  if (brandStory.hidden) return;
   if (!options.fromHistory && requestLayerHistoryDismiss('brand-story')) return;
-  brandStoryAnimating = true;
-  brandStory.classList.add('is-closing');
-  const finish = ()=>{
-    brandStory.hidden = true;
-    brandStory.setAttribute('aria-hidden','true');
-    brandStory.classList.remove('open','is-closing','is-entry-screen');
-    brandLogoButton.classList.remove('is-story-open');
-    brandLogoButton.setAttribute('aria-expanded','false');
-    document.body.classList.remove('brand-story-open');
-    brandStoryAnimating = false;
-    brandLogoButton.focus({preventScroll:true});
-    startLibraryAutoplay();
-    updateActiveNavigation();
-    const activeSectionId = sectionTargets[activePrimarySectionIndex()]?.section?.id || 'news';
-    announceSectionPortal(activeSectionId);
-    showGestureCue(document.querySelector(`[data-section-portal="${activeSectionId}"]`),`portal-${activeSectionId}`);
-  };
-
-  if (!prefersReducedMotion() && brandStoryLogo.animate) {
-    const animation = brandStoryLogo.animate([
-      {transform:'translate3d(0,0,0) scale(1)',opacity:1},
-      {transform:brandLogoMorphTransform(),opacity:.72}
-    ],{
-      duration:390,
-      easing:'cubic-bezier(.55,.05,.8,.35)',
-      fill:'both'
-    });
-    animation.finished.catch(()=>{}).finally(()=>{
-      animation.cancel();
-      finish();
-    });
-  } else {
-    window.setTimeout(finish,120);
-  }
+  setBrandStoryVisible(false);
+  brandLogoButton.focus({preventScroll:true});
+  startLibraryAutoplay();
+  updateActiveNavigation();
+  const activeSectionId = sectionTargets[activePrimarySectionIndex()]?.section?.id || 'news';
+  announceSectionPortal(activeSectionId);
 }
 
-brandLogoButton?.addEventListener('click',()=>{
-  if (brandStory.hidden) openBrandStory();
-  else closeBrandStory();
-});
-brandStoryClose?.addEventListener('click',closeBrandStory);
-brandStoryBackdrop?.addEventListener('click',closeBrandStory);
-brandStoryLogo?.addEventListener('click',closeBrandStory);
-brandEntryTrigger?.addEventListener('click',closeBrandStory);
-brandStoryPanel?.addEventListener('touchstart',event=>{
-  if (event.touches.length !== 1) {
-    brandStoryTouchStart = null;
-    return;
-  }
-  const touch = event.touches[0];
-  brandStoryTouchStart = {x:touch.clientX,y:touch.clientY};
-},{passive:true});
-brandStoryPanel?.addEventListener('touchend',event=>{
-  if (!brandStoryTouchStart || event.changedTouches.length !== 1) return;
-  const touch = event.changedTouches[0];
-  const dx = touch.clientX-brandStoryTouchStart.x;
-  const dy = touch.clientY-brandStoryTouchStart.y;
-  brandStoryTouchStart = null;
-  if (dx > 58 && Math.abs(dx) > Math.abs(dy)*1.3) closeBrandStory();
-},{passive:true});
+brandLogoButton.addEventListener('click',openBrandStory);
+brandEntryTrigger.addEventListener('click',()=>closeBrandStory());
 
 const achievementSheet = document.getElementById('achievementSheet');
 const achievementSwipeViewport = document.getElementById('achievementSwipeViewport');
@@ -3652,6 +4911,7 @@ renderHealingNews();
 renderNewsPortal();
 setupLibraryCarousel();
 initGestureGuides();
+r29BindProjectFilters();
 renderBuiltProjects();
 renderTeam();
 renderAchievementSheet();
@@ -3660,10 +4920,7 @@ renderWall();
 initializeSafeBackNavigation();
 setupSectionPortalObserver();
 setupEdgeBackGesture();
-if (!brandStory.hidden) {
-  pushLayerHistory('brand-story');
-  window.requestAnimationFrame(()=>brandStoryClose?.focus({preventScroll:true}));
-}
+if (!location.hash) openBrandStory();
 if (activeGlobalLanguage && ALL_GOOGLE_LANGUAGE_OPTIONS.some(item => item.code === activeGlobalLanguage)) {
   window.setTimeout(() => {
     const storedCode = activeGlobalLanguage;

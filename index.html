@@ -23,15 +23,16 @@
     .section-intro-portal { background:#0b3022; color:#f4f6f2; }
     .section-title, .project-hero h2 { color:#eff3ed; }
   </style>
-  <link rel="stylesheet" href="style.css?v=20261211-r18">
-  <link rel="stylesheet" href="mobile-only.css?v=20261211-r18">
+  <link rel="stylesheet" href="style.css?v=20261220-r32">
+  <link rel="stylesheet" href="mobile-only.css?v=20261220-r32">
+  <link rel="preload" as="image" href="assets/healing-city-icon.png?v=20261211-r17">
 </head>
-<body class="brand-story-open">
+<body>
 <div class="app">
   <header class="topbar">
     <div class="brand">
-      <button class="logo" id="brandLogoButton" type="button" aria-haspopup="dialog" aria-controls="brandStory" aria-expanded="true" title="查看 Logo 设计说明">
-        <img src="assets/healing-city-icon.png?v=20261211-r17" alt="Healing City Lab 城市肌理与自然根系品牌标志">
+      <button class="logo" id="brandLogoButton" type="button" aria-haspopup="dialog" aria-controls="brandStory" aria-expanded="false" title="关于工作室">
+        <img src="assets/healing-city-icon.png?v=20261211-r17" alt="Healing City Lab 标志">
       </button>
       <div><b>HEALING CITY LAB</b><small>RESTORATIVE ENVIRONMENT</small></div>
     </div>
@@ -47,26 +48,33 @@
 
   <section class="section healing-library-section" id="news">
     <header class="section-intro-portal" data-section-portal="news" data-portal-index="01">
-      <div class="section-arrival-signal"><i aria-hidden="true"></i><span data-i18n="sectionArrival">已进入新板块</span><b>01 / 04</b></div>
-      <div class="section-kicker"><span>01</span><div data-i18n="libraryKicker">HEALING UPDATES</div></div>
+
       <h2 class="section-title"><span data-i18n="libraryTitleA">疗愈动态</span></h2>
       <p class="section-desc" data-i18n="libraryDesc">记录团队最新实验通告、疗愈实践与项目进展，按更新时间呈现。</p>
-      <div class="section-opener-count"><b>06</b><span data-i18n="libraryCountLabel">项内容</span></div>
+      <div class="section-opener-count"><b>08</b><span data-i18n="libraryCountLabel">项内容</span></div>
     </header>
     <div class="library-carousel" id="libraryCarousel" aria-roledescription="carousel" aria-label="疗愈动态自动轮播">
       <button class="library-arrow library-prev" id="libraryPrev" type="button" aria-label="上一项">‹</button>
       <div class="library-viewport">
         <div class="library-track" id="libraryTrack">
-          <figure class="library-slide is-workshop-feature is-active" data-library-type="update" data-library-target="feifeng-pet-room-launch-2026-12-09" role="button" tabindex="0" aria-label="打开疗愈动态：萌宠相伴，润心育善——桂林首个公立学校萌宠心理疗愈室启用">
-            <img src="assets/updates/feifeng-pet-room-launch-2026-12-09/cover.webp" alt="桂林飞凤小学萌宠心理疗愈室启用活动合影">
+          <figure class="library-slide is-workshop-feature is-active" data-library-type="update" data-library-target="feifeng-pet-room-followup-2026-12-19" role="button" tabindex="0" aria-label="打开疗愈动态：从设计走向循证｜飞凤小学宠物疗愈教室持续性体验评估">
+            <div class="r28-slide-media"><img src="assets/updates/feifeng-pet-room-followup-2026-12-19/235311.webp" alt="飞凤小学宠物疗愈教室数据采集当天的活动实景"></div>
             <figcaption class="library-slide-caption">
-              <small>2026.12.09 · 最新动态</small>
+              <small>2026.12.19 · 循证研究进展</small>
+              <h3>从设计走向循证｜<br>宠物疗愈教室持续评估</h3>
+              <span>每周一、周二 · 心境问卷 · 空间评价 · 生理手环</span>
+            </figcaption>
+          </figure>
+          <figure class="library-slide is-workshop-feature" data-library-type="update" data-library-target="feifeng-pet-room-launch-2026-12-09" role="button" tabindex="0" aria-label="打开疗愈动态：萌宠相伴，润心育善——桂林首个公立学校萌宠心理疗愈室启用">
+            <div class="r28-slide-media"><img src="assets/updates/feifeng-pet-room-launch-2026-12-09/cover.webp" alt="桂林飞凤小学萌宠心理疗愈室启用活动合影"></div>
+            <figcaption class="library-slide-caption">
+              <small>2026.12.09 · 项目启用</small>
               <h3>萌宠相伴，润心育善｜<br>萌宠心理疗愈室启用</h3>
               <span>桂林首个公立学校萌宠心理疗愈空间 · 飞凤小学</span>
             </figcaption>
           </figure>
           <figure class="library-slide" data-library-type="update" data-library-target="xiamen-healthy-landscape-forum-2026-11-21" role="button" tabindex="0" aria-label="打开疗愈动态：厦门园林康养与人居健康前沿学术论坛交流">
-            <img src="assets/updates/xiamen-healthy-landscape-forum-2026-11-21/cover.webp" alt="工作室成员在厦门园林康养与人居健康学术论坛现场合影" loading="lazy">
+            <div class="r28-slide-media"><img src="assets/updates/xiamen-healthy-landscape-forum-2026-11-21/cover.webp" alt="工作室成员在厦门园林康养与人居健康学术论坛现场合影" loading="lazy"></div>
             <figcaption class="library-slide-caption">
               <small>2026.11.20—21 · 学术交流</small>
               <h3>学术交流｜赴厦门参加<br>园林康养与人居健康前沿论坛</h3>
@@ -74,23 +82,31 @@
             </figcaption>
           </figure>
           <figure class="library-slide is-editorial-workshop" data-library-type="update" data-library-target="art-healing-human-factors-2026-10-22" role="button" tabindex="0" aria-label="打开最新通告：10月22日艺术疗愈与人因工程工作坊（设备培训与志愿者招募）">
-            <img src="assets/updates/art-healing-2026-10-22/02.webp" alt="艺术疗愈与人因工程工作坊：专业人员现场准备感知设备">
+            <div class="r28-slide-media"><img src="assets/updates/art-healing-2026-10-22/02.webp" alt="艺术疗愈与人因工程工作坊：专业人员现场准备感知设备"></div>
             <figcaption class="library-slide-caption">
               <small>2026.10.22 · ART HEALING / HUMAN FACTORS</small>
               <h3>艺术疗愈与<br>人因工程工作坊</h3>
               <span>学院联合讲座 · 设备演示与培训 · 志愿者招募</span>
             </figcaption>
           </figure>
+          <figure class="library-slide" data-library-type="update" data-library-target="teachers-day-micro-landscape-2026" role="button" tabindex="0" aria-label="打开疗愈动态：巧手润心灵，微光悦己身｜飞凤小学植物微景观疗愈沙龙">
+            <div class="r28-slide-media"><img src="assets/updates/teachers-day-micro-landscape-2026/235605.webp" alt="桂林市飞凤小学教师与团队展示亲手制作的植物微景观作品" loading="lazy"></div>
+            <figcaption class="library-slide-caption">
+              <small>2026.09.10 · 教师节疗愈实践</small>
+              <h3>巧手润心灵，微光悦己身｜<br>植物微景观疗愈沙龙</h3>
+              <span>自然联结讲座 · 教师手作 · 飞凤小学</span>
+            </figcaption>
+          </figure>
           <figure class="library-slide is-shanshui-merged" data-library-type="update" data-library-target="ronghu-diecai-2026" role="button" tabindex="0" aria-label="打开疗愈动态：山水情境疗愈工坊｜榕湖·叠彩具身体验">
-            <img src="assets/healing-plan/01.jpg" alt="参与者在桂林山水绿地佩戴设备开展具身体验" loading="lazy">
+            <div class="r28-slide-media"><img src="assets/healing-plan/01.jpg" alt="参与者在桂林山水绿地佩戴设备开展具身体验" loading="lazy"></div>
             <figcaption class="library-slide-caption"><small>2026.05—06 · 具身体验</small><h3>山水情境疗愈工坊｜榕湖·叠彩具身体验</h3><span>山水场景 · 环境感知 · 多模态设备测试</span></figcaption>
           </figure>
           <figure class="library-slide" data-library-type="project" data-library-target="ronghu-landscape" role="button" tabindex="0" aria-label="打开疗愈项目：榕湖景观提升项目">
-            <img src="assets/projects/ronghu/01.webp" alt="榕湖景观提升项目" loading="lazy">
+            <div class="r28-slide-media"><img src="assets/projects/ronghu/01.webp" alt="榕湖景观提升项目" loading="lazy"></div>
             <figcaption class="library-slide-caption"><small>2026.05 · 景观实践</small><h3>榕湖景观提升项目</h3><span>景观提升 · 空间更新</span></figcaption>
           </figure>
           <figure class="library-slide is-top-aligned" data-library-type="update" data-library-target="flower-letter-2026" role="button" tabindex="0" aria-label="打开疗愈动态：花笺寄情，春日抚心">
-            <img src="assets/updates/flower-letter-2026/01.webp" alt="花笺寄情，春日抚心疗愈植物手作活动" loading="lazy">
+            <div class="r28-slide-media"><img src="assets/updates/flower-letter-2026/01.webp" alt="花笺寄情，春日抚心疗愈植物手作活动" loading="lazy"></div>
             <figcaption class="library-slide-caption"><small>05 · 疗愈活动</small><h3>花笺寄情，春日抚心</h3><span>点击查看完整内容 ↗</span></figcaption>
           </figure>
         </div>
@@ -106,8 +122,7 @@
   <section class="projects-view deep-green-publications" id="papers">
     <section class="project-hero section-intro-portal section-intro-portal-paper" data-section-portal="papers" data-portal-index="02">
       <div class="project-watermark" aria-hidden="true">02</div>
-      <div class="section-arrival-signal"><i aria-hidden="true"></i><span data-i18n="sectionArrival">已进入新板块</span><b>02 / 04</b></div>
-      <div class="section-kicker portal-kicker"><span>02</span><div data-i18n="projectsKicker">PUBLICATIONS / PAPERS</div></div>
+
       <h2 data-i18n="projectsTitle">论文成果</h2>
       <p data-i18n="projectsDesc">19篇论文原件完整保留。点击成果卡片查看中间页，再次点击进入原文阅读。</p>
       <div class="project-total section-opener-count"><b id="paperCount">19</b><span data-i18n="paperCountLabel">篇论文成果</span></div>
@@ -130,39 +145,45 @@
 
   <section class="section built-projects-section" id="projects">
     <header class="section-intro-portal" data-section-portal="projects" data-portal-index="03">
-      <div class="section-arrival-signal"><i aria-hidden="true"></i><span data-i18n="sectionArrival">已进入新板块</span><b>03 / 04</b></div>
-      <div class="section-kicker"><span>03</span><div data-i18n="builtProjectsKicker">HEALING PROJECTS</div></div>
+
       <h2 class="section-title"><span data-i18n="builtProjectsTitleA">疗愈项目</span></h2>
       <p class="section-desc" data-i18n="builtProjectsDesc">呈现团队已完成和正在推进的疗愈环境实践与竞赛探索，点击项目卡片进入完整项目长页。</p>
-      <div class="section-opener-count"><b>05</b><span data-i18n="builtProjectCountLabel">个项目内容</span></div>
+      <div class="section-opener-count"><b id="r29ProjectCount">09</b><span data-i18n="builtProjectCountLabel">个项目内容</span></div>
     </header>
-    <div class="built-projects-grid" id="builtProjectsGrid"></div>
+    <section class="project-tools r29-project-tools" aria-label="疗愈项目检索与筛选">
+      <form class="legacy-search" id="r29ProjectSearch" role="search" novalidate>
+        <button class="legacy-search-icon" type="submit" aria-label="搜索">⌕</button>
+        <input id="r29ProjectQuery" type="search" autocomplete="off" enterkeyhint="search" aria-label="搜索疗愈项目">
+        <button class="legacy-search-clear" id="r29ProjectClear" type="button" aria-label="清除搜索" hidden>×</button>
+        <button class="legacy-search-submit" type="submit" data-i18n="searchAction">搜索</button>
+      </form>
+      <div class="search-feedback legacy-search-feedback" id="r29ProjectFeedback" aria-live="polite"></div>
+      <div class="filter-scroll" id="r29ProjectCategories" aria-label="项目分类"></div>
+      <div class="filter-scroll year-filter-scroll" id="r29ProjectYears" aria-label="年份筛选"></div>
+    </section>
+    <div id="r29ProjectEmpty" class="search-empty" hidden></div>
+    <div class="built-projects-grid" id="builtProjectsGrid" aria-live="polite"></div>
     <div class="project-subsection-head">
-      <div><small>COMPETITION PROJECTS</small><h3 data-i18n="competitionTitle">竞赛项目</h3></div>
+      <div><h3 data-i18n="competitionTitle">竞赛与工作营成果</h3></div>
     </div>
     <div class="built-projects-grid competition-projects-grid" id="competitionProjectsGrid"></div>
   </section>
 
   <section class="section team-section" id="team">
     <header class="section-intro-portal" data-section-portal="team" data-portal-index="04">
-      <div class="section-arrival-signal"><i aria-hidden="true"></i><span data-i18n="sectionArrival">已进入新板块</span><b>04 / 04</b></div>
-      <div class="section-kicker"><span>04</span><div data-i18n="teamKicker">THE HEALING CITY TEAM</div></div>
+
       <h2 class="section-title"><span data-i18n="teamTitleA">团队介绍</span></h2>
-      <p class="section-desc" data-i18n="teamDesc">由刘韩昕教授与七位研究生共同组成，点击成员头像进入个人介绍。</p>
-      <div class="section-opener-count"><b>08</b><span data-i18n="teamCountLabel">位团队成员</span></div>
+      <p class="section-desc" data-i18n="teamDesc">由刘韩昕副教授及其研究生组成，与王晓、宾国澍两位合作教师共同开展城市疗愈与恢复性环境设计研究。</p>
     </header>
 
-    <div class="team-roster-head">
-      <div><small data-i18n="teamOrder">排名不分先后 · TEAM MEMBERS</small><h3 data-i18n="teamRoster">团队介绍</h3></div>
-    </div>
     <div class="team-grid" id="teamGrid">
       <article class="team-member-card team-leader-card" id="teamLeaderCard">
-        <button class="team-member-avatar team-avatar-button" type="button" data-team-profile="leader" aria-label="打开刘韩昕教授全屏个人简介">
-          <img src="assets/portrait.webp" alt="负责人刘韩昕教授照片">
+        <button class="team-member-avatar team-avatar-button avatar-window" type="button" data-team-profile="leader" aria-label="打开刘韩昕教授全屏个人简介">
+          <img src="assets/team/r27/liu-hanxin.webp" alt="负责人刘韩昕教授照片">
         </button>
         <div>
           <h4 id="profileName">刘韩昕</h4>
-          <small><span data-i18n="teamLeaderEn">TEAM LEADER</span> · <span data-i18n="school">桂林理工大学</span></small>
+          <small data-i18n="teamLeaderCredential">副教授 · 博士</small>
         </div>
       </article>
     </div>
@@ -311,18 +332,19 @@
 
 <div class="sheet member-profile-sheet" id="teamMemberSheet" aria-hidden="true">
   <button class="sheet-backdrop" data-close="teamMemberSheet" aria-label="关闭团队成员介绍"></button>
-  <div class="sheet-panel member-profile-panel" role="dialog" aria-modal="true" aria-labelledby="teamMemberDetailName">
+  <div class="sheet-panel member-profile-panel profile-fullscreen-panel" role="dialog" aria-modal="true" aria-labelledby="teamMemberDetailName">
     <div class="grip"></div>
     <div class="sheet-head">
       <div><small>HEALING CITY LAB · TEAM MEMBER</small><h3 id="teamMemberSheetTitle">团队成员介绍</h3></div>
       <button class="sheet-close" data-close="teamMemberSheet" data-i18n="close">关闭</button>
     </div>
-    <div class="sheet-body member-profile-body">
+    <div class="sheet-body member-profile-body profile-fullscreen-body" id="teamMemberSheetBody">
+      <section class="profile-full-hero r28-member-hero">
       <figure class="member-profile-photo">
-        <img id="teamMemberDetailPhoto" src="" alt="">
-        <figcaption id="teamMemberDetailCount">TEAM MEMBER · 02 / 08</figcaption>
+        <div class="member-profile-avatar avatar-window"><img id="teamMemberDetailPhoto" alt=""></div>
+        <figcaption id="teamMemberDetailCount">TEAM MEMBER</figcaption>
       </figure>
-      <div class="member-profile-copy">
+      <div class="member-profile-copy profile-full-copy">
         <small id="teamMemberDetailRole">团队成员 · TEAM MEMBER</small>
         <h2 id="teamMemberDetailName">团队成员</h2>
         <p id="teamMemberDetailIntro"></p>
@@ -331,7 +353,10 @@
           <div><dt id="teamMemberStatusLabel">在读信息</dt><dd id="teamMemberDetailStatus"></dd></div>
           <div><dt id="teamMemberGroupLabel">团队身份</dt><dd id="teamMemberDetailGroup">Healing City Lab 团队成员</dd></div>
         </dl>
+        <nav class="profile-section-nav r28-faculty-nav" id="facultyProfileNav" hidden aria-label="个人简介内容导航"></nav>
       </div>
+      </section>
+      <div id="facultyProfileDetail" class="r28-faculty-detail" hidden></div>
     </div>
   </div>
 </div>
@@ -347,7 +372,7 @@
     <div class="sheet-body profile-fullscreen-body" id="profileSheetBody">
       <section class="profile-full-hero">
         <figure>
-          <img src="assets/portrait.webp" alt="刘韩昕教授">
+          <img src="assets/team/r27/liu-hanxin.webp" alt="刘韩昕教授">
           <figcaption>ABOUT THE LAB · HANXIN LIU</figcaption>
         </figure>
         <div class="profile-full-copy">
@@ -484,32 +509,33 @@
   </article>
 </div>
 
-<div class="brand-story open is-entry-screen" id="brandStory" role="dialog" aria-modal="true" aria-labelledby="brandStoryTitle" aria-describedby="brandStoryDescription" aria-hidden="false">
-  <button class="brand-story-backdrop" id="brandStoryBackdrop" type="button" aria-label="关闭 Logo 设计说明"></button>
+<div class="brand-story welcome-screen" id="brandStory" role="dialog" aria-modal="true" aria-labelledby="brandStoryTitle" aria-describedby="brandStoryDescription" aria-hidden="true" hidden>
   <section class="brand-story-panel" id="brandStoryPanel">
-    <button class="brand-story-close" id="brandStoryClose" type="button" aria-label="关闭 Logo 设计说明">
-      <span aria-hidden="true">×</span>
-    </button>
-    <div class="brand-story-visual">
-      <div class="brand-story-logo-frame">
-        <span class="brand-story-axis axis-x" aria-hidden="true"></span>
-        <span class="brand-story-axis axis-y" aria-hidden="true"></span>
-        <img id="brandStoryLogo" src="assets/healing-city-icon.png?v=20261211-r17" alt="">
+    <div class="welcome-scroll" tabindex="0">
+      <div class="welcome-grid">
+        <div class="brand-story-visual">
+          <div class="brand-story-logo-frame">
+            <img id="brandStoryLogo" src="assets/healing-city-icon.png?v=20261211-r17" alt="Healing City Lab" decoding="async">
+          </div>
+        </div>
+        <div class="brand-story-copy">
+          <h2 id="brandStoryTitle">Healing City Lab</h2>
+          <p class="brand-story-subtitle" data-i18n="welcomeSubtitle">城市疗愈与恢复性环境研究</p>
+          <div class="brand-story-rule" aria-hidden="true"></div>
+          <h3 data-i18n="welcomeAbout">关于我们 · ABOUT</h3>
+          <p id="brandStoryDescription" data-i18n="welcomeAbout1">Healing City Lab 是一支以具身疗愈为方向、聚焦城市疗愈与恢复性环境的设计研究型设计团队。当城市从效率的逻辑中生长，我们更愿意停下脚步，问一个朴素的问题：我们生活的空间，能不能让人真正放松下来，重新感受到自己？</p>
+          <p class="welcome-paragraph" data-i18n="welcomeAbout2">我们以建筑、规划、景观为基础，联合医学、心理、人因、教育等领域的伙伴开展跨学科合作，借助前沿具身科技，探索空间与具身智能的融合，以循证设计的方法，尝试一种不同于以往的环境设计：不再仅凭经验，而是让空间对人的影响变得可观测、可验证、可预测。</p>
+          <p class="welcome-paragraph" data-i18n="welcomeAbout3">我们主张，自然性、体验性与健康性并非彼此并列的目标，只是在同一空间中相互交织、共同生成的人居品质——让疗愈走出专用场所，回归日常生活，使每一次行走与停留，都成为人与环境相互滋养的日常实践。</p>
+          <section class="welcome-connect">
+            <h3 data-i18n="welcomeConnect">加入我们 · CONNECT</h3>
+            <p data-i18n="welcomeConnectCopy">欢迎与我们一同探索人境共生的更多可能。</p>
+          </section>
+        </div>
       </div>
     </div>
-    <div class="brand-story-copy">
-      <small>BRAND IDENTITY · 01</small>
-      <h2 id="brandStoryTitle"><span>HEALING</span><span>CITY LAB</span></h2>
-      <p class="brand-story-subtitle">城市疗愈与恢复性环境研究</p>
-      <div class="brand-story-rule" aria-hidden="true"></div>
-      <h3>LOGO CONCEPT</h3>
-      <p id="brandStoryDescription">LOGO以树干、枝脉与根系贯通城市建筑肌理，象征自然生命力融入城市空间。方形构图呼应网站理性的界面秩序，黄绿配色传达生态修复、身心疗愈与人境共生的研究愿景。</p>
-      <p class="brand-story-team-note">团队聚焦建筑、城乡规划与风景园林交叉领域，致力于构建面向健康疗愈的环境设计研究体系。研究方向融合具身技术、神经认知等前沿科技，关注空间环境对感知、行为与身心健康的影响机制，推动健康疗愈理念在建筑、规划与景观设计中的应用研究与创新实践。</p>
-    </div>
-    <button class="brand-entry-trigger" id="brandEntryTrigger" type="button" aria-label="轻触进入网页">
-      <span class="brand-entry-touch" aria-hidden="true"><i></i></span>
-      <span><b>轻触进入网页</b><small>TAP TO ENTER</small></span>
-    </button>
+    <footer class="welcome-footer">
+      <button class="welcome-enter-button" id="brandEntryTrigger" type="button"><span data-i18n="welcomeEnter">进入网站</span><span aria-hidden="true">↗</span></button>
+    </footer>
   </section>
 </div>
 
@@ -517,7 +543,8 @@
 <div class="translation-toast" id="translationToast" role="status" aria-live="polite"></div>
 <div id="google_translate_element" class="google-translate-engine" aria-hidden="true"></div>
 <script src="data.js?v=20261211-r18"></script>
-<script src="app.js?v=20261211-r18"></script>
+<script src="article-copy-r30.js?v=20261220-r32"></script>
+<script src="app.js?v=20261220-r32"></script>
 <script id="hcl-deploy-diagnostic">
 window.addEventListener('load', function() {
   const cssLink = [...document.querySelectorAll('link[rel="stylesheet"]')].find(e => e.getAttribute('href')?.includes('style.css'));

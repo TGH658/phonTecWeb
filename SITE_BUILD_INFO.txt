@@ -1,5 +1,5 @@
 Healing City Lab static website
-Version: R18
-Build: 2026-12-11
-Base: R17 complete restored deployment
-Changes: team member, Xiamen lead photo, workshop cover redesign, merged Shanshui-Ronghu news item.
+Version: R32
+Build: 2026-12-20
+Base: R31 complete deployment
+Changes: name-free prominent workshop titles and introductions; contributor credits retained.
